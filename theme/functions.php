@@ -1,0 +1,430 @@
+<?php
+/**
+ * SP Service theme functions.
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+define( 'SP_WA_NUMBER', '12079551166' );
+
+require_once get_template_directory() . '/sync.php';
+
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'responsive-embeds' );
+	register_nav_menus( array(
+		'primary' => 'Main menu',
+		'footer'  => 'Footer links',
+		'legal'   => 'Legal links',
+	) );
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'sp-fonts', 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600;700;800&display=swap', array(), null );
+	wp_enqueue_style( 'sp-service', get_stylesheet_uri(), array( 'sp-fonts' ), '2.0.0' );
+	// Remove block library CSS on the front end: the theme styles content itself.
+	wp_dequeue_style( 'wp-block-library' );
+	wp_dequeue_style( 'global-styles' );
+	wp_dequeue_style( 'classic-theme-styles' );
+}, 20 );
+
+// Remove emoji scripts for speed.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+add_filter( 'wp_resource_hints', function ( $urls, $type ) {
+	if ( 'preconnect' === $type ) {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+	}
+	return $urls;
+}, 10, 2 );
+
+/** Inline SVG icons (stroke style). */
+function sp_icon( $name ) {
+	$p = array(
+		'sport'   => '<circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 3 2.5 15 0 18M3.6 9h16.8M3.6 15h16.8"/>',
+		'local'   => '<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+		'news'    => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10M7 16h7"/>',
+		'movie'   => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+		'kids'    => '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 10h.01M15 10h.01"/>',
+		'globe'   => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+		'ppv'     => '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+		'request' => '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',
+		'tv'      => '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+		'stick'   => '<rect x="8" y="2" width="8" height="20" rx="3"/><path d="M12 6h.01"/>',
+		'phone'   => '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+		'tablet'  => '<rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/>',
+		'laptop'  => '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+		'box'     => '<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 12.5h.01M11 12.5h6"/>',
+		'wa'      => '<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2.4 2.1 4.4 4.6 5l1-1.2 2 .8-.4 1.6c-3.8.4-8-3.6-8-7.6L9.8 7.6l.8 2z"/>',
+	);
+	return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( isset( $p[ $name ] ) ? $p[ $name ] : '' ) . '</svg>';
+}
+
+/** WhatsApp link with a prefilled message. */
+function sp_wa_url( $text = '' ) {
+	if ( '' === $text ) {
+		$text = 'Hi! I would like to know more about your IPTV subscription plans.';
+	}
+	return 'https://wa.me/' . SP_WA_NUMBER . '?text=' . rawurlencode( $text );
+}
+
+/** Plan data. Prices in USD. */
+function sp_plans() {
+	return array(
+		'standard' => array(
+			'label'    => 'Standard',
+			'channels' => '19,000+',
+			'items'    => array(
+				array( '1 month', 1, 13 ),
+				array( '3 months', 3, 23 ),
+				array( '6 months', 6, 38 ),
+				array( '12 months', 12, 58, 'Best value' ),
+				array( '24 months', 24, 110 ),
+				array( '3 years', 36, 145 ),
+			),
+			'multi'    => array(
+				array( '12 months, 2 devices', 12, 110, '', 2 ),
+				array( '12 months, 3 devices', 12, 145, '', 3 ),
+				array( '12 months, 4 devices', 12, 180, '', 4 ),
+			),
+		),
+		'elite'    => array(
+			'label'    => 'Elite',
+			'channels' => '55,000+',
+			'items'    => array(
+				array( '1 month', 1, 20 ),
+				array( '3 months', 3, 40 ),
+				array( '6 months', 6, 60 ),
+				array( '12 months', 12, 100, 'Most channels' ),
+				array( '24 months', 24, 180 ),
+			),
+			'multi'    => array(
+				array( '12 months, 2 devices', 12, 180, '', 2 ),
+				array( '12 months, 3 devices', 12, 255, '', 3 ),
+				array( '12 months, 4 devices', 12, 330, '', 4 ),
+			),
+		),
+	);
+}
+
+function sp_plan_card( $tier_label, $channels, $p ) {
+	list( $len, $months, $price ) = $p;
+	$tag     = isset( $p[3] ) ? $p[3] : '';
+	$devices = isset( $p[4] ) ? (int) $p[4] : 1;
+	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . ( $devices > 1 ? ' per device / month' : ' per month' ) : 'No contract';
+	$msg     = sprintf( 'Hi! I would like the %s plan, %s ($%d). Can you send me a login to test first?', $tier_label, $len, $price );
+	$out     = '<div class="plan' . ( $tag ? ' best' : '' ) . '">';
+	if ( $tag ) {
+		$out .= '<span class="tag">' . esc_html( $tag ) . '</span>';
+	}
+	$out .= '<div class="len">' . esc_html( $len ) . '</div>';
+	$out .= '<div class="price">$' . (int) $price . '</div>';
+	$out .= '<div class="pm">' . esc_html( $pm ) . '</div>';
+	$out .= '<a class="btn btn-wa btn-sm" href="' . esc_url( sp_wa_url( $msg ) ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Order</a>';
+	$out .= '</div>';
+	return $out;
+}
+
+/** [sp_plans tier="both|standard|elite" multi="1"] */
+add_shortcode( 'sp_plans', function ( $atts ) {
+	$a     = shortcode_atts( array( 'tier' => 'both', 'multi' => '1' ), $atts );
+	$plans = sp_plans();
+	$tiers = 'both' === $a['tier'] ? array( 'standard', 'elite' ) : array( $a['tier'] );
+	$uid   = 'p' . wp_rand( 1000, 9999 );
+	$out   = '<div class="sp-plans" id="' . $uid . '">';
+	if ( count( $tiers ) > 1 ) {
+		$out .= '<div class="plan-tabs" role="tablist">';
+		foreach ( $tiers as $i => $t ) {
+			$out .= '<button type="button" role="tab" aria-selected="' . ( 0 === $i ? 'true' : 'false' ) . '" data-panel="' . $uid . '-' . $t . '">' . esc_html( $plans[ $t ]['label'] . ' · ' . $plans[ $t ]['channels'] ) . '</button>';
+		}
+		$out .= '</div>';
+	}
+	foreach ( $tiers as $i => $t ) {
+		$tier  = $plans[ $t ];
+		$out  .= '<div class="plan-panel" id="' . $uid . '-' . $t . '"' . ( $i > 0 ? ' hidden' : '' ) . '>';
+		$out  .= '<div class="plans">';
+		foreach ( $tier['items'] as $p ) {
+			$out .= sp_plan_card( $tier['label'], $tier['channels'], $p );
+		}
+		$out .= '</div>';
+		if ( '1' === $a['multi'] ) {
+			$out .= '<h3>' . esc_html( $tier['label'] ) . ' multi-device · 2 to 4 screens at once</h3><div class="plans">';
+			foreach ( $tier['multi'] as $p ) {
+				$out .= sp_plan_card( $tier['label'], $tier['channels'], $p );
+			}
+			$out .= '</div>';
+		}
+		$out .= '</div>';
+	}
+	$out .= '<p class="plan-meta">Prices in US dollars for customers in the USA and Canada. One-time payment, no automatic renewal. You get your login first and pay only after it works.</p>';
+	$out .= '</div>';
+	return $out;
+} );
+
+/** [sp_wa text="Button text" msg="Prefilled message"] */
+add_shortcode( 'sp_wa', function ( $atts ) {
+	$a = shortcode_atts( array( 'text' => 'Order on WhatsApp', 'msg' => '', 'style' => 'wa' ), $atts );
+	return '<a class="btn btn-' . esc_attr( $a['style'] ) . '" href="' . esc_url( sp_wa_url( $a['msg'] ) ) . '" rel="nofollow">' . ( 'wa' === $a['style'] ? sp_icon( 'wa' ) : '' ) . esc_html( $a['text'] ) . '</a>';
+} );
+
+/** [sp_cta] closing call to action. */
+add_shortcode( 'sp_cta', function ( $atts ) {
+	$a = shortcode_atts( array( 'title' => 'Test it on your own TV before you pay', 'text' => 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only when everything works.' ), $atts );
+	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-ghost" href="' . esc_url( home_url( '/free-trial/' ) ) . '">Free 24-hour trial</a></div>';
+} );
+
+/** [sp_faq] renders FAQ stored in post meta _sp_faq (JSON list of [q, a]) plus FAQPage schema. */
+add_shortcode( 'sp_faq', function () {
+	$raw = get_post_meta( get_the_ID(), '_sp_faq', true );
+	$faq = $raw ? json_decode( $raw, true ) : array();
+	if ( empty( $faq ) ) {
+		return '';
+	}
+	$out    = '<div class="faq">';
+	$schema = array();
+	foreach ( $faq as $item ) {
+		$out     .= '<details><summary>' . esc_html( $item[0] ) . '</summary><div>' . wp_kses_post( wpautop( $item[1] ) ) . '</div></details>';
+		$schema[] = array(
+			'@type'          => 'Question',
+			'name'           => $item[0],
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $item[1] ) ),
+		);
+	}
+	$out .= '</div>';
+	$out .= '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $schema ) ) . '</script>';
+	return $out;
+} );
+
+/** [sp_niche_list] cards for child pages of /iptv-for/. */
+add_shortcode( 'sp_niche_list', function () {
+	$hub = get_page_by_path( 'iptv-for' );
+	if ( ! $hub ) {
+		return '';
+	}
+	$kids = get_pages( array( 'parent' => $hub->ID, 'sort_column' => 'menu_order,post_title' ) );
+	if ( ! $kids ) {
+		return '';
+	}
+	$out = '<div class="grid grid-3">';
+	foreach ( $kids as $k ) {
+		$card = get_post_meta( $k->ID, '_sp_card', true );
+		$out .= '<div class="card"><h3>' . esc_html( $k->post_title ) . '</h3><p>' . esc_html( $card ) . '</p><a class="more" href="' . esc_url( get_permalink( $k ) ) . '">See what is included →</a></div>';
+	}
+	return $out . '</div>';
+} );
+
+/** Product / offer schema on pages flagged with _sp_offer meta. */
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'page' ) ) {
+		return;
+	}
+	$offer = get_post_meta( get_queried_object_id(), '_sp_offer', true );
+	if ( ! $offer ) {
+		return;
+	}
+	$hub           = get_page_by_path( 'iptv-for' );
+	$standard_only = ( $hub && (int) wp_get_post_parent_id( get_queried_object_id() ) === (int) $hub->ID ) || in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'iptv-usa', 'iptv-canada' ), true );
+	$schema = array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'Product',
+		'name'        => get_the_title( get_queried_object_id() ),
+		'description' => wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) ),
+		'brand'       => array( '@type' => 'Brand', 'name' => 'IPTV Smarters Pro Service' ),
+		'image'       => get_template_directory_uri() . '/og-image.png',
+		'offers'      => array(
+			'@type'         => 'AggregateOffer',
+			'priceCurrency' => 'USD',
+			'lowPrice'      => '13',
+			'highPrice'     => $standard_only ? '180' : '330',
+			'offerCount'    => $standard_only ? '9' : '17',
+			'availability'  => 'https://schema.org/InStock',
+			'url'           => get_permalink( get_queried_object_id() ),
+		),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . "</script>\n";
+} );
+
+/** Simple breadcrumb. */
+function sp_breadcrumb() {
+	if ( is_front_page() ) {
+		return;
+	}
+	echo '<nav class="crumbs" aria-label="Breadcrumb"><a href="' . esc_url( home_url( '/' ) ) . '">Home</a>';
+	if ( is_singular( 'page' ) ) {
+		$anc = array_reverse( get_post_ancestors( get_the_ID() ) );
+		foreach ( $anc as $id ) {
+			echo ' › <a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a>';
+		}
+	} elseif ( is_singular( 'post' ) ) {
+		$blog = get_option( 'page_for_posts' );
+		if ( $blog ) {
+			echo ' › <a href="' . esc_url( get_permalink( $blog ) ) . '">' . esc_html( get_the_title( $blog ) ) . '</a>';
+		}
+	}
+	echo ' › <span aria-current="page">' . esc_html( is_home() ? 'Blog' : get_the_title() ) . '</span></nav>';
+}
+
+/** Fallback menu if none assigned. */
+function sp_menu_fallback() {
+	echo '<ul><li><a href="' . esc_url( home_url( '/' ) ) . '">Home</a></li></ul>';
+}
+
+// Tabs + mobile nav, tiny inline script.
+add_action( 'wp_footer', function () {
+	?>
+	<script>
+	document.addEventListener('click',function(e){
+		var b=e.target.closest('.plan-tabs button');
+		if(b){var w=b.closest('.sp-plans');w.querySelectorAll('.plan-tabs button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');w.querySelectorAll('.plan-panel').forEach(function(p){p.hidden=p.id!==b.dataset.panel});}
+		var t=e.target.closest('.nav-toggle');
+		if(t){var n=document.getElementById('site-nav');var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');}
+	});
+	</script>
+	<?php
+}, 50 );
+
+/** Device brand logo tiles. [sp_brands] */
+function sp_brand_tiles() {
+	$brands = include get_template_directory() . '/brands.php';
+	$out    = '<div class="brands" role="list">';
+	foreach ( $brands as $b ) {
+		list( $label, $path, $color, $text, $style, $vb ) = $b;
+		list( , , $vw, $vh ) = array_map( 'floatval', explode( ' ', $vb ) );
+		$wide = $vh > 0 && ( $vw / $vh ) > 1.8;
+		$out .= '<div class="brand-tile" role="listitem" title="' . esc_attr( $label ) . '"><span class="sr">' . esc_html( $label ) . '</span>';
+		if ( 'fire' === $style ) {
+			$out .= '<span class="bt-fire">fire&thinsp;tv</span>';
+		} elseif ( 'win' === $style ) {
+			$out .= '<svg class="bt-ico" viewBox="0 0 24 24" aria-hidden="true" style="color:' . esc_attr( $color ) . '"><path fill="currentColor" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12.1h8v7.7l-8-1.1zM11 12.1h11v9.3l-11-1.5z"/></svg><span class="bt-txt" style="color:' . esc_attr( $color ) . ';font-weight:600">Windows</span>';
+		} elseif ( 'tcl' === $style ) {
+			$out .= '<span class="bt-box" style="background:' . esc_attr( $color ) . '">TCL</span>';
+		} elseif ( $path ) {
+			$out .= '<svg class="bt-ico' . ( $wide ? ' bt-wide' : '' ) . '" viewBox="' . esc_attr( $vb ) . '" aria-hidden="true"><path fill="' . esc_attr( $color ) . '" d="' . esc_attr( $path ) . '"/></svg>';
+			if ( $text ) {
+				$out .= '<span class="bt-txt bt-' . esc_attr( $style ) . '" style="color:' . esc_attr( 'lg' === $style ? '#6b6b6b' : $color ) . '">' . esc_html( $text ) . '</span>';
+			}
+		} else {
+			$out .= '<span class="bt-word bt-' . esc_attr( $style ) . '" style="color:' . esc_attr( $color ) . '">' . esc_html( $text ) . '</span>';
+		}
+		$out .= '</div>';
+	}
+	return $out . '</div>';
+}
+add_shortcode( 'sp_brands', 'sp_brand_tiles' );
+
+/* ---------- SEO / structured data fixes ---------- */
+
+define( 'SP_BRAND', 'IPTV Smarters Pro Service' );
+
+function sp_asset( $file ) {
+	return get_template_directory_uri() . '/' . $file;
+}
+
+// One-time Rank Math settings: real brand name, logo, share image, no author archives, no Article schema on pages.
+add_action( 'admin_init', function () {
+	if ( get_option( 'sp_rankmath_v1' ) || ! defined( 'RANK_MATH_VERSION' ) ) {
+		return;
+	}
+	$o = get_option( 'rank-math-options-titles', array() );
+	$o = is_array( $o ) ? $o : array();
+	$o['knowledgegraph_type']           = 'company';
+	$o['knowledgegraph_name']           = SP_BRAND;
+	$o['website_name']                  = SP_BRAND;
+	$o['website_alternate_name']        = 'IPTV Smarters Pro Service USA';
+	$o['knowledgegraph_logo']           = sp_asset( 'logo.png' );
+	$o['open_graph_image']              = sp_asset( 'og-image.png' );
+	$o['disable_author_archives']       = 'on';
+	$o['pt_page_default_rich_snippet']  = 'off';
+	$o['pt_post_default_rich_snippet']  = 'article';
+	update_option( 'rank-math-options-titles', $o );
+	update_option( 'blogname', SP_BRAND );
+	update_option( 'sp_rankmath_v1', 1 );
+} );
+
+// Clean Rank Math's JSON-LD on every request (works even before the settings above are saved).
+add_filter( 'rank_math/json_ld', function ( $data ) {
+	$org_id = home_url( '/#organization' );
+	foreach ( $data as $key => $entity ) {
+		if ( ! is_array( $entity ) || empty( $entity['@type'] ) ) {
+			continue;
+		}
+		$types = (array) $entity['@type'];
+		if ( in_array( 'Organization', $types, true ) || 'publisher' === $key ) {
+			$data[ $key ] = array(
+				'@type'        => 'Organization',
+				'@id'          => $org_id,
+				'name'         => SP_BRAND,
+				'url'          => home_url( '/' ),
+				'logo'         => array( '@type' => 'ImageObject', 'url' => sp_asset( 'logo.png' ), 'width' => 512, 'height' => 512 ),
+				'image'        => sp_asset( 'og-image.png' ),
+				'areaServed'   => array( 'US', 'CA' ),
+				'contactPoint' => array( '@type' => 'ContactPoint', 'contactType' => 'customer support', 'telephone' => '+1-207-955-1166', 'availableLanguage' => 'English', 'areaServed' => array( 'US', 'CA' ) ),
+			);
+			continue;
+		}
+		if ( in_array( 'Person', $types, true ) ) {
+			unset( $data[ $key ] ); // drop the "admin" author entity
+			continue;
+		}
+		if ( in_array( 'WebSite', $types, true ) ) {
+			$data[ $key ]['name']      = SP_BRAND;
+			$data[ $key ]['publisher'] = array( '@id' => $org_id );
+		}
+		if ( in_array( 'WebPage', $types, true ) ) {
+			unset( $data[ $key ]['author'] );
+			$data[ $key ]['about'] = array( '@id' => $org_id );
+		}
+		if ( array_intersect( $types, array( 'Article', 'BlogPosting', 'NewsArticle' ) ) ) {
+			if ( is_page() || is_front_page() ) {
+				unset( $data[ $key ] ); // pages are service pages, not articles
+			} else {
+				$data[ $key ]['author']    = array( '@id' => $org_id );
+				$data[ $key ]['publisher'] = array( '@id' => $org_id );
+				$data[ $key ]['image']     = sp_asset( 'og-image.png' );
+			}
+		}
+	}
+	return $data;
+}, 99 );
+
+// Default share image if a page has none.
+add_filter( 'rank_math/opengraph/facebook/image', function ( $img ) {
+	return $img ? $img : sp_asset( 'og-image.png' );
+} );
+add_filter( 'rank_math/opengraph/twitter/image', function ( $img ) {
+	return $img ? $img : sp_asset( 'og-image.png' );
+} );
+add_filter( 'rank_math/opengraph/facebook/og_site_name', function () {
+	return SP_BRAND;
+} );
+
+// Favicon if none set in WordPress.
+add_action( 'wp_head', function () {
+	if ( ! has_site_icon() ) {
+		echo '<link rel="icon" href="' . esc_url( sp_asset( 'favicon-32.png' ) ) . '" sizes="32x32" type="image/png">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( sp_asset( 'favicon-512.png' ) ) . '" sizes="512x512" type="image/png">' . "\n";
+		echo '<link rel="apple-touch-icon" href="' . esc_url( sp_asset( 'apple-touch-icon.png' ) ) . '">' . "\n";
+	}
+	// BreadcrumbList on inner pages.
+	if ( is_front_page() || ! is_singular() ) {
+		return;
+	}
+	$items = array( array( 'Home', home_url( '/' ) ) );
+	$id    = get_queried_object_id();
+	if ( is_singular( 'post' ) && get_option( 'page_for_posts' ) ) {
+		$b       = get_option( 'page_for_posts' );
+		$items[] = array( get_the_title( $b ), get_permalink( $b ) );
+	}
+	foreach ( array_reverse( get_post_ancestors( $id ) ) as $a ) {
+		$items[] = array( get_the_title( $a ), get_permalink( $a ) );
+	}
+	$items[] = array( get_the_title( $id ), get_permalink( $id ) );
+	$list    = array();
+	foreach ( $items as $i => $it ) {
+		$list[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => wp_strip_all_tags( $it[0] ), 'item' => $it[1] );
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list ) ) . "</script>\n";
+}, 5 );
