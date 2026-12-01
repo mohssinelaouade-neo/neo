@@ -226,7 +226,7 @@ add_action( 'wp_head', function () {
 		return;
 	}
 	$hub           = get_page_by_path( 'iptv-for' );
-	$standard_only = ( $hub && (int) wp_get_post_parent_id( get_queried_object_id() ) === (int) $hub->ID ) || in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'iptv-usa', 'iptv-canada' ), true );
+	$standard_only = ( $hub && (int) wp_get_post_parent_id( get_queried_object_id() ) === (int) $hub->ID ) || in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'iptv-service-provider-usa', 'iptv-service-provider-canada' ), true );
 	$schema = array(
 		'@context'    => 'https://schema.org',
 		'@type'       => 'Product',
