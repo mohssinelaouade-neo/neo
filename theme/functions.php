@@ -428,3 +428,71 @@ add_action( 'wp_head', function () {
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list ) ) . "</script>\n";
 }, 5 );
+
+/**
+ * Rank Math safety net. If Rank Math's modules were never initialised (no setup wizard run),
+ * switch on the sitemap and schema modules once, and print our own title, description,
+ * canonical and Open Graph tags whenever Rank Math is not printing its head.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'tm_rankmath_modules_v1' ) || ! defined( 'RANK_MATH_VERSION' ) ) {
+		return;
+	}
+	$mods = (array) get_option( 'rank_math_modules', array() );
+	$mods = array_values( array_unique( array_merge( $mods, array( 'link-counter', 'seo-analysis', 'sitemap', 'rich-snippet' ) ) ) );
+	update_option( 'rank_math_modules', $mods );
+	update_option( 'rank_math_is_configured', true );
+	update_option( 'rank_math_wizard_completed', true );
+	update_option( 'tm_rankmath_modules_v1', 1 );
+	flush_rewrite_rules( false );
+}, 20 );
+
+function tm_seo_fields() {
+	if ( is_front_page() ) {
+		$id = (int) get_option( 'page_on_front' );
+	} elseif ( is_home() ) {
+		$id = (int) get_option( 'page_for_posts' );
+	} elseif ( is_singular() ) {
+		$id = get_queried_object_id();
+	} else {
+		return null;
+	}
+	if ( ! $id ) {
+		return null;
+	}
+	return array(
+		'id'    => $id,
+		'title' => (string) get_post_meta( $id, 'rank_math_title', true ),
+		'desc'  => (string) get_post_meta( $id, 'rank_math_description', true ),
+		'url'   => is_front_page() ? home_url( '/' ) : get_permalink( $id ),
+	);
+}
+
+add_filter( 'pre_get_document_title', function ( $t ) {
+	$f = tm_seo_fields();
+	return ( $f && '' !== $f['title'] ) ? $f['title'] : $t;
+}, 5 );
+
+add_action( 'wp_head', function () {
+	if ( did_action( 'rank_math/head' ) ) {
+		return;
+	}
+	$f = tm_seo_fields();
+	if ( ! $f ) {
+		return;
+	}
+	$title = '' !== $f['title'] ? $f['title'] : wp_get_document_title();
+	if ( '' !== $f['desc'] ) {
+		echo '<meta name="description" content="' . esc_attr( $f['desc'] ) . '">' . "\n";
+	}
+	echo '<meta property="og:locale" content="en_US">' . "\n";
+	echo '<meta property="og:type" content="' . ( is_single() ? 'article' : 'website' ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
+	if ( '' !== $f['desc'] ) {
+		echo '<meta property="og:description" content="' . esc_attr( $f['desc'] ) . '">' . "\n";
+	}
+	echo '<meta property="og:url" content="' . esc_url( $f['url'] ) . '">' . "\n";
+	echo '<meta property="og:site_name" content="' . esc_attr( SP_BRAND ) . '">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url( get_template_directory_uri() . '/og-image.png' ) . '">' . "\n";
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+}, 99 );
