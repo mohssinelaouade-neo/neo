@@ -445,8 +445,15 @@
    "content": "<p><strong>Short answer:</strong> most TiviMate problems come from the playlist (login, server, expiry), the device (cache, storage) or the connection. Work through the list below.</p>\n<h2>1. Playlist will not load</h2><p>Check the Xtream username, password and server in <strong>Settings → Playlists</strong>. Then choose <strong>Update playlist</strong>.</p>\n<h2>2. Error codes</h2><p>401 means the login was refused. See <a href=\"/tivimate-error-code-401/\">error 401</a>.</p>\n<h2>3. Channels list but will not play</h2><p>Another screen may be using a 1-device login. Stop it, or use a multi-device plan.</p>\n<h2>4. Empty TV guide</h2><p>Update the EPG and wait. See <a href=\"/tivimate-epg-setup/\">EPG setup</a>.</p>\n<h2>5. Black screen</h2><p>Try another channel. If all are black, restart the device and check the playback settings, such as the video decoder option if your version offers it.</p>\n<h2>6. App crashes or freezes</h2><p>Clear TiviMate's cache (not data) in the device's app settings, and free some storage.</p>\n<h2>7. Premium features missing</h2><p>Sign in again with your TiviMate account. See <a href=\"/tivimate-companion-app/\">Companion app</a>.</p>\n<h2>8. Buffering</h2><p>See <a href=\"/tivimate-buffering-fix/\">9 buffering fixes</a>.</p>\n<h2>9. Wrong programme times</h2><p>Adjust the EPG time shift for the source.</p>\n<h2>10. Nothing helps</h2><p>Delete and re-add the playlist with Xtream Codes, then restart the router and device.</p>\n<h2>Frequently asked questions</h2><h3>Is TiviMate down?</h3><p>TiviMate is a player on your device; when channels stop, it is usually the provider or the connection.</p>\n<h3>Need a login for TiviMate?</h3><p>We send an Xtream Codes test login on WhatsApp before you pay. See the <a href=\"/free-trial/\">free trial</a> or <a href=\"/tivimate-iptv-subscription/\">plans from $13</a>.</p>"
   }
  ],
- "remove": [],
- "redirects": {},
+ "remove": [
+  {
+   "type": "post",
+   "slug": "hello-world"
+  }
+ ],
+ "redirects": {
+  "/hello-world/": "/blog/"
+ },
  "settings": {
   "blogname": "TiviMate IPTV Provider",
   "blogdescription": "IPTV service for TiviMate in the USA & Canada. Test your login in TiviMate before you pay.",

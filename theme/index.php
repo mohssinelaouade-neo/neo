@@ -2,7 +2,7 @@
 <section class="page-hero"><div class="wrap">
 	<?php sp_breadcrumb(); ?>
 	<span class="eyebrow">Guides</span>
-	<h1 class="rise"><?php echo is_home() ? 'IPTV guides &amp; straight answers' : esc_html( get_the_archive_title() ); ?></h1>
+	<h1 class="rise"><?php echo is_home() ? 'IPTV guides &amp; straight answers' : esc_html( wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
 	<p class="post-meta">Setup help, prices and honest answers for viewers in the USA and Canada.</p>
 </div></section>
 <div class="wrap">

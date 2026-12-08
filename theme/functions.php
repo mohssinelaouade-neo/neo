@@ -496,3 +496,37 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:image" content="' . esc_url( get_template_directory_uri() . '/og-image.png' ) . '">' . "\n";
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }, 99 );
+
+/**
+ * Keep thin archive pages (category, tag, author) out of search results and out of the
+ * sitemaps, and drop the users sitemap so the login name is not listed. Added after the
+ * Dec 2026 SEO audit.
+ */
+function sp_is_thin_archive() {
+	return is_category() || is_tag() || is_author();
+}
+add_filter( 'rank_math/frontend/robots', function ( $robots ) {
+	if ( sp_is_thin_archive() ) {
+		$robots['index']  = 'noindex';
+		$robots['follow'] = 'follow';
+	}
+	return $robots;
+} );
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( sp_is_thin_archive() ) {
+		unset( $robots['index'] );
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+} );
+add_filter( 'rank_math/sitemap/exclude_taxonomy', function ( $exclude, $taxonomy ) {
+	return in_array( $taxonomy, array( 'category', 'post_tag' ), true ) ? true : $exclude;
+}, 10, 2 );
+add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}, 10, 2 );
+add_filter( 'wp_sitemaps_taxonomies', function ( $taxonomies ) {
+	unset( $taxonomies['category'], $taxonomies['post_tag'] );
+	return $taxonomies;
+} );
