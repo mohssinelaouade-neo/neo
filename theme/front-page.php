@@ -2,7 +2,7 @@
 <?php while ( have_posts() ) : the_post(); ?>
 
 <section class="hero">
-	<div class="planet" aria-hidden="true"></div>
+	<div class="hero-photo" aria-hidden="true"></div><div class="planet" aria-hidden="true"></div>
 	<div class="wrap">
 		<span class="pill rise">Welcome to <em>Smarters Pro</em> · USA &amp; Canada</span>
 		<h1 class="rise d1">IPTV Smarters Pro Service <em>Test it before you pay</em></h1>
@@ -26,23 +26,23 @@
 
 <div class="posters" aria-label="Live TV and on-demand categories">
 	<div class="poster pt-sport">
-		<svg class="art" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3"><rect x="30" y="240" width="240" height="230" rx="4"/><path d="M30 355h240M150 240v230"/><circle cx="150" cy="355" r="38"/></g><g fill="rgba(255,255,255,.85)"><circle cx="60" cy="60" r="10"/><circle cx="90" cy="60" r="10"/><circle cx="210" cy="60" r="10"/><circle cx="240" cy="60" r="10"/></g><path d="M50 70L0 240M75 70L120 240M225 70L180 240M250 70L300 240" stroke="rgba(255,255,255,.12)" stroke-width="40"/></svg>
+		<img class="art" src="https://images.unsplash.com/photo-1762013315117-1c8005ad2b41?w=700&q=70&auto=format&fit=crop" alt="Packed stadium at night during a live game" loading="lazy" decoding="async" width="600" height="1000">
 		<b>live<br>sports<small>NFL · NBA · NHL · MLB</small></b>
 	</div>
 	<div class="poster pt-ppv">
-		<svg class="art" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(255,255,255,.35)" stroke-width="4"><path d="M0 180h300M0 215h300M0 250h300"/></g><g fill="rgba(0,0,0,.35)"><circle cx="105" cy="120" r="34"/><circle cx="195" cy="120" r="34"/></g><path d="M150 40l12 34h36l-29 21 11 34-30-21-30 21 11-34-29-21h36z" fill="rgba(255,255,255,.18)"/></svg>
+		<img class="art" src="https://images.unsplash.com/photo-1564097147829-44f8c74a8549?w=700&q=70&auto=format&fit=crop" alt="Boxing ring under arena lights" loading="lazy" decoding="async" width="600" height="1000">
 		<b>PPV<br>fights<small>UFC · Boxing · included</small></b>
 	</div>
 	<div class="poster pt-movie">
-		<svg class="art" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.12)"><rect x="40" y="40" width="220" height="150" rx="8"/></g><g fill="rgba(0,0,0,.35)"><rect x="40" y="40" width="22" height="150"/><rect x="238" y="40" width="22" height="150"/></g><g fill="rgba(255,255,255,.35)"><rect x="46" y="52" width="10" height="12" rx="2"/><rect x="46" y="84" width="10" height="12" rx="2"/><rect x="46" y="116" width="10" height="12" rx="2"/><rect x="46" y="148" width="10" height="12" rx="2"/><rect x="244" y="52" width="10" height="12" rx="2"/><rect x="244" y="84" width="10" height="12" rx="2"/><rect x="244" y="116" width="10" height="12" rx="2"/><rect x="244" y="148" width="10" height="12" rx="2"/></g><path d="M130 90l44 25-44 25z" fill="rgba(255,255,255,.7)"/></svg>
+		<img class="art" src="https://images.unsplash.com/photo-1762541693135-fb989de961e1?w=700&q=70&auto=format&fit=crop" alt="Projector beams in a cinema" loading="lazy" decoding="async" width="600" height="1000">
 		<b>movies<small>New &amp; classic films</small></b>
 	</div>
 	<div class="poster pt-series">
-		<svg class="art" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.14)"><rect x="34" y="50" width="70" height="100" rx="6"/><rect x="115" y="50" width="70" height="100" rx="6"/><rect x="196" y="50" width="70" height="100" rx="6"/><rect x="34" y="162" width="70" height="100" rx="6"/><rect x="115" y="162" width="70" height="100" rx="6"/><rect x="196" y="162" width="70" height="100" rx="6"/></g></svg>
+		<img class="art" src="https://images.unsplash.com/photo-1548095115-45697e222a58?w=700&q=70&auto=format&fit=crop" alt="Family watching a show on TV" loading="lazy" decoding="async" width="600" height="1000">
 		<b>series<small>Full seasons</small></b>
 	</div>
 	<div class="poster pt-local">
-		<svg class="art" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="60" width="220" height="140" rx="10" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="3"/><path d="M120 225h60M150 200v25" stroke="rgba(255,255,255,.3)" stroke-width="4"/><path d="M150 95c-18 0-32 14-32 32 0 24 32 50 32 50s32-26 32-50c0-18-14-32-32-32z" fill="rgba(255,255,255,.55)"/><circle cx="150" cy="127" r="11" fill="#2b2b33"/></svg>
+		<img class="art" src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=700&q=70&auto=format&fit=crop" alt="Flat screen TV in a living room" loading="lazy" decoding="async" width="600" height="1000">
 		<b>local<br>channels<small>USA &amp; Canada</small></b>
 	</div>
 </div>

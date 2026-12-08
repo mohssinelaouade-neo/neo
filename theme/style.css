@@ -143,6 +143,8 @@ p { margin: 0 0 1em; }
 		radial-gradient(1px 1px at 96% 70%, rgba(255,255,255,.5), transparent 70%),
 		#03000a;
 }
+.hero-photo { position: absolute; z-index: -1; inset: 0; background: url("https://images.unsplash.com/photo-1745661554426-66afd48de282?w=1920&q=70&auto=format&fit=crop") center 30% / cover no-repeat; opacity: .55; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,0,10,.2), rgba(3,0,10,.1) 50%, #04010a 100%); }
 .planet {
 	position: absolute; z-index: -1; left: 50%; top: 28px;
 	width: min(1100px, 150vw); aspect-ratio: 1; transform: translateX(-50%);
@@ -192,14 +194,16 @@ p { margin: 0 0 1em; }
 	position: relative; aspect-ratio: 3 / 5; overflow: hidden; border-radius: 4px;
 	display: flex; align-items: flex-end; justify-content: center; padding: 18px 10px 26px;
 }
-.poster svg.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.25) 55%, var(--tint, rgba(60,10,120,.85)) 100%); }
+.poster b { z-index: 1; }
 .poster b { position: relative; font: 800 clamp(20px, 2.6vw, 38px)/.95 var(--font); color: #fff; text-align: center; letter-spacing: -.02em; text-shadow: 0 4px 20px rgba(0,0,0,.45); }
 .poster b small { display: block; font-size: .45em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; opacity: .9; }
-.pt-sport { background: linear-gradient(180deg, #0c2a14, #0e5d2c 55%, #13a34a); }
-.pt-ppv { background: linear-gradient(180deg, #2b0505, #8b0d12 60%, #e3161e); }
-.pt-movie { background: linear-gradient(180deg, #120318, #3d0a55 55%, #8c2bd8); }
-.pt-series { background: linear-gradient(180deg, #031a34, #0a63b8 60%, #19a4ff); }
-.pt-local { background: linear-gradient(180deg, #0c0c0f, #2b2b33 60%, #5c5c66); }
+.pt-sport { --tint: rgba(10,90,40,.9); background: #111; }
+.pt-ppv { --tint: rgba(150,10,20,.9); background: #111; }
+.pt-movie { --tint: rgba(90,20,160,.9); background: #111; }
+.pt-series { --tint: rgba(10,80,170,.9); background: #111; }
+.pt-local { --tint: rgba(20,20,26,.92); background: #111; }
 @media (max-width: 760px) {
 	.posters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 	.posters::-webkit-scrollbar { display: none; }
@@ -391,6 +395,8 @@ tr:last-child td { border-bottom: 0; }
 	position: relative; overflow: hidden; border-radius: 4px; text-align: center;
 	padding: 90px 24px 100px; margin: 0 auto; max-width: 1180px;
 	background:
+		linear-gradient(180deg, rgba(18,4,40,.55), rgba(106,31,224,.75)),
+		url("https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=70&auto=format&fit=crop") center / cover,
 		radial-gradient(ellipse at 50% 0%, rgba(4,1,10,1) 0 30%, transparent 60%),
 		linear-gradient(180deg, #120428 0%, #3d0c99 55%, #6a1fe0 85%, #8b3dff 100%);
 }
