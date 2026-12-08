@@ -1,0 +1,15 @@
+<?php get_header(); ?>
+<?php while ( have_posts() ) : the_post(); ?>
+<section class="page-hero">
+	<div class="wrap">
+		<?php sp_breadcrumb(); ?>
+		<h1 class="rise"><?php the_title(); ?></h1>
+		<?php if ( ! in_array( get_post_field( 'post_name' ), array( 'privacy-policy', 'terms', 'refund-policy', 'contact', 'about' ), true ) ) : ?>
+		<div class="facts rise d1"><span>From $13 · or $4.83/mo yearly</span><span>Login first, pay after</span><span>Reply in 3–5 min</span><span>No auto-renewal</span></div>
+		<div class="rise d2"><a class="btn btn-wa" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like a test login. I am looking at: ' . get_the_title() ) ); ?>" rel="nofollow"><?php echo sp_icon( 'wa' ); ?>Get a test login</a> <a class="btn btn-ghost" href="<?php echo esc_url( home_url( '/iptv-plans/' ) ); ?>">All plans</a></div>
+		<?php endif; ?>
+	</div>
+</section>
+<div class="wrap"><div class="entry"><?php if ( 'setup-guide' === get_post_field( 'post_name' ) ) { echo '<h2 style="margin-top:8px">Compatible devices</h2>' . sp_brand_tiles(); } ?><?php the_content(); ?></div></div>
+<?php endwhile; ?>
+<?php get_footer(); ?>
