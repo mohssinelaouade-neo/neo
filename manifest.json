@@ -1,5 +1,5 @@
 {
- "version": 202612082015,
+ "version": 202612082025,
  "content": "content.json",
  "files": {
   "brands.php": "cddc618b21c974df30e32d4df82e0cbff5937ee7094a41e8eeaabab24c3a7390",
@@ -14,7 +14,7 @@
   "sync.php": "543a5652179723cedafc2a17306e50b12068f9b227d5e6213ba45c6067e9073c",
   "page.php": "9e5adb8fd0e95989f72839ea6b0ad00cae9c21b334c314ae4a6b0f969b983d31",
   "apple-touch-icon.png": "b46b46f50ca15ee847c43da1db52a65bcdc1d79a3807987a711b4928e3572c10",
-  "functions.php": "102f83caea38ec7aa6e4bf6d884f57874361c47ce97e23d80626fdf638fc1e61",
+  "functions.php": "e96cb65815600409874cc2fc43bf4466560b693800e0ecf3d0ef323506c17486",
   "favicon-32.png": "7b31083b55747f7c27ecb835395c25d25f8debf0130c7b066b5eea1004d9022c",
   "favicon-512.png": "c72b7f780a784937ee3dee89e6323db8ab40f1f667a421d0da02d17fef5a2ebc",
   "header.php": "e133bbb5446d46890e64adcd33ce49a79cb9f6d06a925097b7cbd551d907f80e"

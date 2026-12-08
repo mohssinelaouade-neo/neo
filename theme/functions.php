@@ -22,7 +22,7 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'sp-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,800&display=swap', array(), null );
-	wp_enqueue_style( 'sp-service', get_stylesheet_uri(), array( 'sp-fonts' ), '3.0.0' );
+	wp_enqueue_style( 'sp-service', get_stylesheet_uri(), array( 'sp-fonts' ), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 	// Remove block library CSS on the front end: the theme styles content itself.
 	wp_dequeue_style( 'wp-block-library' );
 	wp_dequeue_style( 'global-styles' );
