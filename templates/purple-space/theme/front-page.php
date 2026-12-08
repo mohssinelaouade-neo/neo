@@ -79,16 +79,17 @@
 	<div class="inner">
 		<div class="wrap">
 			<div class="sec-head"><h2>IPTV Smarters Pro on the TV you already own</h2><p>No new box, no technician. Fire TV Stick, smart TVs, Android boxes, phones, tablets and computers all work. The login runs in IPTV Smarters Pro and other popular players such as TiviMate and IBO Player. <a href="/setup-guide/">Setup guide →</a></p></div>
-			<div class="devs">
+			<div class="devs"><div class="devs-track">
 				<?php
 				$brands = include get_template_directory() . '/brands.php';
 				$pick   = array( 'Fire TV' => 'Fire TV Stick & Cube', 'Android TV' => 'TVs & boxes', 'Google TV' => 'Chromecast & onn.', 'Apple TV' => 'tvOS', 'iPhone & iPad' => 'iOS', 'Samsung' => 'Smart TVs', 'LG' => 'webOS TVs', 'Roku' => 'via other players', 'NVIDIA Shield' => 'Android TV', 'Windows' => 'PC & laptop', 'Chrome' => 'Web player', 'Xiaomi' => 'Mi Box', 'MAG' => 'Set-top boxes', 'Formuler' => 'Set-top boxes' );
+				for ( $pass = 0; $pass < 2; $pass++ ) {
 				foreach ( $brands as $b ) {
 					list( $label, $path, , $text, $style, $vb ) = $b;
 					if ( ! isset( $pick[ $label ] ) ) {
 						continue;
 					}
-					echo '<div class="dev"><div class="ic">';
+					echo '<div class="dev' . ( $pass ? ' dup' : '' ) . '"' . ( $pass ? ' aria-hidden="true"' : '' ) . '><div class="ic">';
 					if ( 'fire' === $style ) {
 						echo '<span class="wm">fire&thinsp;tv</span>';
 					} elseif ( 'win' === $style ) {
@@ -100,8 +101,9 @@
 					}
 					echo '</div><b>' . esc_html( $label ) . '</b><small>' . esc_html( $pick[ $label ] ) . '</small></div>';
 				}
+				}
 				?>
-			</div>
+			</div></div>
 		</div>
 	</div>
 </section>
@@ -131,20 +133,21 @@
 <section class="sec">
 	<div class="wrap">
 		<div class="sec-head"><h2>Everything cable gave you.<br>Minus the bill.</h2><p>We specialize in IPTV for the USA and Canada, with a focus on live sports, local channels and real setup help.</p></div>
+		<p class="swipe-hint">Swipe for more →</p>
 		<div class="features">
 			<?php
 			$cats = array(
-				array( 'sport', 'Live sports', 'Football, basketball, hockey, baseball, soccer and college games.' ),
-				array( 'ppv', 'PPV events', 'UFC and boxing fight nights, part of the plan, not an add-on.' ),
-				array( 'local', 'Local stations', 'US network affiliates and Canadian stations with local news.' ),
-				array( 'news', 'News', 'National and world news channels around the clock.' ),
-				array( 'movie', 'Movies & series', 'A huge on-demand library of films and full seasons.' ),
-				array( 'kids', 'Kids & family', 'Cartoons and family channels for the little ones.' ),
-				array( 'globe', 'International', 'Spanish, Arabic, Persian, Polish, Greek, Hindi and more.' ),
-				array( 'request', 'Ask for a channel', 'Something missing? Tell us and our team tries to add it.' ),
+				array( 'sport', 'Live sports', 'Football, basketball, hockey, baseball, soccer and college games.', '1768879045902-6412996b9d51' ),
+				array( 'ppv', 'PPV events', 'UFC and boxing fight nights, part of the plan, not an add-on.', '1564097147829-44f8c74a8549' ),
+				array( 'local', 'Local stations', 'US network affiliates and Canadian stations with local news.', '1594467974320-2cddc11e52bc' ),
+				array( 'news', 'News', 'National and world news channels around the clock.', '1593784991188-c899ca07263b' ),
+				array( 'movie', 'Movies & series', 'A huge on-demand library of films and full seasons.', '1595769816263-9b910be24d5f' ),
+				array( 'kids', 'Kids & family', 'Cartoons and family channels for the little ones.', '1758598738327-82de3cb31c56' ),
+				array( 'globe', 'International', 'Spanish, Arabic, Persian, Polish, Greek, Hindi and more.', '1692188071339-2825a8a997f1' ),
+				array( 'request', 'Ask for a channel', 'Something missing? Tell us and our team tries to add it.', '1584905066893-7d5c142ba4e1' ),
 			);
 			foreach ( $cats as $c ) {
-				echo '<div class="feature">' . sp_icon( $c[0] ) . '<div><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p></div></div>';
+				echo '<div class="feature"><img src="https://images.unsplash.com/photo-' . esc_attr( $c[3] ) . '?w=600&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async" width="600" height="360"><div class="ft"><span class="fi">' . sp_icon( $c[0] ) . '</span><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p></div></div>';
 			}
 			?>
 		</div>
@@ -166,9 +169,20 @@
 		</div>
 		<div class="leagues">
 			<?php
-			$lg = array( array( 'NFL', 'Sundays to the Super Bowl' ), array( 'NBA', 'October to June' ), array( 'NHL', 'USA & Canada' ), array( 'MLB', '162 games' ), array( 'MLS', 'and Liga MX' ), array( 'UFC', 'PPV included' ), array( 'Boxing', 'PPV included' ), array( 'NCAA', 'Saturdays & March' ), array( 'Soccer', 'Europe\'s top leagues' ), array( 'CFL', 'Canadian football' ) );
+			$lg = array(
+				array( 'NFL', 'Sundays to the Super Bowl', '1768879045902-6412996b9d51' ),
+				array( 'NBA', 'October to June', '1770230512418-7aeb519dbe5d' ),
+				array( 'NHL', 'USA & Canada', '1580748141549-71748dbe0bdc' ),
+				array( 'MLB', '162 games', '1784550806155-01d8e2aba97a' ),
+				array( 'MLS', 'and Liga MX', '1762013315117-1c8005ad2b41' ),
+				array( 'UFC', 'PPV included', '1680022702604-292f21514497' ),
+				array( 'Boxing', 'PPV included', '1509563268479-0f004cf3f58b' ),
+				array( 'NCAA', 'Saturdays & March', '1781650104690-a5309d91a26b' ),
+				array( 'Soccer', 'Europe\'s top leagues', '1629217855633-79a6925d6c47' ),
+				array( 'CFL', 'Canadian football', '1758118473790-e626fa4c7c7c' ),
+			);
 			foreach ( $lg as $l ) {
-				echo '<div class="league">' . esc_html( $l[0] ) . ' <small>' . esc_html( $l[1] ) . '</small></div>';
+				echo '<div class="league"><img src="https://images.unsplash.com/photo-' . esc_attr( $l[2] ) . '?w=360&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async" width="360" height="240"><span>' . esc_html( $l[0] ) . ' <small>' . esc_html( $l[1] ) . '</small></span></div>';
 			}
 			?>
 		</div>
@@ -179,9 +193,18 @@
 	<div class="wrap split">
 		<div class="genres">
 			<?php
-			$sh = array( array( 'Action', 'Blockbusters & thrillers' ), array( 'Drama', 'Full seasons' ), array( 'Comedy', 'Series & films' ), array( 'Family', 'Kids & animation' ), array( 'Docs', 'Nature, history, true crime' ), array( 'Latino', 'Novelas y cine' ), array( 'Bollywood', 'Hindi films' ), array( 'Arabic', 'Series & cinema' ) );
-			foreach ( $sh as $s ) {
-				echo '<div class="genre">' . esc_html( $s[0] ) . ' <small>' . esc_html( $s[1] ) . '</small></div>';
+			$sh = array(
+				array( 'Action', 'Blockbusters & thrillers', '1762541693135-fb989de961e1' ),
+				array( 'Drama', 'Full seasons', '1489599849927-2ee91cede3ba' ),
+				array( 'Comedy', 'Series & films', '1536440136628-849c177e76a1' ),
+				array( 'Family', 'Kids & animation', '1758611973339-faec9f953f1b' ),
+				array( 'Docs', 'Nature, history, true crime', '1478720568477-152d9b164e26' ),
+				array( 'Latino', 'Novelas y cine', '1758686254368-f74ae4ee660c' ),
+				array( 'Bollywood', 'Hindi films', '1721733258410-35e699661ad6' ),
+				array( 'Arabic', 'Series & cinema', '1548095115-45697e222a58' ),
+			);
+			foreach ( $sh as $g ) {
+				echo '<div class="genre"><img src="https://images.unsplash.com/photo-' . esc_attr( $g[2] ) . '?w=360&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async" width="360" height="240"><span>' . esc_html( $g[0] ) . ' <small>' . esc_html( $g[1] ) . '</small></span></div>';
 			}
 			?>
 		</div>
