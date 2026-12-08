@@ -1,10 +1,10 @@
 {
- "version": 202612082040,
+ "version": 202612082045,
  "content": "content.json",
  "files": {
   "brands.php": "686f560f12740599b3488423a19c1840b902dc990db9756dcfe882d44de6086c",
   "index.php": "d13d98a6c86a0232ab298d5c74423809b72151db3b6d98a4dba1e86970de251f",
-  "style.css": "b90bd69e66cb464cc77978850bdd735d8a3dcb6da233e0da011d796b0923c9b4",
+  "style.css": "8d50fdc637eda4e763a20af367684259e7293a9f74d269aebb8458bbe59710a8",
   "og-image.png": "06a6f343cde280d5a48b32c0dae334d666eb9b445c834b92ca6ea0fe51b5de5b",
   "front-page.php": "3adf9a9896648b38b232fda2a888a04e2318a3dd3a4497828c0ed6d69039dd4e",
   "single.php": "41a411038aa67a2ab55c14fafefda07003a46dc8c894176a36946bc82db5576d",
