@@ -104,13 +104,13 @@ p { margin: 0 0 1em; }
 .nav ul { display: flex; list-style: none; margin: 0; padding: 0; align-items: center; }
 .nav li + li::before { content: "|"; color: rgba(255,255,255,.3); margin: 0 14px; font-size: 13px; }
 .nav li { display: flex; align-items: center; }
-.nav a { color: #fff; font-size: 14px; font-weight: 500; }
+.nav a { color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .nav a:hover, .nav .current-menu-item > a, .nav .current_page_item > a { color: var(--purple2); }
 .header-actions { display: flex; align-items: center; gap: 18px; }
 .header-actions .text-link { color: #fff; font-size: 13px; font-weight: 500; }
 .header-actions .text-link:hover { color: var(--purple2); }
 .nav-toggle { display: none; margin-left: auto; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: 8px 14px; font: 600 13px var(--font); }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
 	.nav-toggle { display: inline-block; }
 	.nav { position: absolute; left: 0; right: 0; top: 100%; background: #090314; border-bottom: 1px solid var(--line2); display: none; padding: 10px 20px 20px; }
 	.nav.open { display: block; }
