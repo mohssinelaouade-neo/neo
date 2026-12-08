@@ -21,8 +21,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'sp-fonts', 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600;700;800&display=swap', array(), null );
-	wp_enqueue_style( 'sp-service', get_stylesheet_uri(), array( 'sp-fonts' ), '2.0.0' );
+	wp_enqueue_style( 'sp-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,800&display=swap', array(), null );
+	wp_enqueue_style( 'sp-service', get_stylesheet_uri(), array( 'sp-fonts' ), '3.0.0' );
 	// Remove block library CSS on the front end: the theme styles content itself.
 	wp_dequeue_style( 'wp-block-library' );
 	wp_dequeue_style( 'global-styles' );
@@ -58,6 +58,14 @@ function sp_icon( $name ) {
 		'tablet'  => '<rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/>',
 		'laptop'  => '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
 		'box'     => '<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 12.5h.01M11 12.5h6"/>',
+		'tools'   => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+		'hd'      => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9v6M11 9v6M7 12h4M14 9h2a3 3 0 0 1 0 6h-2z"/>',
+		'multi'   => '<rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="16" y="8" width="6" height="11" rx="1.5"/><path d="M6 17h5"/>',
+		'shield'  => '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+		'support' => '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19c0 1.5-2 2.5-5 2.5"/>',
+		'renew'   => '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
+		'lock'    => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+		'chat'    => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
 		'wa'      => '<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2.4 2.1 4.4 4.6 5l1-1.2 2 .8-.4 1.6c-3.8.4-8-3.6-8-7.6L9.8 7.6l.8 2z"/>',
 	);
 	return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( isset( $p[ $name ] ) ? $p[ $name ] : '' ) . '</svg>';
@@ -116,15 +124,25 @@ function sp_plan_card( $tier_label, $channels, $p ) {
 	$devices = isset( $p[4] ) ? (int) $p[4] : 1;
 	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . ( $devices > 1 ? ' per device / month' : ' per month' ) : 'No contract';
 	$msg     = sprintf( 'Hi! I would like the %s plan, %s ($%d). Can you send me a login to test first?', $tier_label, $len, $price );
-	$out     = '<div class="plan' . ( $tag ? ' best' : '' ) . '">';
+	$title   = $devices > 1 ? $devices . ' devices' : $len;
+	$sub     = $devices > 1 ? $tier_label . ' · 12 months · ' . $channels . ' channels' : $tier_label . ' · ' . $channels . ' channels · HD & 4K';
+	$feat    = 'Elite' === $tier_label
+		? array( '55,000+ live channels', 'Bigger movie & series library', 'Faster, more stable servers', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' )
+		: array( '19,000+ live channels', 'Movies & series on demand', 'US & Canadian locals', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' );
+	$out = '<div class="plan' . ( $tag ? ' best' : '' ) . '">';
 	if ( $tag ) {
 		$out .= '<span class="tag">' . esc_html( $tag ) . '</span>';
 	}
-	$out .= '<div class="len">' . esc_html( $len ) . '</div>';
-	$out .= '<div class="price">$' . (int) $price . '</div>';
+	$out .= '<div class="len">' . esc_html( $title ) . '</div>';
+	$out .= '<div class="sub">' . esc_html( $sub ) . '</div>';
+	$out .= '<div class="price">$' . (int) $price . '<small> / ' . ( $devices > 1 ? $devices . ' devices' : '1 device' ) . '</small></div>';
 	$out .= '<div class="pm">' . esc_html( $pm ) . '</div>';
-	$out .= '<a class="btn btn-wa btn-sm" href="' . esc_url( sp_wa_url( $msg ) ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Order</a>';
-	$out .= '</div>';
+	$out .= '<a class="btn btn-wa btn-sm" href="' . esc_url( sp_wa_url( $msg ) ) . '" rel="nofollow">Start Now</a>';
+	$out .= '<ul>';
+	foreach ( $feat as $f ) {
+		$out .= '<li>' . esc_html( $f ) . '</li>';
+	}
+	$out .= '</ul></div>';
 	return $out;
 }
 
@@ -134,24 +152,38 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 	$plans = sp_plans();
 	$tiers = 'both' === $a['tier'] ? array( 'standard', 'elite' ) : array( $a['tier'] );
 	$uid   = 'p' . wp_rand( 1000, 9999 );
-	$out   = '<div class="sp-plans" id="' . $uid . '">';
-	if ( count( $tiers ) > 1 ) {
+	$tabs  = array();
+	foreach ( $tiers as $t ) {
+		$tabs[ $t ] = $plans[ $t ]['label'] . ' · ' . $plans[ $t ]['channels'];
+	}
+	if ( '1' === $a['multi'] ) {
+		$tabs['multi'] = '2–4 devices';
+	}
+	$out = '<div class="sp-plans" id="' . $uid . '">';
+	if ( count( $tabs ) > 1 ) {
 		$out .= '<div class="plan-tabs" role="tablist">';
-		foreach ( $tiers as $i => $t ) {
-			$out .= '<button type="button" role="tab" aria-selected="' . ( 0 === $i ? 'true' : 'false' ) . '" data-panel="' . $uid . '-' . $t . '">' . esc_html( $plans[ $t ]['label'] . ' · ' . $plans[ $t ]['channels'] ) . '</button>';
+		$i    = 0;
+		foreach ( $tabs as $t => $label ) {
+			$out .= '<button type="button" role="tab" aria-selected="' . ( 0 === $i ? 'true' : 'false' ) . '" data-panel="' . $uid . '-' . $t . '">' . esc_html( $label ) . '</button>';
+			$i++;
 		}
 		$out .= '</div>';
 	}
-	foreach ( $tiers as $i => $t ) {
-		$tier  = $plans[ $t ];
-		$out  .= '<div class="plan-panel" id="' . $uid . '-' . $t . '"' . ( $i > 0 ? ' hidden' : '' ) . '>';
-		$out  .= '<div class="plans">';
+	$i = 0;
+	foreach ( $tiers as $t ) {
+		$tier = $plans[ $t ];
+		$out .= '<div class="plan-panel" id="' . $uid . '-' . $t . '"' . ( $i > 0 ? ' hidden' : '' ) . '><div class="plans">';
 		foreach ( $tier['items'] as $p ) {
 			$out .= sp_plan_card( $tier['label'], $tier['channels'], $p );
 		}
-		$out .= '</div>';
-		if ( '1' === $a['multi'] ) {
-			$out .= '<h3>' . esc_html( $tier['label'] ) . ' multi-device · 2 to 4 screens at once</h3><div class="plans">';
+		$out .= '</div></div>';
+		$i++;
+	}
+	if ( '1' === $a['multi'] ) {
+		$out .= '<div class="plan-panel" id="' . $uid . '-multi"' . ( $i > 0 ? ' hidden' : '' ) . '>';
+		foreach ( $tiers as $t ) {
+			$tier = $plans[ $t ];
+			$out .= '<h3>' . esc_html( $tier['label'] ) . ' · 2, 3 or 4 screens at the same time</h3><div class="plans">';
 			foreach ( $tier['multi'] as $p ) {
 				$out .= sp_plan_card( $tier['label'], $tier['channels'], $p );
 			}
@@ -173,7 +205,7 @@ add_shortcode( 'sp_wa', function ( $atts ) {
 /** [sp_cta] closing call to action. */
 add_shortcode( 'sp_cta', function ( $atts ) {
 	$a = shortcode_atts( array( 'title' => 'Test it on your own TV before you pay', 'text' => 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only when everything works.' ), $atts );
-	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-ghost" href="' . esc_url( home_url( '/free-trial/' ) ) . '">Free 24-hour trial</a></div>';
+	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/free-trial/' ) ) . '">Free 24-hour trial</a></div>';
 } );
 
 /** [sp_faq] renders FAQ stored in post meta _sp_faq (JSON list of [q, a]) plus FAQPage schema. */
