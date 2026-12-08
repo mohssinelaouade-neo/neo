@@ -534,3 +534,5 @@ tr:last-child td { border-bottom: 0; }
 }
 @keyframes devscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .devs-track { animation: none !important; } .devs { overflow-x: auto; } }
+@media (max-width: 860px) { .split .genres { order: 2; } }
+@media (max-width: 760px) { .ring { padding: 100px 0 110px; } .ring::before, .ring::after { height: 260px; } .ring::before { top: -190px; } .ring::after { bottom: -190px; } }
