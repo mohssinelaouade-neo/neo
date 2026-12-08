@@ -42,7 +42,7 @@
 		<b>series<small>Full seasons</small></b>
 	</div>
 	<div class="poster pt-local">
-		<img class="art" src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=700&q=70&auto=format&fit=crop" alt="Flat screen TV in a living room" loading="lazy" decoding="async" width="600" height="1000">
+		<img class="art" src="https://images.unsplash.com/photo-1594467974320-2cddc11e52bc?w=700&q=70&auto=format&fit=crop" alt="City skyline from above" loading="lazy" decoding="async" width="600" height="1000">
 		<b>local<br>channels<small>USA &amp; Canada</small></b>
 	</div>
 </div>
