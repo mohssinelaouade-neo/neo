@@ -1,22 +1,22 @@
 {
- "version": 202612081830,
+ "version": 202612081930,
  "content": "content.json",
  "files": {
   "brands.php": "686f560f12740599b3488423a19c1840b902dc990db9756dcfe882d44de6086c",
   "index.php": "d13d98a6c86a0232ab298d5c74423809b72151db3b6d98a4dba1e86970de251f",
-  "style.css": "ba7f1c9c45b9e4769b9c61687f638b66fd7774f505dc4040d34ae7702c6e9a4a",
+  "style.css": "f9ab0f7b717804bc7b242525365eeeed237608490ecda4f5dafe835d0f0bf68b",
   "og-image.png": "06a6f343cde280d5a48b32c0dae334d666eb9b445c834b92ca6ea0fe51b5de5b",
-  "front-page.php": "8d038b9cf34fc4b5e6a821fb6d9c75714ef1fc00a037a07bf05730870a806d0c",
+  "front-page.php": "fcba8eb54836b7158b6a63505d8ff7cf1f68ed0cc25ed79e35b8a6e170937751",
   "single.php": "41a411038aa67a2ab55c14fafefda07003a46dc8c894176a36946bc82db5576d",
-  "footer.php": "4d63e47bca6815581e760614bce61cb5e67ea101954236876ecf2978a2ba1e46",
+  "footer.php": "8429b6dbfbf9df2bdbe020964a77195811570515eccef7963237337d5fac6ab8",
   "404.php": "efe07bae1a2c83b523153572ae1323007c0d80ad74b158214caf7e4146e3ffe0",
   "logo.png": "15f779dc24ef76b3ab108e862f88d2265ddfae37c12b21ecb62366f97cc9d123",
   "sync.php": "37051076b8fdbddc7fef0a5edcb1e657b58d2aac1ade5b3c5ff2f53fef5d1585",
   "page.php": "c4ce9b22ff2dcf88b2ea9695979176b83d657149d28427ff46e97996986b6d41",
   "apple-touch-icon.png": "78f055c3418f61307d0adb736d36799aa3c5f0c6b39e4d5b6e4dc49fe7797841",
-  "functions.php": "650d070c348efe4a840286ead76d6568076f4e93c44d55262a666ec40d406cdd",
+  "functions.php": "66b74d5f44a80eda8e8c1a1c0e53b11fed1a1e71d3aaad5301e8effb9c73ac04",
   "favicon-32.png": "9e641aadca8f1c44c84bb391d105ab2f69ac46966e0a079149b8e7428d301abc",
   "favicon-512.png": "15f779dc24ef76b3ab108e862f88d2265ddfae37c12b21ecb62366f97cc9d123",
-  "header.php": "3abdd8d2f15d588d51bca4e554be193c464bbb3dda53d34f6eabcff50eb51b4f"
+  "header.php": "b35853289ba7b8d0daa9a7ad16cd8157f0536279bdf55575cc2a7dc21ef9b41a"
  }
 }

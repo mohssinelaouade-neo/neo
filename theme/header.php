@@ -3,23 +3,23 @@
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06110f">
+<meta name="theme-color" content="#0a0a0a">
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ticker" aria-hidden="true"><div class="ticker__track">
-<?php $t = array( 'Built for TiviMate', 'Xtream Codes login', 'Full TV guide (EPG)', 'Test before you pay', 'Sports & PPV', 'US & Canadian locals', '24/7 WhatsApp help', 'From $4.83 a month' ); for ( $i = 0; $i < 2; $i++ ) { foreach ( $t as $x ) { echo '<span>' . esc_html( $x ) . '</span>'; } } ?>
-</div></div>
 <header class="site-header">
 	<div class="wrap">
-		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="TiviMate IPTV Provider home"><span class="brand__mark"></span><span>TiviMate Provider<small>IPTV · USA &amp; CA</small></span></a>
-		<button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="TiviMate IPTV Provider home">
+			<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 4l7 8 7-8" fill="none" stroke="#22c47a" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="12" width="34" height="23" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M8 17v13" stroke="#22c47a" stroke-width="2.6" stroke-linecap="round"/></svg>
+			<span>TiviMate IPTV Provider<small>USA &amp; CA</small></span>
+		</a>
 		<nav class="nav" id="site-nav" aria-label="Main">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'sp_menu_fallback', 'depth' => 1 ) ); ?>
 		</nav>
-		<a class="btn btn-wa btn-sm header-cta" href="<?php echo esc_url( sp_wa_url() ); ?>" rel="nofollow"><?php echo sp_icon( 'wa' ); ?>WhatsApp</a>
+		<a class="btn btn-green btn-sm header-cta" href="<?php echo esc_url( sp_wa_url() ); ?>" rel="nofollow">Order now</a>
+		<button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
 	</div>
 </header>
 <main id="main">
