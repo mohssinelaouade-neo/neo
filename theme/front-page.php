@@ -39,11 +39,11 @@
 	<div class="wrap">
 		<div class="sec-head"><h3 style="margin:0 0 6px">Popular Movies and Series</h3><h2>Find <span class="g">Movies</span> &amp; <span class="g">Series</span> all in one place</h2></div>
 		<div class="posters" aria-label="On-demand library">
-			<div class="poster pt-a"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="90" r="46" fill="rgba(255,255,255,.12)"/><path d="M0 300V190l40-30 30 20 40-50 40 40 50-30v160z" fill="rgba(0,0,0,.45)"/></svg><b>Action<small>Blockbusters &amp; thrillers</small></b></div>
-			<div class="poster pt-b"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(0,0,0,.14)"><circle cx="70" cy="110" r="34"/><circle cx="130" cy="110" r="34"/></g><path d="M55 120q15 18 30 0M115 120q15 18 30 0" stroke="rgba(0,0,0,.4)" stroke-width="4" fill="none"/></svg><b>Comedy<small>Series &amp; films</small></b></div>
-			<div class="poster pt-c"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 220h200v80H0z" fill="rgba(0,0,0,.35)"/><path d="M70 220l10-60h40l10 60" fill="rgba(0,0,0,.4)"/><circle cx="100" cy="140" r="16" fill="rgba(0,0,0,.4)"/></svg><b>Drama<small>Full seasons</small></b></div>
-			<div class="poster pt-d"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(0,0,0,.55)"><circle cx="40" cy="60" r="3"/><circle cx="70" cy="40" r="3"/><circle cx="120" cy="70" r="3"/><circle cx="160" cy="45" r="3"/><circle cx="95" cy="100" r="3"/><circle cx="145" cy="110" r="3"/><circle cx="55" cy="120" r="3"/></g><path d="M80 300V180h40v120z" fill="rgba(0,0,0,.45)"/></svg><b>Docs<small>Nature, history, true crime</small></b></div>
-			<div class="poster pt-e"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M100 150c-30-40-80-10-50 30l50 50 50-50c30-40-20-70-50-30z" fill="rgba(255,255,255,.14)"/></svg><b>Family<small>Kids &amp; animation</small></b></div>
+			<div class="poster pt-a"><img class="art" src="https://images.unsplash.com/photo-1509563268479-0f004cf3f58b?w=700&q=70&auto=format&fit=crop" alt="Night arena with a live event" loading="lazy" decoding="async" width="600" height="1000"><b>Action<small>Blockbusters &amp; thrillers</small></b></div>
+			<div class="poster pt-b"><img class="art" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=700&q=70&auto=format&fit=crop" alt="Neon-lit cinema room" loading="lazy" decoding="async" width="600" height="1000"><b>Comedy<small>Series &amp; films</small></b></div>
+			<div class="poster pt-c"><img class="art" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700&q=70&auto=format&fit=crop" alt="Red cinema seats" loading="lazy" decoding="async" width="600" height="1000"><b>Drama<small>Full seasons</small></b></div>
+			<div class="poster pt-d"><img class="art" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700&q=70&auto=format&fit=crop" alt="Vintage film projector" loading="lazy" decoding="async" width="600" height="1000"><b>Docs<small>Nature, history, true crime</small></b></div>
+			<div class="poster pt-e"><img class="art" src="https://images.unsplash.com/photo-1758598738327-82de3cb31c56?w=700&q=70&auto=format&fit=crop" alt="Mother and son watching TV on the couch" loading="lazy" decoding="async" width="600" height="1000"><b>Family<small>Kids &amp; animation</small></b></div>
 		</div>
 	</div>
 </section>
@@ -51,7 +51,8 @@
 <section class="sec">
 	<div class="wrap split">
 		<div class="art-col">
-			<div class="tvart" aria-hidden="true">
+			<div class="photo-blob"><img src="https://images.unsplash.com/photo-1758525862375-7bdcf3186d64?w=1000&q=70&auto=format&fit=crop" alt="Friends watching TV with snacks on the couch" loading="lazy" decoding="async" width="1000" height="560"></div>
+			<div class="tvart" aria-hidden="true" style="display:none">
 				<div class="blob"></div>
 				<div class="screen"><div class="side"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="grid-ch"><i class="c1">NEWS</i><i class="c2">SPORT</i><i class="c3">LOCAL</i><i class="c4">PPV</i><i class="c5">KIDS</i><i class="c6">DOCS</i><i class="c7">MOVIES</i><i class="c8">MUSIC</i><i class="c2">HOCKEY</i><i class="c3">SOCCER</i><i class="c1">FIGHT</i><i class="c5">FAMILY</i></div></div>
 				<div class="stand"></div>
@@ -175,7 +176,7 @@
 	<div class="wrap">
 		<div class="sec-head"><span class="kicker">FAQ</span><h2>TiviMate IPTV questions</h2><p>Can't find yours? Message us on WhatsApp, any hour. <a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">All questions →</a></p></div>
 		<div class="faq-split">
-			<div class="faq-art" aria-hidden="true"><div class="wall"><i class="c2"></i><i class="c4"></i><i class="c1"></i><i class="c3"></i><i class="c6"></i><i class="c5"></i></div><div class="sofa"></div></div>
+			<div class="faq-art"><img src="https://images.unsplash.com/photo-1758686254368-f74ae4ee660c?w=1000&q=70&auto=format&fit=crop" alt="Couple watching TV with popcorn at home" loading="lazy" decoding="async" width="1000" height="560"></div>
 			<div class="faq-box"><?php echo do_shortcode( '[sp_faq]' ); ?></div>
 		</div>
 		<?php echo do_shortcode( '[sp_cta]' ); ?>
