@@ -69,12 +69,12 @@ p { margin: 0 0 1em; }
 .logo span { font: 800 14px/1.05 var(--font); }
 .logo small { display: block; font: 700 10px/1.2 var(--font); text-align: right; color: #fff; }
 .nav { flex: 1; display: flex; justify-content: center; }
-.nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 30px; }
-.nav a { color: #fff; font-size: 14px; font-weight: 500; }
+.nav ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 24px; }
+.nav a { color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .nav a:hover, .nav .current-menu-item > a, .nav .current_page_item > a { color: var(--green2); }
 .header-cta { border-radius: 4px; }
 .nav-toggle { display: none; margin-left: auto; background: transparent; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 8px 14px; font: 600 13px var(--font); }
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
 	.nav-toggle { display: inline-block; }
 	.nav { position: absolute; left: 0; right: 0; top: 100%; background: #0d0d0d; border-bottom: 1px solid var(--line2); display: none; padding: 10px 20px 20px; }
 	.nav.open { display: block; }
