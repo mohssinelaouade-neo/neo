@@ -386,3 +386,10 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 860px) { .photo-tv { max-width: none; } .photo-dev .tvbadge { right: 0; } }
 .photo-tv img, .photo-dev img, .photo-blob img { height: auto; }
 .faq-art img { height: 100%; }
+
+/* related guides */
+.related{padding:0 0 80px}.related h2{font-size:clamp(22px,3vw,30px);margin:0 0 20px;color:#fff;text-align:center}
+.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:0 auto}
+.related-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.related-card:hover{border-color:var(--green2);transform:translateY(-3px)}.related-card span{color:#b9b4c6;font-size:14px;line-height:1.5}
+@media(max-width:900px){.related-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.related-card{flex:0 0 78%;scroll-snap-align:start}}
