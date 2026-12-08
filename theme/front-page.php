@@ -26,9 +26,20 @@
 		</div>
 		<div class="badges" aria-label="Leagues and events">
 			<?php
-			$lg = array( array( 'NFL', 'Sundays to the Super Bowl', 'sport' ), array( 'NBA', 'October to June', 'sport' ), array( 'NHL', 'USA & Canada', 'sport' ), array( 'MLB', '162 games', 'sport' ), array( 'MLS', 'and Liga MX', 'globe' ), array( 'UFC', 'PPV included', 'ppv' ), array( 'Boxing', 'PPV included', 'ppv' ), array( 'NCAA', 'Saturdays & March', 'sport' ), array( 'Soccer', 'Europe\'s top leagues', 'globe' ), array( 'CFL', 'Canadian football', 'sport' ) );
-			foreach ( $lg as $i => $l ) {
-				echo '<div class="badge" title="' . esc_attr( $l[0] . ': ' . $l[1] ) . '"><i class="b' . ( $i + 1 ) . '">' . sp_icon( $l[2] ) . '</i><small><b>' . esc_html( $l[0] ) . '</b><br>' . esc_html( $l[1] ) . '</small></div>';
+			$lg = array(
+				array( 'NFL', 'Sundays to the Super Bowl', '1768879045902-6412996b9d51', 'American football game in a stadium' ),
+				array( 'NBA', 'October to June', '1770230512418-7aeb519dbe5d', 'Basketball players jumping for a rebound' ),
+				array( 'NHL', 'USA & Canada', '1580748141549-71748dbe0bdc', 'Ice hockey players on the ice' ),
+				array( 'MLB', '162 games', '1784550806155-01d8e2aba97a', 'Baseball game under stadium lights' ),
+				array( 'MLS', 'and Liga MX', '1762013315117-1c8005ad2b41', 'Soccer match in a packed stadium at night' ),
+				array( 'UFC', 'PPV included', '1680022702604-292f21514497', 'Two fighters in a cage' ),
+				array( 'Boxing', 'PPV included', '1509563268479-0f004cf3f58b', 'Boxers in a ring at a packed arena' ),
+				array( 'NCAA', 'Saturdays & March', '1781650104690-a5309d91a26b', 'College football stadium at night' ),
+				array( 'Soccer', 'Europe\'s top leagues', '1629217855633-79a6925d6c47', 'Fans watching a soccer game in a stadium' ),
+				array( 'CFL', 'Canadian football', '1758118473790-e626fa4c7c7c', 'Football players running onto the field' ),
+			);
+			foreach ( $lg as $l ) {
+				echo '<div class="badge" title="' . esc_attr( $l[0] . ': ' . $l[1] ) . '"><i class="ph"><img src="https://images.unsplash.com/photo-' . esc_attr( $l[2] ) . '?w=200&q=70&auto=format&fit=crop" alt="' . esc_attr( $l[3] ) . '" loading="lazy" decoding="async" width="104" height="104"><b>' . esc_html( $l[0] ) . '</b></i><small>' . esc_html( $l[1] ) . '</small></div>';
 			}
 			?>
 		</div>
@@ -52,11 +63,6 @@
 	<div class="wrap split">
 		<div class="art-col">
 			<div class="photo-blob"><img src="https://images.unsplash.com/photo-1758525862375-7bdcf3186d64?w=1000&q=70&auto=format&fit=crop" alt="Friends watching TV with snacks on the couch" loading="lazy" decoding="async" width="1000" height="560"></div>
-			<div class="tvart" aria-hidden="true" style="display:none">
-				<div class="blob"></div>
-				<div class="screen"><div class="side"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="grid-ch"><i class="c1">NEWS</i><i class="c2">SPORT</i><i class="c3">LOCAL</i><i class="c4">PPV</i><i class="c5">KIDS</i><i class="c6">DOCS</i><i class="c7">MOVIES</i><i class="c8">MUSIC</i><i class="c2">HOCKEY</i><i class="c3">SOCCER</i><i class="c1">FIGHT</i><i class="c5">FAMILY</i></div></div>
-				<div class="stand"></div>
-			</div>
 		</div>
 		<div>
 			<span class="kicker"><span class="dot-live"></span> In TiviMate in 2 minutes</span>
@@ -87,10 +93,7 @@
 			<span class="kicker">How ordering works</span>
 			<h2>Login first. Payment last.</h2>
 			<p>Most sellers take your money first. We do it the other way round. Once you have added the login in TiviMate, you have instant access to live channels, the guide and the on-demand library.</p>
-			<div class="tvart" aria-hidden="true" style="max-width:420px;margin:26px 0 0">
-				<div class="screen"><div class="side"><span></span><span></span><span></span><span></span><span></span></div><div class="grid-ch"><i class="c2">SPORT</i><i class="c1">NEWS</i><i class="c4">PPV</i><i class="c3">LOCAL</i><i class="c6">DOCS</i><i class="c5">KIDS</i><i class="c7">MOVIES</i><i class="c8">SERIES</i></div></div>
-				<div class="stand"></div>
-			</div>
+			<div class="photo-tv"><img src="https://images.unsplash.com/photo-1724061409979-420a38c25bcc?w=900&q=70&auto=format&fit=crop" alt="Home theater with recliners and a big TV" loading="lazy" decoding="async" width="900" height="560"></div>
 		</div>
 		<div class="steps-box">
 			<ol>
@@ -147,11 +150,7 @@
 			<p>TiviMate is built for Android-based TV devices: Fire TV Stick and Fire TV Cube, Android TV and Google TV televisions and boxes, and NVIDIA Shield. On Samsung, LG or Roku TVs, plug in a Fire TV Stick or use a different player; our login works there too.</p>
 			<div class="btns"><a class="btn btn-green" href="<?php echo esc_url( home_url( '/tivimate-setup-guide/' ) ); ?>">Setup guide</a></div>
 		</div>
-		<div class="devart" aria-hidden="true">
-			<div class="monitor"><div class="side"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="tiles"><i class="c1"></i><i class="c4"></i><i class="c2"></i><i class="c6"></i><i class="c5"></i><i class="c3"></i><i class="c8"></i><i class="c7"></i></div></div>
-			<div class="console"></div>
-			<div class="phone-dev"></div>
-		</div>
+		<div class="photo-dev"><img src="https://images.unsplash.com/photo-1426024084828-5da21e13f5dc?w=900&q=70&auto=format&fit=crop" alt="Laptop, tablet and phone on a desk" loading="lazy" decoding="async" width="900" height="600"><img class="tvbadge" src="https://images.unsplash.com/photo-1759735218086-67f9f853ab8b?w=500&q=70&auto=format&fit=crop" alt="Living room with a smart TV" loading="lazy" decoding="async" width="500" height="320"></div>
 	</div>
 	<div class="wrap"><?php echo sp_brand_tiles(); ?></div>
 </section>
