@@ -494,3 +494,41 @@ add_filter( 'wp_sitemaps_taxonomies', function ( $taxonomies ) {
 	unset( $taxonomies['category'], $taxonomies['post_tag'] );
 	return $taxonomies;
 } );
+
+/**
+ * IndexNow: serve the key file and push every published URL to Bing, Yandex and the other
+ * IndexNow engines. Run with /?sp_indexnow=run (at most once every 5 minutes).
+ */
+define( 'SP_INDEXNOW_KEY', 'c3a468916c80eeb35f08e7556025923d' );
+add_action( 'init', function () {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	if ( SP_INDEXNOW_KEY . '.txt' === $path ) {
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo SP_INDEXNOW_KEY;
+		exit;
+	}
+	if ( ! isset( $_GET['sp_indexnow'] ) || 'run' !== $_GET['sp_indexnow'] ) {
+		return;
+	}
+	if ( get_transient( 'sp_indexnow_lock' ) ) {
+		wp_send_json( array( 'status' => 'wait 5 minutes' ) );
+	}
+	set_transient( 'sp_indexnow_lock', 1, 300 );
+	$urls = array( home_url( '/' ) );
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => 'publish', 'numberposts' => 500, 'fields' => 'ids' ) ) as $id ) {
+		$urls[] = get_permalink( $id );
+	}
+	$urls = array_values( array_unique( $urls ) );
+	$res  = wp_remote_post( 'https://api.indexnow.org/indexnow', array(
+		'timeout' => 20,
+		'headers' => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+		'body'    => wp_json_encode( array(
+			'host'        => wp_parse_url( home_url(), PHP_URL_HOST ),
+			'key'         => SP_INDEXNOW_KEY,
+			'keyLocation' => home_url( '/' . SP_INDEXNOW_KEY . '.txt' ),
+			'urlList'     => $urls,
+		) ),
+	) );
+	update_option( 'sp_indexnow_last', gmdate( 'c' ) . ' ' . count( $urls ) . ' urls' );
+	wp_send_json( array( 'urls' => count( $urls ), 'indexnow' => is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_response_code( $res ) ) );
+}, 1 );
