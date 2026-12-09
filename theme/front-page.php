@@ -55,7 +55,7 @@ $u = function ( $id, $w = 700 ) {
 			<div class="poster pt-a"><img class="art" src="<?php echo esc_url( $u( '1779449606935-6856013e1552' ) ); ?>" alt="Estadio de fútbol lleno de aficionados" loading="lazy" decoding="async" width="600" height="1000"><b>Fútbol<small>Liga MX y más</small></b></div>
 			<div class="poster pt-b"><img class="art" src="<?php echo esc_url( $u( '1589169011402-8b2cbd1ee593' ) ); ?>" alt="Mamá con su hijo riendo en el sofá" loading="lazy" decoding="async" width="600" height="1000"><b>Novelas<small>Capítulos completos</small></b></div>
 			<div class="poster pt-c"><img class="art" src="<?php echo esc_url( $u( '1555041469-10ba46e6c62e' ) ); ?>" alt="Pareja comiendo palomitas" loading="lazy" decoding="async" width="600" height="1000"><b>Cine<small>Películas en español</small></b></div>
-			<div class="poster pt-d"><img class="art" src="<?php echo esc_url( $u( '1586899028174-e7098604235b' ) ); ?>" alt="Persona viendo la televisión" loading="lazy" decoding="async" width="600" height="1000"><b>Noticias<small>De aquí y de allá</small></b></div>
+			<div class="poster pt-d"><img class="art" src="<?php echo esc_url( $u( '1758686254368-f74ae4ee660c' ) ); ?>" alt="Pareja de abuelos viendo la televisión" loading="lazy" decoding="async" width="600" height="1000"><b>Noticias<small>De aquí y de allá</small></b></div>
 			<div class="poster pt-e"><img class="art" src="<?php echo esc_url( $u( '1534818113099-dbe2b2e800ae' ) ); ?>" alt="Mamá y niña abrazadas" loading="lazy" decoding="async" width="600" height="1000"><b>Niños<small>Caricaturas</small></b></div>
 		</div>
 	</div>
