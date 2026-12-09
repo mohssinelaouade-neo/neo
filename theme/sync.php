@@ -3,12 +3,12 @@
  * SP Sync: keeps this site's content (and theme files) in step with a GitHub branch,
  * so updates go live without uploading anything in WordPress.
  *
- * Source: https://github.com/mohssinelaouade-neo/neo (branch site-tivimateiptvprovider)
+ * Source: https://github.com/mohssinelaouade-neo/neo (branch site-iptvlatinousa)
  * Status: https://<site>/?sp_sync=status   Run now: https://<site>/?sp_sync=run
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! defined( 'SP_SYNC_BASE' ) ) define( 'SP_SYNC_BASE', 'https://raw.githubusercontent.com/mohssinelaouade-neo/neo/site-tivimateiptvprovider/' );
+if ( ! defined( 'SP_SYNC_BASE' ) ) define( 'SP_SYNC_BASE', 'https://raw.githubusercontent.com/mohssinelaouade-neo/neo/site-iptvlatinousa/' );
 
 add_filter( 'cron_schedules', function ( $s ) {
 	$s['sp_ten_minutes'] = array( 'interval' => 600, 'display' => 'Every 10 minutes' );
@@ -137,6 +137,12 @@ function sp_sync_upsert( $item, $type ) {
 		$data['post_date'] = $item['date'];
 	}
 	if ( $existing ) {
+		// Pages first built with Elementor would keep showing the old Elementor layout.
+		if ( get_post_meta( $existing->ID, '_elementor_edit_mode', true ) ) {
+			delete_post_meta( $existing->ID, '_elementor_edit_mode' );
+			delete_post_meta( $existing->ID, '_elementor_data' );
+			delete_post_meta( $existing->ID, '_wp_page_template' );
+		}
 		$same = $existing->post_title === $data['post_title'] && $existing->post_content === $data['post_content'] && $existing->post_excerpt === $data['post_excerpt'] && (int) $existing->post_parent === $parent && 'publish' === $existing->post_status;
 		$data['ID'] = $existing->ID;
 		$id         = $same ? $existing->ID : wp_update_post( wp_slash( $data ) );

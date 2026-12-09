@@ -1,45 +1,47 @@
 <?php get_header(); ?>
 <?php while ( have_posts() ) : the_post(); ?>
-
+<?php
+$u = function ( $id, $w = 700 ) {
+	return 'https://images.unsplash.com/photo-' . $id . '?w=' . $w . '&q=70&auto=format&fit=crop';
+};
+?>
 <section class="hero">
 	<div class="wrap">
-		<h1 class="rise">TiviMate IPTV Provider <em>Tested in TiviMate before you pay</em></h1>
-		<p class="lead rise d1">TiviMate is the player. We are the service that fills it: live channels, sports, PPV, your local stations and a full TV guide, delivered as an Xtream Codes login that drops straight into TiviMate on your Fire TV, Android TV or Shield. You get the login first and pay only when it plays.</p>
+		<h1 class="rise">IPTV Latino en USA <em>Pruébalo antes de pagar</em></h1>
+		<p class="lead rise d1">Canales latinos en vivo, fútbol, Liga MX, boxeo, novelas y noticias en español, junto con tus canales de USA, en tu TV, Fire TV Stick o celular. Escríbenos por WhatsApp, recibe tu acceso primero y paga solo cuando ya lo estés viendo.</p>
 		<div class="actions rise d2">
-			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( 'Hi! I use TiviMate and would like a test login.' ) ); ?>" rel="nofollow">Get my TiviMate login</a>
-			<a class="btn btn-green" href="#plans">See plans from $13</a>
+			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( '¡Hola! Quiero IPTV Latino en USA. ¿Me mandan un acceso para probar primero?' ) ); ?>" rel="nofollow">Quiero mi acceso</a>
+			<a class="btn btn-green" href="#planes">Planes desde $13</a>
 		</div>
-		<div class="assure rise d3"><span>Xtream Codes + M3U</span><span>EPG included</span><span>Nothing auto-renews</span></div>
+		<div class="assure rise d3"><span>Precios en dólares</span><span>Primero el acceso, luego pagas</span><span>Sin renovación automática</span></div>
 	</div>
 </section>
 
 <section class="sec--tight" style="padding-top:6px">
 	<div class="wrap">
-		<div class="marks" aria-label="What is included">
-			<span class="mark m1">live sports</span>
+		<div class="marks" aria-label="Qué incluye">
+			<span class="mark m1">fútbol en vivo</span>
 			<span class="mark m2">PPV</span>
-			<span class="mark m3">LOCALS</span>
+			<span class="mark m3">LATINO</span>
 			<span class="mark m4">EPG</span>
-			<span class="mark m5">◉ catch up</span>
-			<span class="mark m6">MOVIES</span>
-			<span class="mark m7">series &amp; kids</span>
+			<span class="mark m5">◉ novelas</span>
+			<span class="mark m6">CINE</span>
+			<span class="mark m7">noticias &amp; niños</span>
 		</div>
-		<div class="badges" aria-label="Leagues and events">
+		<div class="badges" aria-label="Ligas y eventos">
 			<?php
 			$lg = array(
-				array( 'NFL', 'Sundays to the Super Bowl', '1768879045902-6412996b9d51', 'American football game in a stadium' ),
-				array( 'NBA', 'October to June', '1770230512418-7aeb519dbe5d', 'Basketball players jumping for a rebound' ),
-				array( 'NHL', 'USA & Canada', '1580748141549-71748dbe0bdc', 'Ice hockey players on the ice' ),
-				array( 'MLB', '162 games', '1784550806155-01d8e2aba97a', 'Baseball game under stadium lights' ),
-				array( 'MLS', 'and Liga MX', '1762013315117-1c8005ad2b41', 'Soccer match in a packed stadium at night' ),
-				array( 'UFC', 'PPV included', '1680022702604-292f21514497', 'Two fighters in a cage' ),
-				array( 'Boxing', 'PPV included', '1509563268479-0f004cf3f58b', 'Boxers in a ring at a packed arena' ),
-				array( 'NCAA', 'Saturdays & March', '1781650104690-a5309d91a26b', 'College football stadium at night' ),
-				array( 'Soccer', 'Europe\'s top leagues', '1629217855633-79a6925d6c47', 'Fans watching a soccer game in a stadium' ),
-				array( 'CFL', 'Canadian football', '1758118473790-e626fa4c7c7c', 'Football players running onto the field' ),
+				array( 'Liga MX', 'Cada jornada', '1661632359980-9896d88b9b7b', 'Estadio lleno de aficionados' ),
+				array( 'Fútbol', 'Ligas de Europa', '1770479086965-430e49d96e23', 'Estadio lleno durante un partido' ),
+				array( 'Copa', 'Selecciones', '1607627000458-210e8d2bdb1d', 'Jugador de fútbol en la cancha' ),
+				array( 'Boxeo', 'Noches de pelea', '1552072092-7f9b8d63efcb', 'Ring de boxeo rodeado de gente' ),
+				array( 'UFC', 'PPV incluido', '1575654402720-0af3480d1fad', 'Pelea en un ring' ),
+				array( 'NFL', 'Domingos', '1417716226287-2f8cd2e80274', 'Aficionados en un partido de fútbol americano' ),
+				array( 'NBA', 'Toda la temporada', '1543633550-f431af584afd', 'Partido de basquetbol' ),
+				array( 'MLB', 'Béisbol', '1480563597043-1c877e682fc7', 'Jugador de béisbol de noche' ),
 			);
 			foreach ( $lg as $l ) {
-				echo '<div class="badge" title="' . esc_attr( $l[0] . ': ' . $l[1] ) . '"><i class="ph"><img src="https://images.unsplash.com/photo-' . esc_attr( $l[2] ) . '?w=200&q=70&auto=format&fit=crop" alt="' . esc_attr( $l[3] ) . '" loading="lazy" decoding="async" width="104" height="104"><b>' . esc_html( $l[0] ) . '</b></i><small>' . esc_html( $l[1] ) . '</small></div>';
+				echo '<div class="badge" title="' . esc_attr( $l[0] . ': ' . $l[1] ) . '"><i class="ph"><img src="' . esc_url( $u( $l[2], 200 ) ) . '" alt="' . esc_attr( $l[3] ) . '" loading="lazy" decoding="async" width="104" height="104"><b>' . esc_html( $l[0] ) . '</b></i><small>' . esc_html( $l[1] ) . '</small></div>';
 			}
 			?>
 		</div>
@@ -48,13 +50,13 @@
 
 <section class="sec" style="padding-top:40px">
 	<div class="wrap">
-		<div class="sec-head"><h3 style="margin:0 0 6px">Popular Movies and Series</h3><h2>Find <span class="g">Movies</span> &amp; <span class="g">Series</span> all in one place</h2></div>
-		<div class="posters" aria-label="On-demand library">
-			<div class="poster pt-a"><img class="art" src="https://images.unsplash.com/photo-1509563268479-0f004cf3f58b?w=700&q=70&auto=format&fit=crop" alt="Night arena with a live event" loading="lazy" decoding="async" width="600" height="1000"><b>Action<small>Blockbusters &amp; thrillers</small></b></div>
-			<div class="poster pt-b"><img class="art" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=700&q=70&auto=format&fit=crop" alt="Neon-lit cinema room" loading="lazy" decoding="async" width="600" height="1000"><b>Comedy<small>Series &amp; films</small></b></div>
-			<div class="poster pt-c"><img class="art" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700&q=70&auto=format&fit=crop" alt="Red cinema seats" loading="lazy" decoding="async" width="600" height="1000"><b>Drama<small>Full seasons</small></b></div>
-			<div class="poster pt-d"><img class="art" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700&q=70&auto=format&fit=crop" alt="Vintage film projector" loading="lazy" decoding="async" width="600" height="1000"><b>Docs<small>Nature, history, true crime</small></b></div>
-			<div class="poster pt-e"><img class="art" src="https://images.unsplash.com/photo-1758598738327-82de3cb31c56?w=700&q=70&auto=format&fit=crop" alt="Mother and son watching TV on the couch" loading="lazy" decoding="async" width="600" height="1000"><b>Family<small>Kids &amp; animation</small></b></div>
+		<div class="sec-head"><h3 style="margin:0 0 6px">Lo que ves en español</h3><h2>Del <span class="g">fútbol</span> a las <span class="g">novelas</span>, todo en un acceso</h2></div>
+		<div class="posters" aria-label="Contenido incluido">
+			<div class="poster pt-a"><img class="art" src="<?php echo esc_url( $u( '1779449606935-6856013e1552' ) ); ?>" alt="Estadio de fútbol lleno de aficionados" loading="lazy" decoding="async" width="600" height="1000"><b>Fútbol<small>Liga MX y más</small></b></div>
+			<div class="poster pt-b"><img class="art" src="<?php echo esc_url( $u( '1589169011402-8b2cbd1ee593' ) ); ?>" alt="Mamá con su hijo riendo en el sofá" loading="lazy" decoding="async" width="600" height="1000"><b>Novelas<small>Capítulos completos</small></b></div>
+			<div class="poster pt-c"><img class="art" src="<?php echo esc_url( $u( '1555041469-10ba46e6c62e' ) ); ?>" alt="Pareja comiendo palomitas" loading="lazy" decoding="async" width="600" height="1000"><b>Cine<small>Películas en español</small></b></div>
+			<div class="poster pt-d"><img class="art" src="<?php echo esc_url( $u( '1586899028174-e7098604235b' ) ); ?>" alt="Persona viendo la televisión" loading="lazy" decoding="async" width="600" height="1000"><b>Noticias<small>De aquí y de allá</small></b></div>
+			<div class="poster pt-e"><img class="art" src="<?php echo esc_url( $u( '1534818113099-dbe2b2e800ae' ) ); ?>" alt="Mamá y niña abrazadas" loading="lazy" decoding="async" width="600" height="1000"><b>Niños<small>Caricaturas</small></b></div>
 		</div>
 	</div>
 </section>
@@ -62,45 +64,44 @@
 <section class="sec">
 	<div class="wrap split">
 		<div class="art-col">
-			<div class="photo-blob"><img src="https://images.unsplash.com/photo-1758525862375-7bdcf3186d64?w=1000&q=70&auto=format&fit=crop" alt="Friends watching TV with snacks on the couch" loading="lazy" decoding="async" width="1000" height="560"></div>
+			<div class="photo-blob"><img src="<?php echo esc_url( $u( '1758525862392-1b25015f3fe1', 1000 ) ); ?>" alt="Dos amigas viendo la TV con palomitas" loading="lazy" decoding="async" width="1000" height="560"></div>
 		</div>
 		<div>
-			<span class="kicker"><span class="dot-live"></span> In TiviMate in 2 minutes</span>
-			<h2>Add the playlist. Done.</h2>
-			<p>Open TiviMate, choose <strong>Add playlist</strong>, pick <strong>Xtream Codes</strong> and type the three details we send you. TiviMate loads the channels, the guide and the on-demand library on its own.</p>
+			<span class="kicker"><span class="dot-live"></span> Hecho para latinos en USA</span>
+			<h2>Tus canales latinos, sin cable y sin contrato</h2>
+			<p>Un solo acceso de IPTV Latino te da canales latinos y de USA, deportes en vivo y PPV, películas y series, con la guía de TV. Funciona con el internet que ya pagas.</p>
 			<ul class="checks">
-				<li>Works with free TiviMate and TiviMate Premium</li>
-				<li>Recording and multi-view need Premium (sold by the app's developer)</li>
-				<li>M3U link and EPG URL available if you prefer them</li>
-				<li>We walk you through it on WhatsApp if you get stuck</li>
+				<li>Canales de México, Centroamérica, el Caribe y Sudamérica</li>
+				<li>Fútbol, Liga MX, boxeo, UFC, NFL y NBA</li>
+				<li>Novelas, noticias y caricaturas en español</li>
+				<li>¿Falta un canal? Dinos y lo revisamos antes de que pagues</li>
 			</ul>
-			<a class="btn btn-green" href="<?php echo esc_url( home_url( '/tivimate-setup-guide/' ) ); ?>">Full TiviMate setup guide</a>
+			<a class="btn btn-green" href="<?php echo esc_url( home_url( '/planes-iptv-latino/' ) ); ?>">Ver planes de IPTV Latino</a>
 		</div>
 	</div>
 </section>
 
-<section class="sec" id="plans">
+<section class="sec" id="planes">
 	<div class="wrap">
-		<div class="sec-head"><span class="kicker">Price plan · USD</span><h2>TiviMate IPTV subscription plans</h2><p>One payment, nothing renews. Standard suits most US and Canadian homes; Elite adds a much bigger international lineup. Every plan works in TiviMate.</p></div>
+		<div class="sec-head"><span class="kicker">Planes · USD</span><h2>Planes de IPTV Latino</h2><p>Un solo pago, nada se renueva solo. Standard es suficiente para la mayoría de los hogares; Elite trae muchos más canales internacionales.</p></div>
 		<?php echo do_shortcode( '[sp_plans]' ); ?>
-		<div class="trial-bar"><b>24 Hours</b><b>Free trial</b><a class="btn btn-green btn-sm" href="<?php echo esc_url( home_url( '/free-trial/' ) ); ?>">Get Started</a></div>
 	</div>
 </section>
 
 <section class="sec">
 	<div class="wrap start">
 		<div>
-			<span class="kicker">How ordering works</span>
-			<h2>Login first. Payment last.</h2>
-			<p>Most sellers take your money first. We do it the other way round. Once you have added the login in TiviMate, you have instant access to live channels, the guide and the on-demand library.</p>
-			<div class="photo-tv"><img src="https://images.unsplash.com/photo-1724061409979-420a38c25bcc?w=900&q=70&auto=format&fit=crop" alt="Home theater with recliners and a big TV" loading="lazy" decoding="async" width="900" height="560"></div>
+			<span class="kicker">Cómo pedir</span>
+			<h2>Primero el acceso. Luego pagas.</h2>
+			<p>Muchos vendedores de listas IPTV de pago cobran primero. Nosotros al revés: pones el acceso en tu TV, revisas tus canales, el partido y la guía, y solo entonces pagas.</p>
+			<div class="photo-tv"><img src="<?php echo esc_url( $u( '1692803629992-90acbafd964d', 900 ) ); ?>" alt="Televisión sobre un mueble de madera" loading="lazy" decoding="async" width="900" height="560"></div>
 		</div>
 		<div class="steps-box">
 			<ol>
-				<li><div><strong>Message us</strong><span>Tap a WhatsApp button. We usually reply within 3 to 5 minutes, day or night.</span></div></li>
-				<li><div><strong>Get your Xtream login</strong><span>We send the server URL, username and password.</span></div></li>
-				<li><div><strong>Add it to TiviMate</strong><span>Check channels, guide and movies on your own TV.</span></div></li>
-				<li><div><strong>Then pay</strong><span>We send a secure payment link and set your end date.</span></div></li>
+				<li><div><strong>Escríbenos</strong><span>Por WhatsApp. Normalmente respondemos en 3 a 5 minutos.</span></div></li>
+				<li><div><strong>Recibe tu acceso</strong><span>Servidor, usuario y contraseña para tu equipo.</span></div></li>
+				<li><div><strong>Pruébalo en tu TV</strong><span>Tus canales latinos, el fútbol y la guía.</span></div></li>
+				<li><div><strong>Luego pagas</strong><span>Te mandamos un enlace de pago seguro.</span></div></li>
 			</ol>
 		</div>
 	</div>
@@ -108,21 +109,17 @@
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec-head"><span class="kicker">Why TiviMate users pick us</span><h2>A service shaped around how TiviMate works</h2><p>TiviMate shines when the provider gets the details right: clean channel groups, a guide that lines up, and logos that load. That is what we focus on.</p></div>
+		<div class="sec-head"><span class="kicker">Guías</span><h2>Todo para ver IPTV Latino</h2></div>
 		<div class="engage">
 			<?php
-			$cats = array(
-				array( 'local', 'Xtream Codes login', 'Username, password and server URL. TiviMate builds the channel list, guide and VOD from it.' ),
-				array( 'news', 'TV guide that lines up', 'EPG data matched to the channels, so the grid shows what is actually on.' ),
-				array( 'sport', 'Sports & PPV', 'Football, basketball, hockey, baseball, soccer and fight nights in one guide.' ),
-				array( 'movie', 'Movies & series', 'On-demand library that shows in TiviMate\'s Movies and Shows sections.' ),
-				array( 'request', 'Catch up from the guide', 'Where a channel has an archive, replay past shows in TiviMate Premium.' ),
-				array( 'globe', 'International', 'Spanish, Arabic, Persian, Polish, Greek, Hindi and more.' ),
-				array( 'kids', 'Kids & family', 'Cartoons and family channels, with TiviMate\'s parental lock.' ),
-				array( 'ppv', 'Multi-screen plans', 'Watch on 2, 3 or 4 screens at once with a multi-device plan.' ),
+			$c = array(
+				array( 'tools', 'IPTV Player Latino', 'Cómo poner tu lista en la app, paso a paso.', '/iptv-player-latino/' ),
+				array( 'tv', 'Telemundo y Univision', 'Cómo verlos por IPTV en USA.', '/telemundo-univision-iptv/' ),
+				array( 'globe', 'IPTV México en USA', 'Canales mexicanos y Liga MX desde USA.', '/iptv-mexico-usa/' ),
+				array( 'chat', 'Preguntas frecuentes', 'Precios, equipos, pago y renovación.', '/preguntas-frecuentes/' ),
 			);
-			foreach ( $cats as $c ) {
-				echo '<div class="eng"><i>' . sp_icon( $c[0] ) . '</i><h3>' . esc_html( $c[1] ) . '</h3><p>' . esc_html( $c[2] ) . '</p></div>';
+			foreach ( $c as $x ) {
+				echo '<a class="eng" href="' . esc_url( home_url( $x[3] ) ) . '" style="color:inherit"><i>' . sp_icon( $x[0] ) . '</i><h3>' . esc_html( $x[1] ) . '</h3><p>' . esc_html( $x[2] ) . '</p></a>';
 			}
 			?>
 		</div>
@@ -130,42 +127,27 @@
 </section>
 
 <section class="sec">
-	<div class="wrap">
-		<div class="sec-head"><span class="kicker">How it works</span><h2>What a test-first order looks like</h2><p>From first message to watching in TiviMate, on WhatsApp. You only pay at step 5.</p></div>
-		<div class="phones">
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I use TiviMate and would like a test login.</div><div class="bub">Hi! Sure. Which device is TiviMate on?</div><div class="bub me">Fire TV Stick 4K</div></div><span class="cap">1 · Message us</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Here is your Xtream Codes login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Got it</div></div><span class="cap">2 · Get your login</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">In TiviMate: Add playlist → Xtream Codes → type the 3 details → Next.</div><div class="bub me">Channels and guide are loading</div></div><span class="cap">3 · Add to TiviMate</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">The game is on and the EPG lines up</div><div class="bub">Great! Try a movie and catch up too.</div></div><span class="cap">4 · Test it</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">All good. I'll take 12 months.</div><div class="bub">Here is your secure payment link: $58 for 12 months.</div></div><span class="cap">5 · Then pay</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received, end date set. Nothing renews automatically.</div><div class="bub">We're here 24/7 if you need anything.</div></div><span class="cap">6 · Enjoy</span></div>
-		</div>
-	</div>
-</section>
-
-<section class="sec">
 	<div class="wrap split compat">
 		<div>
-			<h2>Devices that run TiviMate</h2>
-			<p>TiviMate is built for Android-based TV devices: Fire TV Stick and Fire TV Cube, Android TV and Google TV televisions and boxes, and NVIDIA Shield. On Samsung, LG or Roku TVs, plug in a Fire TV Stick or use a different player; our login works there too.</p>
-			<div class="btns"><a class="btn btn-green" href="<?php echo esc_url( home_url( '/tivimate-setup-guide/' ) ); ?>">Setup guide</a></div>
+			<h2>Equipos compatibles</h2>
+			<p>Fire TV Stick, Android TV, Google TV, televisores Samsung y LG, Apple TV, iPhone, celulares Android y computadoras. Usa IPTV Smarters Pro, IPTV Player Latino, TiviMate u otro reproductor Xtream Codes.</p>
+			<div class="btns"><a class="btn btn-green" href="<?php echo esc_url( home_url( '/guia-de-instalacion/' ) ); ?>">Guía de instalación</a></div>
 		</div>
-		<div class="photo-dev"><img src="https://images.unsplash.com/photo-1426024084828-5da21e13f5dc?w=900&q=70&auto=format&fit=crop" alt="Laptop, tablet and phone on a desk" loading="lazy" decoding="async" width="900" height="600"><img class="tvbadge" src="https://images.unsplash.com/photo-1759735218086-67f9f853ab8b?w=500&q=70&auto=format&fit=crop" alt="Living room with a smart TV" loading="lazy" decoding="async" width="500" height="320"></div>
+		<div class="photo-dev"><img src="<?php echo esc_url( $u( '1551612084-0fdf19cb8f72', 900 ) ); ?>" alt="Dos amigos viendo el celular" loading="lazy" decoding="async" width="900" height="600"><img class="tvbadge" src="<?php echo esc_url( $u( '1509281373149-e957c6296406', 500 ) ); ?>" alt="Televisión en una sala" loading="lazy" decoding="async" width="500" height="320"></div>
 	</div>
 	<div class="wrap"><?php echo sp_brand_tiles(); ?></div>
 </section>
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec-head"><span class="kicker">Honest comparison</span><h2>The app versus the service</h2><p>People often search for a "TiviMate subscription" expecting channels. Here is who sells what.</p></div>
+		<div class="sec-head"><span class="kicker">Comparación honesta</span><h2>Cable o IPTV Latino</h2></div>
 		<div class="table-scroll"><table class="compare">
-			<thead><tr><th></th><th>TiviMate Premium</th><th>Our IPTV service</th></tr></thead>
+			<thead><tr><th></th><th>Cable / satélite</th><th>Nuestro IPTV Latino</th></tr></thead>
 			<tbody>
-				<tr><td>What it is</td><td>An upgrade to the player app</td><td>The channels, guide and library</td></tr>
-				<tr><td>Sold by</td><td>TiviMate's developer</td><td>Us, an independent provider</td></tr>
-				<tr><td>Includes channels</td><td>No</td><td>Yes, 19,000+ or 55,000+</td></tr>
-				<tr><td>Unlocks</td><td>Recording, multi-view, more playlists</td><td>Live TV, sports, PPV, VOD, EPG</td></tr>
-				<tr><td>Do you need it?</td><td>Optional</td><td>Yes, TiviMate has no channels of its own</td></tr>
+				<tr><td>Costo al mes</td><td>Factura alta, más el paquete latino aparte</td><td>Desde $4.83 al mes con el plan de 12 meses</td></tr>
+				<tr><td>Contrato</td><td>Muchas veces de 1 o 2 años</td><td>Ninguno, nada se renueva solo</td></tr>
+				<tr><td>Deportes y PPV</td><td>Paquetes de deportes con costo extra</td><td>Incluidos en los dos planes</td></tr>
+				<tr><td>Probar antes de pagar</td><td>No</td><td>Sí, primero tu acceso</td></tr>
 			</tbody>
 		</table></div>
 	</div>
@@ -173,14 +155,13 @@
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec-head"><span class="kicker">FAQ</span><h2>TiviMate IPTV questions</h2><p>Can't find yours? Message us on WhatsApp, any hour. <a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">All questions →</a></p></div>
+		<div class="sec-head"><span class="kicker">Preguntas</span><h2>Preguntas sobre IPTV Latino</h2><p>¿No ves tu pregunta? Escríbenos por WhatsApp a cualquier hora.</p></div>
 		<div class="faq-split">
-			<div class="faq-art"><img src="https://images.unsplash.com/photo-1758686254368-f74ae4ee660c?w=1000&q=70&auto=format&fit=crop" alt="Couple watching TV with popcorn at home" loading="lazy" decoding="async" width="1000" height="560"></div>
+			<div class="faq-art"><img src="<?php echo esc_url( $u( '1758876200947-932123412834', 1000 ) ); ?>" alt="Pareja sentada en el sofá viendo algo" loading="lazy" decoding="async" width="1000" height="560"></div>
 			<div class="faq-box"><?php echo do_shortcode( '[sp_faq]' ); ?></div>
 		</div>
 		<?php echo do_shortcode( '[sp_cta]' ); ?>
 	</div>
 </section>
-
 <?php endwhile; ?>
 <?php get_footer(); ?>

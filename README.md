@@ -1,1 +1,3 @@
-Content and theme source for tivimateiptvprovider.com. The site pulls manifest.json every 10 minutes.
+# iptvlatinousa.com
+
+WordPress theme + content for iptvlatinousa.com, synced by theme/sync.php from branch site-iptvlatinousa.
