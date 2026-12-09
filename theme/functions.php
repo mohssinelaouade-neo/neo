@@ -5,6 +5,35 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define( 'SP_WA_NUMBER', '12079551166' );
+define( 'SP_SITE_LANG', 'en' );
+define( 'SP_EN_LOCALE', 'en-CA' );
+define( 'SP_FR_PATH', '/fr/' );
+define( 'SP_BRAND', 'IPTV PLR Canada' );
+define( 'SP_LOGO_NAME', 'IPTV PLR' );
+define( 'SP_LOGO_SUB', 'CANADA' );
+define( 'SP_LOGO_SUB_FR', 'QUÉBEC' );
+define( 'SP_DOMAIN', 'iptvplr.com' );
+define( 'SP_PLANS_PATH', '/iptv-subscription-canada/' );
+define( 'SP_PLANS_PATH_FR', '/fr/forfaits-iptv-quebec/' );
+define( 'SP_LOCAL_FEATURE', 'Canadian & Québec channels' );
+define( 'SP_PLAIN_PAGES', array( 'privacy-policy', 'terms', 'refund-policy', 'contact', 'about', 'blog' ) );
+define( 'SP_DEVICE_PAGES', array( 'setup-guide', 'guide-installation-iptv' ) );
+define( 'SP_BLOG_TITLE', 'IPTV Canada guides & straight answers' );
+define( 'SP_BLOG_SUB', 'Setup help, prices and honest answers for viewers in Canada.' );
+define( 'SP_AREA', array( 'CA' ) );
+define( 'SP_HREFLANG', array(
+	array( '/', '/fr/' ),
+	array( '/iptv-subscription-canada/', '/fr/forfaits-iptv-quebec/' ),
+	array( '/setup-guide/', '/fr/guide-installation-iptv/' ),
+	array( '/faq/', '/fr/faq-iptv-quebec/' ),
+	array( '/best-iptv-canada/', '/fr/meilleur-iptv-quebec/' ),
+) );
+function sp_disclaimer() {
+	return 'fr' === sp_lang()
+		? 'IPTV Smarters Pro, TiviMate et les autres applications nommées ici sont des lecteurs tiers. Nous sommes un fournisseur IPTV indépendant, sans lien avec ces applications, les chaînes ou les ligues. Prix en dollars américains.'
+		: 'IPTV Smarters Pro, TiviMate and the other apps named here are third-party players. We are an independent IPTV service provider and are not affiliated with any app, channel or league. Prices in US dollars.';
+}
+require_once get_template_directory() . '/i18n.php';
 
 require_once get_template_directory() . '/sync.php';
 
@@ -17,6 +46,8 @@ add_action( 'after_setup_theme', function () {
 		'primary' => 'Main menu',
 		'footer'  => 'Footer links',
 		'legal'   => 'Legal links',
+		'primary_fr' => 'Main menu (French)',
+		'footer_fr'  => 'Footer links (French)',
 	) );
 } );
 
@@ -74,7 +105,7 @@ function sp_icon( $name ) {
 /** WhatsApp link with a prefilled message. */
 function sp_wa_url( $text = '' ) {
 	if ( '' === $text ) {
-		$text = 'Hi! I would like an IPTV login for TiviMate. Can I test it first?';
+		$text = sp_t( 'Hi! I would like an IPTV login. Can I test it first?' );
 	}
 	return 'https://wa.me/' . SP_WA_NUMBER . '?text=' . rawurlencode( $text );
 }
@@ -120,27 +151,27 @@ function sp_plans() {
 
 function sp_plan_card( $tier_label, $channels, $p ) {
 	list( $len, $months, $price ) = $p;
-	$tag     = isset( $p[3] ) ? $p[3] : '';
+	$tag     = isset( $p[3] ) ? sp_t( $p[3] ) : '';
 	$devices = isset( $p[4] ) ? (int) $p[4] : 1;
-	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . ( $devices > 1 ? ' per device / month' : ' per month' ) : 'No contract';
-	$msg     = sprintf( 'Hi! I would like the %s plan for TiviMate, %s ($%d). Can you send me a login to test first?', $tier_label, $len, $price );
-	$title   = $devices > 1 ? $devices . ' devices' : $len;
-	$sub     = $devices > 1 ? $tier_label . ' · 12 months · ' . $channels . ' channels' : $tier_label . ' · ' . $channels . ' channels · HD & 4K';
+	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . sp_t( $devices > 1 ? ' per device / month' : ' per month' ) : sp_t( 'No contract' );
+	$msg     = sprintf( sp_t( 'Hi! I would like the %1$s plan, %2$s ($%3$d). Can you send me a login to test first?' ), $tier_label, sp_t( $len ), $price );
+	$title   = $devices > 1 ? $devices . sp_t( ' devices' ) : sp_t( $len );
+	$sub     = $devices > 1 ? $tier_label . ' · ' . sp_t( '12 months' ) . ' · ' . $channels . ' ' . sp_t( 'channels' ) : $tier_label . ' · ' . $channels . ' ' . sp_t( 'channels' ) . ' · HD & 4K';
 	$feat    = 'Elite' === $tier_label
 		? array( '55,000+ live channels', 'Bigger movie & series library', 'Faster, more stable servers', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' )
-		: array( '19,000+ live channels', 'Movies & series on demand', 'US & Canadian locals', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' );
+		: array( '19,000+ live channels', 'Movies & series on demand', SP_LOCAL_FEATURE, 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' );
 	$out = '<div class="plan' . ( $tag ? ' best' : '' ) . '">';
 	if ( $tag ) {
 		$out .= '<span class="tag">' . esc_html( $tag ) . '</span>';
 	}
 	$out .= '<div class="len">' . esc_html( $title ) . '</div>';
 	$out .= '<div class="sub">' . esc_html( $sub ) . '</div>';
-	$out .= '<div class="price">$' . (int) $price . '<small> / ' . ( $devices > 1 ? $devices . ' devices' : '1 device' ) . '</small></div>';
+	$out .= '<div class="price">$' . (int) $price . '<small> / ' . esc_html( $devices > 1 ? $devices . sp_t( ' devices' ) : sp_t( '1 device' ) ) . '</small></div>';
 	$out .= '<div class="pm">' . esc_html( $pm ) . '</div>';
-	$out .= '<a class="btn btn-wa btn-sm" href="' . esc_url( sp_wa_url( $msg ) ) . '" rel="nofollow">Get Started</a>';
+	$out .= '<a class="btn btn-wa btn-sm" href="' . esc_url( sp_wa_url( $msg ) ) . '" rel="nofollow">' . esc_html( sp_t( 'Get Started' ) ) . '</a>';
 	$out .= '<ul>';
 	foreach ( $feat as $f ) {
-		$out .= '<li>' . esc_html( $f ) . '</li>';
+		$out .= '<li>' . esc_html( sp_t( $f ) ) . '</li>';
 	}
 	$out .= '</ul></div>';
 	return $out;
@@ -157,7 +188,7 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		$tabs[ $t ] = $plans[ $t ]['label'] . ' · ' . $plans[ $t ]['channels'];
 	}
 	if ( '1' === $a['multi'] ) {
-		$tabs['multi'] = '2–4 devices';
+		$tabs['multi'] = sp_t( '2–4 devices' );
 	}
 	$out = '<div class="sp-plans" id="' . $uid . '">';
 	if ( count( $tabs ) > 1 ) {
@@ -183,7 +214,7 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		$out .= '<div class="plan-panel" id="' . $uid . '-multi"' . ( $i > 0 ? ' hidden' : '' ) . '>';
 		foreach ( $tiers as $t ) {
 			$tier = $plans[ $t ];
-			$out .= '<h3>' . esc_html( $tier['label'] ) . ' · 2, 3 or 4 screens at the same time</h3><div class="plans">';
+			$out .= '<h3>' . esc_html( $tier['label'] . sp_t( ' · 2, 3 or 4 screens at the same time' ) ) . '</h3><div class="plans">';
 			foreach ( $tier['multi'] as $p ) {
 				$out .= sp_plan_card( $tier['label'], $tier['channels'], $p );
 			}
@@ -191,21 +222,21 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		}
 		$out .= '</div>';
 	}
-	$out .= '<p class="plan-meta">Prices in US dollars for customers in the USA and Canada. One-time payment, no automatic renewal. You get your login first and pay only after it works.</p>';
+	$out .= '<p class="plan-meta">' . esc_html( sp_t( 'Prices in US dollars. One-time payment, no automatic renewal. You get your login first and pay only after it works.' ) ) . '</p>';
 	$out .= '</div>';
 	return $out;
 } );
 
 /** [sp_wa text="Button text" msg="Prefilled message"] */
 add_shortcode( 'sp_wa', function ( $atts ) {
-	$a = shortcode_atts( array( 'text' => 'Order on WhatsApp', 'msg' => '', 'style' => 'wa' ), $atts );
+	$a = shortcode_atts( array( 'text' => sp_t( 'Order on WhatsApp' ), 'msg' => '', 'style' => 'wa' ), $atts );
 	return '<a class="btn btn-' . esc_attr( $a['style'] ) . '" href="' . esc_url( sp_wa_url( $a['msg'] ) ) . '" rel="nofollow">' . ( 'wa' === $a['style'] ? sp_icon( 'wa' ) : '' ) . esc_html( $a['text'] ) . '</a>';
 } );
 
 /** [sp_cta] closing call to action. */
 add_shortcode( 'sp_cta', function ( $atts ) {
-	$a = shortcode_atts( array( 'title' => 'Test it in TiviMate before you pay', 'text' => 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your Xtream Codes login first, and you pay only when it plays in TiviMate.' ), $atts );
-	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/free-trial/' ) ) . '">Free 24-hour trial</a></div>';
+	$a = shortcode_atts( array( 'title' => sp_t( 'Test it before you pay' ), 'text' => sp_t( 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only once it plays on your TV.' ) ), $atts );
+	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . esc_html( sp_t( 'Chat on WhatsApp' ) ) . '</a> <a class="btn btn-outline" href="' . esc_url( sp_plans_url() ) . '">' . esc_html( sp_t( 'See all plans' ) ) . '</a></div>';
 } );
 
 /** [sp_faq] renders FAQ stored in post meta _sp_faq (JSON list of [q, a]) plus FAQPage schema. */
@@ -264,7 +295,7 @@ add_action( 'wp_head', function () {
 		'@type'       => 'Product',
 		'name'        => get_the_title( get_queried_object_id() ),
 		'description' => wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) ),
-		'brand'       => array( '@type' => 'Brand', 'name' => 'TiviMate IPTV Provider' ),
+		'brand'       => array( '@type' => 'Brand', 'name' => SP_BRAND ),
 		'image'       => get_template_directory_uri() . '/og-image.png',
 		'offers'      => array(
 			'@type'         => 'AggregateOffer',
@@ -284,7 +315,7 @@ function sp_breadcrumb() {
 	if ( is_front_page() ) {
 		return;
 	}
-	echo '<nav class="crumbs" aria-label="Breadcrumb"><a href="' . esc_url( home_url( '/' ) ) . '">Home</a>';
+	echo '<nav class="crumbs" aria-label="Breadcrumb"><a href="' . esc_url( sp_home_url() ) . '">' . esc_html( sp_t( 'Home' ) ) . '</a>';
 	if ( is_singular( 'page' ) ) {
 		$anc = array_reverse( get_post_ancestors( get_the_ID() ) );
 		foreach ( $anc as $id ) {
@@ -349,7 +380,6 @@ add_shortcode( 'sp_brands', 'sp_brand_tiles' );
 
 /* ---------- SEO / structured data fixes ---------- */
 
-define( 'SP_BRAND', 'TiviMate IPTV Provider' );
 
 function sp_asset( $file ) {
 	return get_template_directory_uri() . '/' . $file;
@@ -365,7 +395,7 @@ add_action( 'admin_init', function () {
 	$o['knowledgegraph_type']           = 'company';
 	$o['knowledgegraph_name']           = SP_BRAND;
 	$o['website_name']                  = SP_BRAND;
-	$o['website_alternate_name']        = 'TiviMate IPTV Provider USA & Canada';
+	$o['website_alternate_name']        = SP_BRAND;
 	$o['knowledgegraph_logo']           = sp_asset( 'logo.png' );
 	$o['open_graph_image']              = sp_asset( 'og-image.png' );
 	$o['disable_author_archives']       = 'on';
@@ -392,8 +422,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 				'url'          => home_url( '/' ),
 				'logo'         => array( '@type' => 'ImageObject', 'url' => sp_asset( 'logo.png' ), 'width' => 512, 'height' => 512 ),
 				'image'        => sp_asset( 'og-image.png' ),
-				'areaServed'   => array( 'US', 'CA' ),
-				'contactPoint' => array( '@type' => 'ContactPoint', 'contactType' => 'customer support', 'telephone' => '+1-207-955-1166', 'availableLanguage' => 'English', 'areaServed' => array( 'US', 'CA' ) ),
+				'areaServed'   => SP_AREA,
+				'contactPoint' => array( '@type' => 'ContactPoint', 'contactType' => 'customer support', 'telephone' => '+1-207-955-1166', 'availableLanguage' => 'es' === SP_SITE_LANG ? array( 'Spanish', 'English' ) : array( 'English', 'French' ), 'areaServed' => SP_AREA ),
 			);
 			continue;
 		}
@@ -517,7 +547,8 @@ add_action( 'wp_head', function () {
 	if ( '' !== $f['desc'] ) {
 		echo '<meta name="description" content="' . esc_attr( $f['desc'] ) . '">' . "\n";
 	}
-	echo '<meta property="og:locale" content="en_US">' . "\n";
+	$loc = array( 'en' => 'en_CA', 'fr' => 'fr_CA', 'es' => 'es_US' );
+	echo '<meta property="og:locale" content="' . esc_attr( $loc[ sp_lang() ] ) . '">' . "\n";
 	echo '<meta property="og:type" content="' . ( is_single() ? 'article' : 'website' ) . '">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
 	if ( '' !== $f['desc'] ) {
@@ -567,7 +598,7 @@ add_filter( 'wp_sitemaps_taxonomies', function ( $taxonomies ) {
  * IndexNow: serve the key file and push every published URL to Bing, Yandex and the other
  * IndexNow engines. Run with /?sp_indexnow=run (at most once every 5 minutes).
  */
-define( 'SP_INDEXNOW_KEY', '35b71c4199570e01db303ab87f82e67f' );
+define( 'SP_INDEXNOW_KEY', '246f98b1a2f781794dfd904d06a36951' );
 add_action( 'init', function () {
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
 	if ( SP_INDEXNOW_KEY . '.txt' === $path ) {
