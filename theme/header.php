@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 	<div class="wrap">
-		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Best IPTV Smarters Pro home"><span>best<small>IPTV Service · USA</small></span><b>IPTV</b></a>
+		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Best IPTV Service Pro home"><span>best<small>IPTV Service · USA</small></span><b>PRO</b></a>
 		<nav class="nav" id="site-nav" aria-label="Main">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'sp_menu_fallback', 'depth' => 1 ) ); ?>
 		</nav>

@@ -302,7 +302,7 @@
    "seo": {
     "title": "About Us – Independent IPTV Service Provider for the USA",
     "desc": "We are an independent IPTV service provider for viewers in the USA. Login first, pay after it works, fixed prices in USD and help on WhatsApp day and night.",
-    "kw": "about best iptv smarters pro"
+    "kw": "about best iptv service pro"
    },
    "content": "<p>We are a small, independent IPTV service provider for viewers in the USA. We started with one idea: nobody should have to pay before they know a service works on their own TV.</p>\n<h2>How we work</h2>\n<ul><li>We send your login first. You pay only after it works.</li><li>Prices are fixed and listed in US dollars.</li><li>Nothing renews automatically.</li><li>A person answers on WhatsApp, day and night.</li></ul>\n<h2>What we are not</h2>\n<p>We are not the maker of IPTV Smarters Pro, TiviMate or any other player app, and we are not affiliated with any TV channel, league or device maker. Names of apps and devices on this site are only used to explain compatibility.</p>\n<p>[sp_wa text=\"Say hello on WhatsApp\" msg=\"Hi! I have a question about your service.\"]</p>",
    "order": 20
@@ -324,7 +324,7 @@
    "title": "Refund Policy",
    "excerpt": "Our refund policy. Because you test your login before paying, refunds are rarely needed; here is how we handle problems after purchase.",
    "seo": {
-    "title": "Refund Policy – Best IPTV Smarters Pro",
+    "title": "Refund Policy – Best IPTV Service Pro",
     "desc": "Our refund policy: you test your IPTV login before paying, so refunds are rarely needed. Here is how we handle service problems after you have paid.",
     "kw": "refund policy"
    },
@@ -336,8 +336,8 @@
    "title": "Privacy Policy",
    "excerpt": "How we handle your data: we only use what you send us on WhatsApp to provide your service and support.",
    "seo": {
-    "title": "Privacy Policy – Best IPTV Smarters Pro",
-    "desc": "How Best IPTV Smarters Pro handles your data: we only use the details you send on WhatsApp to set up your service and give support. We never sell data.",
+    "title": "Privacy Policy – Best IPTV Service Pro",
+    "desc": "How Best IPTV Service Pro handles your data: we only use the details you send on WhatsApp to set up your service and give support. We never sell data.",
     "kw": "privacy policy"
    },
    "content": "<p>This website does not require an account and does not collect payment details. When you contact us on WhatsApp, we receive your phone number and the messages you send.</p>\n<h2>What we use</h2>\n<ul><li>Your WhatsApp number and messages, to send your login and give support.</li><li>Your plan and end date, to manage your service.</li></ul>\n<h2>What we don't do</h2>\n<ul><li>We do not sell or share your data with advertisers.</li><li>We do not store card numbers; payments go through a secure payment link.</li></ul>\n<h2>Cookies</h2>\n<p>This site uses only the cookies WordPress needs to run. Fonts are loaded from Google Fonts and images from Unsplash.</p>\n<h2>Contact</h2>\n<p>Questions about your data: WhatsApp +1 (207) 955-1166.</p>",
@@ -348,8 +348,8 @@
    "title": "Terms of Service",
    "excerpt": "The terms for using our IPTV service: plans, payment, use on one screen per plan, and support.",
    "seo": {
-    "title": "Terms of Service – Best IPTV Smarters Pro",
-    "desc": "Terms of service for Best IPTV Smarters Pro: test-first ordering, fixed-length plans with no auto-renewal, one screen per plan unless multi-device, support.",
+    "title": "Terms of Service – Best IPTV Service Pro",
+    "desc": "Terms of service for Best IPTV Service Pro: test-first ordering, fixed-length plans with no auto-renewal, one screen per plan unless multi-device, support.",
     "kw": "terms of service"
    },
    "content": "<h2>The service</h2>\n<p>We provide an IPTV login for use in a third-party player app. We are not affiliated with any app, device maker, channel or league.</p>\n<h2>Ordering and payment</h2>\n<ul><li>You receive a login to test before paying.</li><li>Payment is a one-time amount in US dollars for a fixed length. Plans do not renew automatically.</li></ul>\n<h2>Use</h2>\n<ul><li>Each plan allows one stream at a time unless you buy a multi-device plan.</li><li>Do not share or resell your login.</li><li>Channel lineups can change over time as sources change.</li></ul>\n<h2>Support</h2>\n<p>We help by WhatsApp with setup and service problems. See our <a href=\"/refund-policy/\">refund policy</a>.</p>",
@@ -433,267 +433,7 @@
  "remove": [
   {
    "type": "page",
-   "slug": "home-clickable-slider-2"
-  },
-  {
-   "type": "page",
-   "slug": "blog-grid"
-  },
-  {
-   "type": "page",
-   "slug": "service-2"
-  },
-  {
-   "type": "page",
-   "slug": "service-1"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-parallax"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-video"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-overlapping"
-  },
-  {
-   "type": "page",
-   "slug": "slider-portfolio"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-filterable-2"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-filterable-1"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-masonry-2"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-masonry-1"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-tiles-3-columns"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-tiles-2-columns"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-mordern-3-columns"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-mordern-2-columns"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-standard-3-columns"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-standard-2-columns"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-classic-3-column"
-  },
-  {
-   "type": "page",
-   "slug": "portfolio-classic-2-column"
-  },
-  {
-   "type": "page",
-   "slug": "props"
-  },
-  {
-   "type": "page",
-   "slug": "casting"
-  },
-  {
-   "type": "page",
-   "slug": "coming-soon"
-  },
-  {
-   "type": "page",
-   "slug": "pricing"
-  },
-  {
-   "type": "page",
-   "slug": "booking-form"
-  },
-  {
-   "type": "page",
-   "slug": "events"
-  },
-  {
-   "type": "page",
-   "slug": "team"
-  },
-  {
-   "type": "page",
-   "slug": "about-me"
-  },
-  {
-   "type": "page",
-   "slug": "home-creative-slider"
-  },
-  {
-   "type": "page",
-   "slug": "home-clickable-slider"
-  },
-  {
-   "type": "page",
-   "slug": "home-horizontal-slider"
-  },
-  {
-   "type": "page",
-   "slug": "home-bio"
-  },
-  {
-   "type": "page",
-   "slug": "home-video"
-  },
-  {
-   "type": "page",
-   "slug": "home-hover-animation"
-  },
-  {
-   "type": "page",
-   "slug": "home-slider"
-  },
-  {
-   "type": "page",
-   "slug": "videographer"
-  },
-  {
-   "type": "page",
-   "slug": "photographer"
-  },
-  {
-   "type": "page",
-   "slug": "studio"
-  },
-  {
-   "type": "page",
-   "slug": "about-us-5"
-  },
-  {
-   "type": "page",
-   "slug": "video-production"
-  },
-  {
-   "type": "page",
-   "slug": "contact-us-4"
-  },
-  {
-   "type": "page",
-   "slug": "landing-page"
-  },
-  {
-   "type": "page",
-   "slug": "my-account"
-  },
-  {
-   "type": "page",
-   "slug": "cart-3"
-  },
-  {
-   "type": "page",
-   "slug": "checkout-3"
-  },
-  {
-   "type": "page",
    "slug": "sample-page"
-  },
-  {
-   "type": "post",
-   "slug": "blog-standard"
-  },
-  {
-   "type": "post",
-   "slug": "your-trusted-partner-for-cinematic-video-production"
-  },
-  {
-   "type": "post",
-   "slug": "we-bring-creativity-and-strategy-to-every-video-we-make"
-  },
-  {
-   "type": "post",
-   "slug": "capturing-moments-creating-powerful-visual-stories"
-  },
-  {
-   "type": "post",
-   "slug": "powerful-video-solutions-designed-to-elevate-your-message"
-  },
-  {
-   "type": "post",
-   "slug": "story-driven-videos-that-leave-a-lasting-impression"
-  },
-  {
-   "type": "post",
-   "slug": "end-to-end-video-production-for-bold-dynamic-brands"
-  },
-  {
-   "type": "post",
-   "slug": "we-specialize-in-crafting-meaningful-video-narratives"
-  },
-  {
-   "type": "post",
-   "slug": "a-complete-video-team-turning-concepts-into-reality"
-  },
-  {
-   "type": "post",
-   "slug": "professional-filmmakers-delivering-stunning-visual-content"
-  },
-  {
-   "type": "post",
-   "slug": "we-produce-impactful-videos-that-engage-and-convert"
-  },
-  {
-   "type": "post",
-   "slug": "creative-video-production-that-makes-your-brand-shine"
-  },
-  {
-   "type": "post",
-   "slug": "transforming-ideas-into-unforgettable-visual-experiences"
-  },
-  {
-   "type": "post",
-   "slug": "full-service-video-creators-dedicated-to-storytelling-excellence"
-  },
-  {
-   "type": "post",
-   "slug": "we-deliver-cinematic-video-solutions-that-inspire-action"
-  },
-  {
-   "type": "post",
-   "slug": "bringing-your-vision-to-life-through-powerful-filmmaking"
-  },
-  {
-   "type": "post",
-   "slug": "your-one-stop-team-for-high-impact-video-production"
-  },
-  {
-   "type": "post",
-   "slug": "we-craft-compelling-video-stories-that-captivate-audiences"
-  },
-  {
-   "type": "post",
-   "slug": "were-a-full-service-video-production-team-dedicated-to-delivering-powerful-visual-content"
-  },
-  {
-   "type": "post",
-   "slug": "whether-its-commercials-branded-videos-events-or-documentaries-we-turn-your-ideas"
   },
   {
    "type": "post",
@@ -701,79 +441,14 @@
   }
  ],
  "redirects": {
-  "/home-clickable-slider-2/": "/",
-  "/blog-grid/": "/",
-  "/service-2/": "/",
-  "/service-1/": "/",
-  "/portfolio-parallax/": "/",
-  "/portfolio-video/": "/",
-  "/portfolio-overlapping/": "/",
-  "/slider-portfolio/": "/",
-  "/portfolio-filterable-2/": "/",
-  "/portfolio-filterable-1/": "/",
-  "/portfolio-masonry-2/": "/",
-  "/portfolio-masonry-1/": "/",
-  "/portfolio-tiles-3-columns/": "/",
-  "/portfolio-tiles-2-columns/": "/",
-  "/portfolio-mordern-3-columns/": "/",
-  "/portfolio-mordern-2-columns/": "/",
-  "/portfolio-standard-3-columns/": "/",
-  "/portfolio-standard-2-columns/": "/",
-  "/portfolio-classic-3-column/": "/",
-  "/portfolio-classic-2-column/": "/",
-  "/props/": "/",
-  "/casting/": "/",
-  "/coming-soon/": "/",
-  "/pricing/": "/best-iptv-subscription/",
-  "/booking-form/": "/contact/",
-  "/events/": "/",
-  "/team/": "/about-us/",
-  "/about-me/": "/about-us/",
-  "/home-creative-slider/": "/",
-  "/home-clickable-slider/": "/",
-  "/home-horizontal-slider/": "/",
-  "/home-bio/": "/",
-  "/home-video/": "/",
-  "/home-hover-animation/": "/",
-  "/home-slider/": "/",
-  "/videographer/": "/",
-  "/photographer/": "/",
-  "/studio/": "/",
-  "/about-us-5/": "/about-us/",
-  "/video-production/": "/",
-  "/contact-us-4/": "/contact/",
-  "/landing-page/": "/",
-  "/my-account/": "/",
-  "/cart-3/": "/",
-  "/checkout-3/": "/",
   "/sample-page/": "/",
-  "/blog-standard/": "/blog/",
-  "/your-trusted-partner-for-cinematic-video-production/": "/blog/",
-  "/we-bring-creativity-and-strategy-to-every-video-we-make/": "/blog/",
-  "/capturing-moments-creating-powerful-visual-stories/": "/blog/",
-  "/powerful-video-solutions-designed-to-elevate-your-message/": "/blog/",
-  "/story-driven-videos-that-leave-a-lasting-impression/": "/blog/",
-  "/end-to-end-video-production-for-bold-dynamic-brands/": "/blog/",
-  "/we-specialize-in-crafting-meaningful-video-narratives/": "/blog/",
-  "/a-complete-video-team-turning-concepts-into-reality/": "/blog/",
-  "/professional-filmmakers-delivering-stunning-visual-content/": "/blog/",
-  "/we-produce-impactful-videos-that-engage-and-convert/": "/blog/",
-  "/creative-video-production-that-makes-your-brand-shine/": "/blog/",
-  "/transforming-ideas-into-unforgettable-visual-experiences/": "/blog/",
-  "/full-service-video-creators-dedicated-to-storytelling-excellence/": "/blog/",
-  "/we-deliver-cinematic-video-solutions-that-inspire-action/": "/blog/",
-  "/bringing-your-vision-to-life-through-powerful-filmmaking/": "/blog/",
-  "/your-one-stop-team-for-high-impact-video-production/": "/blog/",
-  "/we-craft-compelling-video-stories-that-captivate-audiences/": "/blog/",
-  "/were-a-full-service-video-production-team-dedicated-to-delivering-powerful-visual-content/": "/blog/",
-  "/whether-its-commercials-branded-videos-events-or-documentaries-we-turn-your-ideas/": "/blog/",
   "/hello-world/": "/blog/",
   "/about/": "/about-us/",
   "/plans/": "/best-iptv-subscription/",
   "/free-trial/": "/best-iptv-subscription/"
  },
  "settings": {
-  "blogname": "Best IPTV Smarters Pro",
+  "blogname": "Best IPTV Service Pro",
   "blogdescription": "Best IPTV service for the USA. Test your login first, then pay.",
   "front_page": "home",
   "posts_page": "blog"

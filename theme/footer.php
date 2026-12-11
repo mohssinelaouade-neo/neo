@@ -11,7 +11,7 @@
 				<a href="<?php echo esc_url( sp_wa_url() ); ?>" rel="nofollow" aria-label="WhatsApp +1 (207) 955-1166"><?php echo sp_icon( 'wa' ); ?></a>
 			</div>
 			<span>WhatsApp +1 (207) 955-1166 · 24/7</span>
-			<span>Copyright &copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Best IPTV Smarters Pro</span>
+			<span>Copyright &copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Best IPTV Service Pro</span>
 		</div>
 	</div>
 </footer>

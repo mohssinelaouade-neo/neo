@@ -1,6 +1,6 @@
 /*
 Theme Name: SP Best IPTV
-Description: Best IPTV Smarters Pro theme. Midnight navy with an aqua horizon glow.
+Description: Best IPTV Service Pro theme. Midnight navy with an aqua horizon glow.
 Version: 3.0.0
 */
 
@@ -547,7 +547,7 @@ tr:last-child td { border-bottom: 0; }
 .related-card:hover{border-color:var(--purple2);transform:translateY(-3px)}.related-card span{color:#b4c0cc;font-size:14px;line-height:1.5}
 @media(max-width:900px){.related-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.related-card{flex:0 0 78%;scroll-snap-align:start}}
 
-/* ---------- bestiptvsmarterspro.com additions ---------- */
+/* ---------- bestiptvservicepro.com additions ---------- */
 .btn-white { background: var(--gold); color: #1a1203; }
 .btn-white:hover { background: #ffc66e; color: #1a1203; box-shadow: 0 10px 30px rgba(255,181,71,.3); }
 .logo b { border-color: var(--purple); color: var(--purple2); }

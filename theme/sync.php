@@ -3,12 +3,12 @@
  * SP Sync: keeps this site's content (and theme files) in step with a GitHub branch,
  * so updates go live without uploading anything in WordPress.
  *
- * Source: https://github.com/mohssinelaouade-neo/neo (branch site-bestiptvsmarterspro)
+ * Source: https://github.com/mohssinelaouade-neo/neo (branch site-bestiptvservicepro)
  * Status: https://<site>/?sp_sync=status   Run now: https://<site>/?sp_sync=run
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! defined( 'SP_SYNC_BASE' ) ) define( 'SP_SYNC_BASE', 'https://raw.githubusercontent.com/mohssinelaouade-neo/neo/site-bestiptvsmarterspro/' );
+if ( ! defined( 'SP_SYNC_BASE' ) ) define( 'SP_SYNC_BASE', 'https://raw.githubusercontent.com/mohssinelaouade-neo/neo/site-bestiptvservicepro/' );
 
 add_filter( 'cron_schedules', function ( $s ) {
 	$s['sp_ten_minutes'] = array( 'interval' => 600, 'display' => 'Every 10 minutes' );

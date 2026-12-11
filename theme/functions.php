@@ -321,7 +321,7 @@ add_action( 'wp_footer', function () {
 
 /* ---------- SEO / structured data fixes ---------- */
 
-define( 'SP_BRAND', 'Best IPTV Smarters Pro' );
+define( 'SP_BRAND', 'Best IPTV Service Pro' );
 
 function sp_asset( $file ) {
 	return get_template_directory_uri() . '/' . $file;
