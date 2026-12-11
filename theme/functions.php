@@ -21,7 +21,7 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'sp-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,800&display=swap', array(), null );
+	wp_enqueue_style( 'sp-fonts', 'https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap', array(), null );
 	wp_enqueue_style( 'sp-service', get_stylesheet_uri(), array( 'sp-fonts' ), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 	// Remove block library CSS on the front end: the theme styles content itself.
 	wp_dequeue_style( 'wp-block-library' );
@@ -74,7 +74,7 @@ function sp_icon( $name ) {
 /** WhatsApp link with a prefilled message. */
 function sp_wa_url( $text = '' ) {
 	if ( '' === $text ) {
-		$text = 'Hi! I would like to know more about your IPTV subscription plans.';
+		$text = 'Hi! I would like to know more about your IPTV service plans.';
 	}
 	return 'https://wa.me/' . SP_WA_NUMBER . '?text=' . rawurlencode( $text );
 }
@@ -128,7 +128,7 @@ function sp_plan_card( $tier_label, $channels, $p ) {
 	$sub     = $devices > 1 ? $tier_label . ' · 12 months · ' . $channels . ' channels' : $tier_label . ' · ' . $channels . ' channels · HD & 4K';
 	$feat    = 'Elite' === $tier_label
 		? array( '55,000+ live channels', 'Bigger movie & series library', 'Faster, more stable servers', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' )
-		: array( '19,000+ live channels', 'Movies & series on demand', 'US & Canadian locals', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' );
+		: array( '19,000+ live channels', 'Movies & series on demand', 'US local channels', 'TV guide (EPG)', 'Sports & PPV included', '24/7 WhatsApp support' );
 	$out = '<div class="plan' . ( $tag ? ' best' : '' ) . '">';
 	if ( $tag ) {
 		$out .= '<span class="tag">' . esc_html( $tag ) . '</span>';
@@ -191,7 +191,7 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		}
 		$out .= '</div>';
 	}
-	$out .= '<p class="plan-meta">Prices in US dollars for customers in the USA and Canada. One-time payment, no automatic renewal. You get your login first and pay only after it works.</p>';
+	$out .= '<p class="plan-meta">Prices in US dollars. One-time payment, no automatic renewal. You get your login first and pay only after it works.</p>';
 	$out .= '</div>';
 	return $out;
 } );
@@ -204,8 +204,8 @@ add_shortcode( 'sp_wa', function ( $atts ) {
 
 /** [sp_cta] closing call to action. */
 add_shortcode( 'sp_cta', function ( $atts ) {
-	$a = shortcode_atts( array( 'title' => 'Test it on your own TV before you pay', 'text' => 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only when everything works.' ), $atts );
-	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/free-trial/' ) ) . '">Free 24-hour trial</a></div>';
+	$a = shortcode_atts( array( 'title' => 'Test it on your own TV before you pay', 'text' => 'Message us on WhatsApp. We send your login first, you test it on your own TV, and you pay only when everything works.' ), $atts );
+	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/best-iptv-subscription/' ) ) . '">See plans &amp; prices</a></div>';
 } );
 
 /** [sp_faq] renders FAQ stored in post meta _sp_faq (JSON list of [q, a]) plus FAQPage schema. */
@@ -258,13 +258,13 @@ add_action( 'wp_head', function () {
 		return;
 	}
 	$hub           = get_page_by_path( 'iptv-for' );
-	$standard_only = ( $hub && (int) wp_get_post_parent_id( get_queried_object_id() ) === (int) $hub->ID ) || in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'iptv-service-provider-usa', 'iptv-service-provider-canada' ), true );
+	$standard_only = ( $hub && (int) wp_get_post_parent_id( get_queried_object_id() ) === (int) $hub->ID ) || false;
 	$schema = array(
 		'@context'    => 'https://schema.org',
 		'@type'       => 'Product',
 		'name'        => get_the_title( get_queried_object_id() ),
 		'description' => wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) ),
-		'brand'       => array( '@type' => 'Brand', 'name' => 'IPTV Smarters Pro Service' ),
+		'brand'       => array( '@type' => 'Brand', 'name' => SP_BRAND ),
 		'image'       => get_template_directory_uri() . '/og-image.png',
 		'offers'      => array(
 			'@type'         => 'AggregateOffer',
@@ -318,38 +318,10 @@ add_action( 'wp_footer', function () {
 	<?php
 }, 50 );
 
-/** Device brand logo tiles. [sp_brands] */
-function sp_brand_tiles() {
-	$brands = include get_template_directory() . '/brands.php';
-	$out    = '<div class="brands" role="list">';
-	foreach ( $brands as $b ) {
-		list( $label, $path, $color, $text, $style, $vb ) = $b;
-		list( , , $vw, $vh ) = array_map( 'floatval', explode( ' ', $vb ) );
-		$wide = $vh > 0 && ( $vw / $vh ) > 1.8;
-		$out .= '<div class="brand-tile" role="listitem" title="' . esc_attr( $label ) . '"><span class="sr">' . esc_html( $label ) . '</span>';
-		if ( 'fire' === $style ) {
-			$out .= '<span class="bt-fire">fire&thinsp;tv</span>';
-		} elseif ( 'win' === $style ) {
-			$out .= '<svg class="bt-ico" viewBox="0 0 24 24" aria-hidden="true" style="color:' . esc_attr( $color ) . '"><path fill="currentColor" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12.1h8v7.7l-8-1.1zM11 12.1h11v9.3l-11-1.5z"/></svg><span class="bt-txt" style="color:' . esc_attr( $color ) . ';font-weight:600">Windows</span>';
-		} elseif ( 'tcl' === $style ) {
-			$out .= '<span class="bt-box" style="background:' . esc_attr( $color ) . '">TCL</span>';
-		} elseif ( $path ) {
-			$out .= '<svg class="bt-ico' . ( $wide ? ' bt-wide' : '' ) . '" viewBox="' . esc_attr( $vb ) . '" aria-hidden="true"><path fill="' . esc_attr( $color ) . '" d="' . esc_attr( $path ) . '"/></svg>';
-			if ( $text ) {
-				$out .= '<span class="bt-txt bt-' . esc_attr( $style ) . '" style="color:' . esc_attr( 'lg' === $style ? '#6b6b6b' : $color ) . '">' . esc_html( $text ) . '</span>';
-			}
-		} else {
-			$out .= '<span class="bt-word bt-' . esc_attr( $style ) . '" style="color:' . esc_attr( $color ) . '">' . esc_html( $text ) . '</span>';
-		}
-		$out .= '</div>';
-	}
-	return $out . '</div>';
-}
-add_shortcode( 'sp_brands', 'sp_brand_tiles' );
 
 /* ---------- SEO / structured data fixes ---------- */
 
-define( 'SP_BRAND', 'IPTV Smarters Pro Service' );
+define( 'SP_BRAND', 'Best IPTV Smarters Pro' );
 
 function sp_asset( $file ) {
 	return get_template_directory_uri() . '/' . $file;
@@ -365,7 +337,7 @@ add_action( 'admin_init', function () {
 	$o['knowledgegraph_type']           = 'company';
 	$o['knowledgegraph_name']           = SP_BRAND;
 	$o['website_name']                  = SP_BRAND;
-	$o['website_alternate_name']        = 'IPTV Smarters Pro Service USA';
+	$o['website_alternate_name']        = 'Best IPTV Service USA';
 	$o['knowledgegraph_logo']           = sp_asset( 'logo.png' );
 	$o['open_graph_image']              = sp_asset( 'og-image.png' );
 	$o['disable_author_archives']       = 'on';
@@ -392,8 +364,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 				'url'          => home_url( '/' ),
 				'logo'         => array( '@type' => 'ImageObject', 'url' => sp_asset( 'logo.png' ), 'width' => 512, 'height' => 512 ),
 				'image'        => sp_asset( 'og-image.png' ),
-				'areaServed'   => array( 'US', 'CA' ),
-				'contactPoint' => array( '@type' => 'ContactPoint', 'contactType' => 'customer support', 'telephone' => '+1-207-955-1166', 'availableLanguage' => 'English', 'areaServed' => array( 'US', 'CA' ) ),
+				'areaServed'   => array( 'US' ),
+				'contactPoint' => array( '@type' => 'ContactPoint', 'contactType' => 'customer support', 'telephone' => '+1-207-955-1166', 'availableLanguage' => 'English', 'areaServed' => array( 'US' ) ),
 			);
 			continue;
 		}
@@ -494,3 +466,109 @@ add_filter( 'wp_sitemaps_taxonomies', function ( $taxonomies ) {
 	unset( $taxonomies['category'], $taxonomies['post_tag'] );
 	return $taxonomies;
 } );
+
+/**
+ * Rank Math safety net. If Rank Math's modules were never initialised (no setup wizard run),
+ * switch on the sitemap and schema modules once, and print our own title, description,
+ * canonical and Open Graph tags whenever Rank Math is not printing its head.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'sp_rankmath_modules_v1' ) || ! defined( 'RANK_MATH_VERSION' ) ) {
+		return;
+	}
+	$mods = (array) get_option( 'rank_math_modules', array() );
+	$mods = array_values( array_unique( array_merge( $mods, array( 'link-counter', 'seo-analysis', 'sitemap', 'rich-snippet' ) ) ) );
+	update_option( 'rank_math_modules', $mods );
+	update_option( 'rank_math_is_configured', true );
+	update_option( 'rank_math_wizard_completed', true );
+	update_option( 'sp_rankmath_modules_v1', 1 );
+	flush_rewrite_rules( false );
+}, 20 );
+
+function sp_seo_fields() {
+	if ( is_front_page() ) {
+		$id = (int) get_option( 'page_on_front' );
+	} elseif ( is_home() ) {
+		$id = (int) get_option( 'page_for_posts' );
+	} elseif ( is_singular() ) {
+		$id = get_queried_object_id();
+	} else {
+		return null;
+	}
+	if ( ! $id ) {
+		return null;
+	}
+	return array(
+		'id'    => $id,
+		'title' => (string) get_post_meta( $id, 'rank_math_title', true ),
+		'desc'  => (string) get_post_meta( $id, 'rank_math_description', true ),
+		'url'   => is_front_page() ? home_url( '/' ) : get_permalink( $id ),
+	);
+}
+
+add_filter( 'pre_get_document_title', function ( $t ) {
+	$f = sp_seo_fields();
+	return ( $f && '' !== $f['title'] ) ? $f['title'] : $t;
+}, 5 );
+
+add_action( 'wp_head', function () {
+	if ( did_action( 'rank_math/head' ) ) {
+		return;
+	}
+	$f = sp_seo_fields();
+	if ( ! $f ) {
+		return;
+	}
+	$title = '' !== $f['title'] ? $f['title'] : wp_get_document_title();
+	if ( '' !== $f['desc'] ) {
+		echo '<meta name="description" content="' . esc_attr( $f['desc'] ) . '">' . "\n";
+	}
+	echo '<meta property="og:locale" content="en_US">' . "\n";
+	echo '<meta property="og:type" content="' . ( is_single() ? 'article' : 'website' ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
+	if ( '' !== $f['desc'] ) {
+		echo '<meta property="og:description" content="' . esc_attr( $f['desc'] ) . '">' . "\n";
+	}
+	echo '<meta property="og:url" content="' . esc_url( $f['url'] ) . '">' . "\n";
+	echo '<meta property="og:site_name" content="' . esc_attr( SP_BRAND ) . '">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url( get_template_directory_uri() . '/og-image.png' ) . '">' . "\n";
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+}, 99 );
+
+/**
+ * IndexNow: serve the key file and push every published URL to Bing, Yandex and the other
+ * IndexNow engines. Run with /?sp_indexnow=run (at most once every 5 minutes).
+ */
+define( 'SP_INDEXNOW_KEY', 'b7e41c09a2d84f6c93a15e2f08d7c461' );
+add_action( 'init', function () {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	if ( SP_INDEXNOW_KEY . '.txt' === $path ) {
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo SP_INDEXNOW_KEY;
+		exit;
+	}
+	if ( ! isset( $_GET['sp_indexnow'] ) || 'run' !== $_GET['sp_indexnow'] ) {
+		return;
+	}
+	if ( get_transient( 'sp_indexnow_lock' ) ) {
+		wp_send_json( array( 'status' => 'wait 5 minutes' ) );
+	}
+	set_transient( 'sp_indexnow_lock', 1, 300 );
+	$urls = array( home_url( '/' ) );
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => 'publish', 'numberposts' => 500, 'fields' => 'ids' ) ) as $id ) {
+		$urls[] = get_permalink( $id );
+	}
+	$urls = array_values( array_unique( $urls ) );
+	$res  = wp_remote_post( 'https://api.indexnow.org/indexnow', array(
+		'timeout' => 20,
+		'headers' => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+		'body'    => wp_json_encode( array(
+			'host'        => wp_parse_url( home_url(), PHP_URL_HOST ),
+			'key'         => SP_INDEXNOW_KEY,
+			'keyLocation' => home_url( '/' . SP_INDEXNOW_KEY . '.txt' ),
+			'urlList'     => $urls,
+		) ),
+	) );
+	update_option( 'sp_indexnow_last', gmdate( 'c' ) . ' ' . count( $urls ) . ' urls' );
+	wp_send_json( array( 'urls' => count( $urls ), 'indexnow' => is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_response_code( $res ) ) );
+}, 1 );

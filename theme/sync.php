@@ -3,12 +3,12 @@
  * SP Sync: keeps this site's content (and theme files) in step with a GitHub branch,
  * so updates go live without uploading anything in WordPress.
  *
- * Source: https://github.com/mohssinelaouade-neo/neo (branch site-iptvsmartersproservice)
+ * Source: https://github.com/mohssinelaouade-neo/neo (branch site-bestiptvsmarterspro)
  * Status: https://<site>/?sp_sync=status   Run now: https://<site>/?sp_sync=run
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! defined( 'SP_SYNC_BASE' ) ) define( 'SP_SYNC_BASE', 'https://raw.githubusercontent.com/mohssinelaouade-neo/neo/site-iptvsmartersproservice/' );
+if ( ! defined( 'SP_SYNC_BASE' ) ) define( 'SP_SYNC_BASE', 'https://raw.githubusercontent.com/mohssinelaouade-neo/neo/site-bestiptvsmarterspro/' );
 
 add_filter( 'cron_schedules', function ( $s ) {
 	$s['sp_ten_minutes'] = array( 'interval' => 600, 'display' => 'Every 10 minutes' );
@@ -147,6 +147,15 @@ function sp_sync_upsert( $item, $type ) {
 	if ( ! $id || is_wp_error( $id ) ) {
 		sp_sync_log( 'failed: ' . $item['slug'] );
 		return 0;
+	}
+	// Pages left over from the old page-builder demo must render with this theme.
+	if ( get_post_meta( $id, '_elementor_edit_mode', true ) || get_post_meta( $id, '_elementor_data', true ) ) {
+		delete_post_meta( $id, '_elementor_edit_mode' );
+		delete_post_meta( $id, '_elementor_data' );
+		$same = false;
+	}
+	if ( 'page' === $type && 'default' !== get_post_meta( $id, '_wp_page_template', true ) ) {
+		update_post_meta( $id, '_wp_page_template', 'default' );
 	}
 	if ( ! empty( $item['seo'] ) ) {
 		update_post_meta( $id, 'rank_math_title', $item['seo']['title'] );

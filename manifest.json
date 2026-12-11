@@ -1,0 +1,21 @@
+{
+ "version": 202612112300,
+ "content": "content.json",
+ "files": {
+  "index.php": "fb693c29c09dc8914f80bf301ace00b235cf472544e072091d347ea2dfad0723",
+  "style.css": "d8d3c51f4fad74e1d8ae4d60e08a50eec166d703c9770f4bf41a920ec1646565",
+  "og-image.png": "d4550b1bcca56848ef9a7b8844be10da193d691df175a83165dbcf034438a065",
+  "front-page.php": "244f16ffd9cff0b5bf07cef712244347fc48e2a7b0d24dd9f878b22b9fb7df21",
+  "single.php": "1c2bd6a71d8ae41bf86715a0a001781346d4d7116a015a6fae115c1bde69e4e9",
+  "footer.php": "5934cd9357ad37a34a2179873841ca89750ada96e653b5e6b378f24e99b19822",
+  "404.php": "175da6ba0dc7bbf51002fcee8a69c2d7d901fd9b00c83151735173b2aeb95266",
+  "logo.png": "7e38420e444a2d06a92a21234390dabda8ae65fbf7de3b84fe175c27d4f6fdb7",
+  "sync.php": "60f1acbe28ca316198f1b64c333ecc837da9a880a661883ce1d4b7e91f0d4902",
+  "page.php": "7e0e03ed16fd8cc2f69b7bb0a7ef4f8aa3769d6b39acf8e3b42f02193637aa14",
+  "apple-touch-icon.png": "068939b0fdabd74fae29c287e161f1858274c5e645966c5e739030c68842d449",
+  "functions.php": "411f4aa65cfd5b19ad49aabff27d57a0930d43a0e62f90d62614e4ce17d407d1",
+  "favicon-32.png": "137ce10d96e3c538610dab6a7fb1303beee58c1c9ad4eb9de985f8824da7fa2c",
+  "favicon-512.png": "ccab92b2b46d4b7f6e27680a21ba383b095d6d04d0f3f1ea32fde5cf2285e8cf",
+  "header.php": "87794bebf51f9aa8c25b69057f4ef22784c0863371c7b02b3e90be21d39dd366"
+ }
+}
