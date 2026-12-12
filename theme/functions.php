@@ -18,8 +18,13 @@ define( 'SP_PLAIN_PAGES', array( 'politica-de-privacidad', 'terminos', 'politica
 define( 'SP_DEVICE_PAGES', array( 'guia-de-instalacion' ) );
 define( 'SP_BLOG_TITLE', 'Guías de IPTV Latino' );
 define( 'SP_BLOG_SUB', 'Instalación, precios y respuestas claras para ver TV latina en USA.' );
-define( 'SP_AREA', array( 'US' ) );
+define( 'SP_AREA', array( 'US', 'ES', 'NL' ) );
+define( 'SP_NL_PATH', '/nl/' );
+define( 'SP_SPAIN_PATHS', array( '/iptv-espana/', '/comprar-iptv-espana/', '/mejor-iptv-espana/', '/iptv-futbol-espana/', '/iptv-fire-tv-android/' ) );
 function sp_disclaimer() {
+	if ( 'nl' === sp_lang() ) {
+		return 'IPTV Smarters Pro, TiviMate en de andere apps die we noemen zijn spelers van derden. We zijn een onafhankelijke IPTV-aanbieder, zonder band met een app, zender of competitie. Prijzen in Amerikaanse dollars (USD).';
+	}
 	return 'IPTV Smarters Pro, IPTV Player Latino, TiviMate y las demás apps que nombramos son reproductores de terceros. Somos un proveedor de IPTV independiente, sin relación con ninguna app, canal o liga. Precios en dólares (USD).';
 }
 require_once get_template_directory() . '/i18n.php';
@@ -37,6 +42,9 @@ add_action( 'after_setup_theme', function () {
 		'legal'   => 'Legal links',
 		'primary_fr' => 'Main menu (French)',
 		'footer_fr'  => 'Footer links (French)',
+		'primary_nl' => 'Main menu (Dutch)',
+		'footer_nl'  => 'Footer links (Dutch)',
+		'legal_nl'   => 'Legal links (Dutch)',
 	) );
 } );
 
@@ -536,7 +544,7 @@ add_action( 'wp_head', function () {
 	if ( '' !== $f['desc'] ) {
 		echo '<meta name="description" content="' . esc_attr( $f['desc'] ) . '">' . "\n";
 	}
-	$loc = array( 'en' => 'en_CA', 'fr' => 'fr_CA', 'es' => 'es_US' );
+	$loc = array( 'en' => 'en_CA', 'fr' => 'fr_CA', 'es' => sp_is_spain() ? 'es_ES' : 'es_US', 'nl' => 'nl_NL' );
 	echo '<meta property="og:locale" content="' . esc_attr( $loc[ sp_lang() ] ) . '">' . "\n";
 	echo '<meta property="og:type" content="' . ( is_single() ? 'article' : 'website' ) . '">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";

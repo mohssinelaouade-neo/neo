@@ -17,10 +17,28 @@ function sp_lang() {
 			$l = 'fr';
 		}
 	}
+	if ( defined( 'SP_NL_PATH' ) ) {
+		$path = '/' . ltrim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH ), '/' );
+		if ( 0 === strpos( $path, SP_NL_PATH ) ) {
+			$l = 'nl';
+		}
+	}
 	return $l;
 }
 
+// Pages for viewers in Spain (Spanish from Spain, not US Latino).
+function sp_is_spain() {
+	$path = '/' . trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH ), '/' ) . '/';
+	return defined( 'SP_SPAIN_PATHS' ) && in_array( $path, SP_SPAIN_PATHS, true );
+}
+
 function sp_t( $s ) {
+	if ( 'Latino & US channels' === $s && sp_is_spain() ) {
+		return 'Canales españoles e internacionales';
+	}
+	if ( 'Hi! I would like an IPTV login. Can I test it first?' === $s && sp_is_spain() ) {
+		return '¡Hola! Estoy en España y quiero un acceso IPTV. ¿Puedo probarlo primero?';
+	}
 	static $d = null;
 	if ( null === $d ) {
 		$d = array(
@@ -80,6 +98,61 @@ function sp_t( $s ) {
 				'Hi! I would like the %1$s plan, %2$s ($%3$d). Can you send me a login to test first?' => 'Bonjour! Je voudrais le forfait %1$s, %2$s (%3$d $). Pouvez-vous m’envoyer un accès pour tester d’abord?',
 				'English' => 'English',
 				'Français' => 'Français',
+			),
+			'nl' => array(
+				'Home' => 'Home',
+				'Skip to content' => 'Naar de inhoud',
+				'Order now' => 'Nu bestellen',
+				'Menu' => 'Menu',
+				'Get Started' => 'Bestellen',
+				'No contract' => 'Geen contract',
+				' per month' => ' per maand',
+				' per device / month' => ' per apparaat / maand',
+				'1 device' => '1 apparaat',
+				' devices' => ' apparaten',
+				'Best value' => 'Beste prijs',
+				'Most channels' => 'Meeste zenders',
+				'2–4 devices' => '2 tot 4 apparaten',
+				' · 2, 3 or 4 screens at the same time' => ' · 2, 3 of 4 schermen tegelijk',
+				'channels' => 'zenders',
+				'1 month' => '1 maand',
+				'3 months' => '3 maanden',
+				'6 months' => '6 maanden',
+				'12 months' => '12 maanden',
+				'24 months' => '24 maanden',
+				'3 years' => '3 jaar',
+				'12 months, 2 devices' => '12 maanden, 2 apparaten',
+				'12 months, 3 devices' => '12 maanden, 3 apparaten',
+				'12 months, 4 devices' => '12 maanden, 4 apparaten',
+				'55,000+ live channels' => '55.000+ live zenders',
+				'Bigger movie & series library' => 'Grotere bibliotheek met films en series',
+				'Faster, more stable servers' => 'Snellere, stabielere servers',
+				'TV guide (EPG)' => 'TV-gids (EPG)',
+				'Sports & PPV included' => 'Sport en PPV inbegrepen',
+				'24/7 WhatsApp support' => '24/7 hulp via WhatsApp',
+				'19,000+ live channels' => '19.000+ live zenders',
+				'Movies & series on demand' => 'Films en series on demand',
+				'Latino & US channels' => 'Nederlandse en internationale zenders',
+				'Prices in US dollars. One-time payment, no automatic renewal. You get your login first and pay only after it works.' => 'Prijzen in Amerikaanse dollars. Eenmalige betaling, geen automatische verlenging. Je krijgt eerst je login en betaalt pas als alles werkt.',
+				'Order on WhatsApp' => 'Bestellen via WhatsApp',
+				'Chat on WhatsApp' => 'Stuur ons een WhatsApp',
+				'See all plans' => 'Bekijk alle pakketten',
+				'Test it before you pay' => 'Test eerst, betaal daarna',
+				'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only once it plays on your TV.' => 'Stuur ons een WhatsApp. We sturen je eerst je login en je betaalt pas als het op je tv werkt.',
+				'Related guides' => 'Gerelateerde gidsen',
+				'Updated' => 'Bijgewerkt op',
+				'support team' => 'supportteam',
+				'From $13 · or $4.83/mo yearly' => 'Vanaf $13 · of $4,83 per maand bij een jaar',
+				'Login first, pay after' => 'Eerst inloggen, dan betalen',
+				'Reply in 3–5 min' => 'Hulp via WhatsApp',
+				'No auto-renewal' => 'Geen automatische verlenging',
+				'Get my login' => 'Mijn login ontvangen',
+				'All plans' => 'Alle pakketten',
+				'Page not found' => 'Pagina niet gevonden',
+				'Read the guide →' => 'Lees de gids →',
+				'Hi! I would like an IPTV login. Can I test it first?' => 'Hallo! Ik wil graag een IPTV-login. Kan ik eerst testen?',
+				'Hi! I would like a test login. I am looking at: ' => 'Hallo! Ik wil graag een testlogin. Ik bekijk: ',
+				'Hi! I would like the %1$s plan, %2$s ($%3$d). Can you send me a login to test first?' => 'Hallo! Ik wil graag het %1$s-pakket, %2$s ($%3$d). Kunnen jullie me eerst een login sturen om te testen?',
 			),
 			'es' => array(
 				'Home' => 'Inicio',
@@ -143,15 +216,24 @@ function sp_t( $s ) {
 }
 
 function sp_home_url() {
+	if ( 'nl' === sp_lang() ) {
+		return home_url( SP_NL_PATH );
+	}
 	return ( 'fr' === sp_lang() && defined( 'SP_FR_PATH' ) ) ? home_url( SP_FR_PATH ) : home_url( '/' );
 }
 
 function sp_plans_url() {
+	if ( 'nl' === sp_lang() ) {
+		return home_url( SP_NL_PATH );
+	}
+	if ( sp_is_spain() ) {
+		return home_url( '/iptv-espana/' );
+	}
 	return home_url( 'fr' === sp_lang() ? SP_PLANS_PATH_FR : SP_PLANS_PATH );
 }
 
 add_filter( 'language_attributes', function ( $out ) {
-	$map = array( 'en' => SP_EN_LOCALE, 'fr' => 'fr-CA', 'es' => 'es-US' );
+	$map = array( 'en' => SP_EN_LOCALE, 'fr' => 'fr-CA', 'es' => sp_is_spain() ? 'es-ES' : 'es-US', 'nl' => 'nl-NL' );
 	return preg_replace( '/lang="[^"]*"/', 'lang="' . $map[ sp_lang() ] . '"', $out );
 } );
 
