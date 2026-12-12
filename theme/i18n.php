@@ -20,7 +20,16 @@ function sp_lang() {
 	return $l;
 }
 
+// Pages for viewers in France (French from France, not Québec).
+function sp_is_france() {
+	$path = '/' . trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH ), '/' ) . '/';
+	return defined( 'SP_FRANCE_PATHS' ) && in_array( $path, SP_FRANCE_PATHS, true );
+}
+
 function sp_t( $s ) {
+	if ( 'Canadian & Québec channels' === $s && sp_is_france() ) {
+		return 'Chaînes françaises et internationales';
+	}
 	static $d = null;
 	if ( null === $d ) {
 		$d = array(
@@ -132,9 +141,9 @@ function sp_t( $s ) {
 				'All plans' => 'Todos los planes',
 				'Page not found' => 'Página no encontrada',
 				'Read the guide →' => 'Leer la guía →',
-				'Hi! I would like an IPTV login. Can I test it first?' => '¡Hola! Quiero un acceso de IPTV Latino. ¿Puedo probarlo primero?',
-				'Hi! I would like a test login. I am looking at: ' => '¡Hola! Quiero probar un acceso. Estoy viendo: ',
-				'Hi! I would like the %1$s plan, %2$s ($%3$d). Can you send me a login to test first?' => '¡Hola! Quiero el plan %1$s, %2$s ($%3$d). ¿Me pueden enviar un acceso para probar primero?',
+				'Hi! I would like an IPTV login. Can I test it first?' => 'Bonjour ! Je voudrais un accès IPTV. Est-ce que je peux le tester d’abord ?',
+				'Hi! I would like a test login. I am looking at: ' => 'Bonjour ! Je voudrais un accès pour tester. Je regarde : ',
+				'Hi! I would like the %1$s plan, %2$s ($%3$d). Can you send me a login to test first?' => 'Bonjour ! Je voudrais le forfait %1$s, %2$s (%3$d $). Pouvez-vous m’envoyer un accès pour tester d’abord ?',
 			),
 		);
 	}
@@ -151,7 +160,7 @@ function sp_plans_url() {
 }
 
 add_filter( 'language_attributes', function ( $out ) {
-	$map = array( 'en' => SP_EN_LOCALE, 'fr' => 'fr-CA', 'es' => 'es-US' );
+	$map = array( 'en' => SP_EN_LOCALE, 'fr' => sp_is_france() ? 'fr-FR' : 'fr-CA', 'es' => 'es-US' );
 	return preg_replace( '/lang="[^"]*"/', 'lang="' . $map[ sp_lang() ] . '"', $out );
 } );
 

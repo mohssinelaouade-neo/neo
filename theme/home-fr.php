@@ -104,6 +104,7 @@ $u = function ( $id, $w = 700 ) {
 				array( 'globe', 'Meilleur IPTV au Québec', 'Comment choisir un fournisseur fiable, sans payer d’avance.', '/fr/meilleur-iptv-quebec/' ),
 				array( 'tools', 'Guide d’installation', 'Fire TV Stick, Android TV, Samsung, LG et cellulaire.', '/fr/guide-installation-iptv/' ),
 				array( 'chat', 'Questions fréquentes', 'Prix, appareils, paiement et renouvellement.', '/fr/faq-iptv-quebec/' ),
+				array( 'globe', 'IPTV France', 'Vous êtes en France ? Chaînes françaises et foot, accès d’abord.', '/fr/iptv-france/' ),
 			);
 			foreach ( $c as $x ) {
 				echo '<a class="eng" href="' . esc_url( home_url( $x[3] ) ) . '" style="color:inherit"><i>' . sp_icon( $x[0] ) . '</i><h3>' . esc_html( $x[1] ) . '</h3><p>' . esc_html( $x[2] ) . '</p></a>';
