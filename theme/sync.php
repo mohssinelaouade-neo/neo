@@ -54,21 +54,42 @@ function sp_sync_get( $path, $binary = false ) {
 	return wp_remote_retrieve_body( $r );
 }
 
+// Atomic lock: only one request can insert the row, so two syncs can never run at once.
+function sp_sync_lock() {
+	global $wpdb;
+	$now = time();
+	$got = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES ('sp_sync_lock', %s, 'no')", $now ) );
+	if ( $got ) {
+		return true;
+	}
+	$t = (int) $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'sp_sync_lock'" );
+	if ( $t && $now - $t > 300 ) {
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = 'sp_sync_lock' AND option_value = %s", $t ) );
+		return (bool) $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES ('sp_sync_lock', %s, 'no')", $now ) );
+	}
+	return false;
+}
+
+function sp_sync_unlock() {
+	global $wpdb;
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name = 'sp_sync_lock'" );
+	wp_cache_delete( 'sp_sync_lock', 'options' );
+}
+
 function sp_sync_run( $force = false ) {
-	if ( get_transient( 'sp_sync_running' ) ) {
+	if ( ! sp_sync_lock() ) {
 		return;
 	}
-	set_transient( 'sp_sync_running', 1, 120 );
 	$raw = sp_sync_get( 'manifest.json' );
 	$m   = $raw ? json_decode( $raw, true ) : null;
 	if ( ! is_array( $m ) || empty( $m['version'] ) ) {
 		sp_sync_log( 'manifest unavailable' );
-		delete_transient( 'sp_sync_running' );
+		sp_sync_unlock();
 		return;
 	}
 	$current = (int) get_option( 'sp_sync_version', 0 );
 	if ( (int) $m['version'] <= $current ) {
-		delete_transient( 'sp_sync_running' );
+		sp_sync_unlock();
 		return;
 	}
 	$changed = 0;
@@ -99,14 +120,14 @@ function sp_sync_run( $force = false ) {
 			$changed += sp_sync_apply_content( $c );
 		} else {
 			sp_sync_log( 'content.json unreadable' );
-			delete_transient( 'sp_sync_running' );
+			sp_sync_unlock();
 			return;
 		}
 	}
 	update_option( 'sp_sync_version', (int) $m['version'] );
 	do_action( 'litespeed_purge_all' );
 	sp_sync_log( 'applied v' . (int) $m['version'] . ' (' . $changed . ' changes)' );
-	delete_transient( 'sp_sync_running' );
+	sp_sync_unlock();
 }
 
 function sp_sync_find( $slug, $type, $parent_slug = '' ) {
@@ -180,6 +201,16 @@ function sp_sync_apply_content( $c ) {
 		} );
 		foreach ( $c[ $key ] as $item ) {
 			$n += sp_sync_upsert( $item, $type );
+		}
+	}
+	// Duplicates removed by post ID (trash, recoverable).
+	if ( ! empty( $c['remove_ids'] ) ) {
+		foreach ( (array) $c['remove_ids'] as $rid ) {
+			$p = get_post( (int) $rid );
+			if ( $p && 'page' === $p->post_type && 'trash' !== $p->post_status ) {
+				wp_trash_post( $p->ID );
+				$n++;
+			}
 		}
 	}
 	// Removals go to the trash (recoverable).
