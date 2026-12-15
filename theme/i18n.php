@@ -26,9 +26,14 @@ function sp_is_france() {
 	return defined( 'SP_FRANCE_PATHS' ) && in_array( $path, SP_FRANCE_PATHS, true );
 }
 
+function sp_is_swiss() {
+	$path = '/' . trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH ), '/' ) . '/';
+	return '/fr/iptv-suisse/' === $path;
+}
+
 function sp_t( $s ) {
 	if ( 'Canadian & Québec channels' === $s && sp_is_france() ) {
-		return 'Chaînes françaises et internationales';
+		return sp_is_swiss() ? 'Chaînes suisses, françaises et internationales' : 'Chaînes françaises et internationales';
 	}
 	static $d = null;
 	if ( null === $d ) {
@@ -160,7 +165,7 @@ function sp_plans_url() {
 }
 
 add_filter( 'language_attributes', function ( $out ) {
-	$map = array( 'en' => SP_EN_LOCALE, 'fr' => sp_is_france() ? 'fr-FR' : 'fr-CA', 'es' => 'es-US' );
+	$map = array( 'en' => SP_EN_LOCALE, 'fr' => sp_is_swiss() ? 'fr-CH' : ( sp_is_france() ? 'fr-FR' : 'fr-CA' ), 'es' => 'es-US' );
 	return preg_replace( '/lang="[^"]*"/', 'lang="' . $map[ sp_lang() ] . '"', $out );
 } );
 

@@ -20,8 +20,8 @@ define( 'SP_PLAIN_PAGES', array( 'privacy-policy', 'terms', 'refund-policy', 'co
 define( 'SP_DEVICE_PAGES', array( 'setup-guide', 'guide-installation-iptv' ) );
 define( 'SP_BLOG_TITLE', 'IPTV Canada guides & straight answers' );
 define( 'SP_BLOG_SUB', 'Setup help, prices and honest answers for viewers in Canada.' );
-define( 'SP_AREA', array( 'CA', 'FR' ) );
-define( 'SP_FRANCE_PATHS', array( '/fr/iptv-france/', '/fr/abonnement-iptv-12-mois/', '/fr/meilleur-iptv-france/', '/fr/iptv-foot/', '/fr/iptv-boitier-smart-tv/' ) );
+define( 'SP_AREA', array( 'CA', 'FR', 'CH' ) );
+define( 'SP_FRANCE_PATHS', array( '/fr/iptv-france/', '/fr/abonnement-iptv-12-mois/', '/fr/meilleur-iptv-france/', '/fr/iptv-foot/', '/fr/iptv-boitier-smart-tv/', '/fr/iptv-premium/', '/fr/code-iptv/', '/fr/test-iptv/', '/fr/iptv-pas-cher/', '/fr/iptv-suisse/' ) );
 define( 'SP_HREFLANG', array(
 	array( '/', '/fr/' ),
 	array( '/iptv-subscription-canada/', '/fr/forfaits-iptv-quebec/' ),
