@@ -16,8 +16,8 @@
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'sp_menu_fallback', 'depth' => 1 ) ); ?>
 		</nav>
 		<div class="header-actions">
-			<a class="text-link" href="<?php echo esc_url( home_url( '/free-trial/' ) ); ?>">Free Trial</a>
-			<a class="btn btn-outline btn-sm" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like a test login for IPTV.' ) ); ?>" rel="nofollow">Get Test Login</a>
+			<a class="text-link" href="<?php echo esc_url( home_url( '/products/' ) ); ?>">All Plans</a>
+			<a class="btn btn-outline btn-sm" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like to order IPTV. Can you help me choose a plan?' ) ); ?>" rel="nofollow">Order Now</a>
 		</div>
 		<button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
 	</div>

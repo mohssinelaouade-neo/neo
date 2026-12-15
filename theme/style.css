@@ -543,3 +543,22 @@ tr:last-child td { border-bottom: 0; }
 .related-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .related-card:hover{border-color:var(--purple2);transform:translateY(-3px)}.related-card span{color:#b9b4c6;font-size:14px;line-height:1.5}
 @media(max-width:900px){.related-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.related-card{flex:0 0 78%;scroll-snap-align:start}}
+
+/* Product buy box */
+.sp-product { background: var(--card); border: 1px solid var(--purple); border-radius: 16px; padding: 22px 24px; margin: 22px 0 30px; }
+.sp-product .spp-top { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.sp-product .spp-tier { color: var(--soft); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+.sp-product .spp-price { font-size: 44px; font-weight: 800; line-height: 1.1; margin: 4px 0; color: var(--text); }
+.sp-product .spp-price small { font-size: 15px; font-weight: 500; color: var(--soft); }
+.sp-product .spp-pm { color: var(--mute); font-size: 14px; }
+.sp-product .spp-steps { margin: 18px 0 10px; padding-left: 20px; color: var(--soft); }
+.sp-product .spp-steps li { margin: 4px 0; }
+.sp-product .spp-note { margin: 0; font-size: 14px; color: var(--soft); }
+.sp-product .spp-note a { color: var(--purple); font-weight: 600; }
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 18px 0 28px; padding: 0; list-style: none; }
+.prod-grid li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.prod-grid li a { font-weight: 700; color: var(--text); text-decoration: none; }
+.prod-grid li a:hover { color: var(--purple); }
+.prod-grid li span { display: block; color: var(--mute); font-size: 13px; margin-top: 4px; }
+@media (max-width: 600px) { .sp-product .spp-price { font-size: 36px; } .sp-product .btn { width: 100%; justify-content: center; } }
+.entry .sp-product a.btn, .entry .sp-product a.btn:hover { color: #fff; text-decoration: none; }

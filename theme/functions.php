@@ -123,7 +123,7 @@ function sp_plan_card( $tier_label, $channels, $p ) {
 	$tag     = isset( $p[3] ) ? $p[3] : '';
 	$devices = isset( $p[4] ) ? (int) $p[4] : 1;
 	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . ( $devices > 1 ? ' per device / month' : ' per month' ) : 'No contract';
-	$msg     = sprintf( 'Hi! I would like the %s plan, %s ($%d). Can you send me a login to test first?', $tier_label, $len, $price );
+	$msg     = sprintf( 'Hi! I would like the %s plan, %s ($%d). How do I pay?', $tier_label, $len, $price );
 	$title   = $devices > 1 ? $devices . ' devices' : $len;
 	$sub     = $devices > 1 ? $tier_label . ' · 12 months · ' . $channels . ' channels' : $tier_label . ' · ' . $channels . ' channels · HD & 4K';
 	$feat    = 'Elite' === $tier_label
@@ -191,7 +191,7 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		}
 		$out .= '</div>';
 	}
-	$out .= '<p class="plan-meta">Prices in US dollars for customers in the USA and Canada. One-time payment, no automatic renewal. You get your login first and pay only after it works.</p>';
+	$out .= '<p class="plan-meta">Prices in US dollars for customers in the USA and Canada. One-time payment, no automatic renewal. Login sent within minutes of payment. Refund within 7 days if we cannot fix it.</p>';
 	$out .= '</div>';
 	return $out;
 } );
@@ -204,8 +204,8 @@ add_shortcode( 'sp_wa', function ( $atts ) {
 
 /** [sp_cta] closing call to action. */
 add_shortcode( 'sp_cta', function ( $atts ) {
-	$a = shortcode_atts( array( 'title' => 'Test it on your own TV before you pay', 'text' => 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only when everything works.' ), $atts );
-	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/free-trial/' ) ) . '">Free 24-hour trial</a></div>';
+	$a = shortcode_atts( array( 'title' => 'Order in minutes', 'text' => 'Message us on WhatsApp, pay with a secure link and get your login within minutes. We help you set it up in IPTV Smarters Pro. Refund within 7 days if we cannot fix it.' ), $atts );
+	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/iptv-plans/' ) ) . '">See all plans</a></div>';
 } );
 
 /** [sp_faq] renders FAQ stored in post meta _sp_faq (JSON list of [q, a]) plus FAQPage schema. */
@@ -259,6 +259,16 @@ add_action( 'wp_head', function () {
 	}
 	$hub           = get_page_by_path( 'iptv-for' );
 	$standard_only = ( $hub && (int) wp_get_post_parent_id( get_queried_object_id() ) === (int) $hub->ID ) || in_array( get_post_field( 'post_name', get_queried_object_id() ), array( 'iptv-service-provider-usa', 'iptv-service-provider-canada' ), true );
+	if ( is_numeric( $offer ) && (float) $offer > 1 ) {
+		$single = array(
+			'@type'           => 'Offer',
+			'priceCurrency'   => 'USD',
+			'price'           => (string) (int) $offer,
+			'availability'    => 'https://schema.org/InStock',
+			'url'             => get_permalink( get_queried_object_id() ),
+			'priceValidUntil' => gmdate( 'Y' ) . '-12-31',
+		);
+	}
 	$schema = array(
 		'@context'    => 'https://schema.org',
 		'@type'       => 'Product',
@@ -276,6 +286,10 @@ add_action( 'wp_head', function () {
 			'url'           => get_permalink( get_queried_object_id() ),
 		),
 	);
+	if ( isset( $single ) ) {
+		$schema['offers'] = $single;
+		$schema['sku']    = get_post_field( 'post_name', get_queried_object_id() );
+	}
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . "</script>\n";
 } );
 
@@ -532,3 +546,65 @@ add_action( 'init', function () {
 	update_option( 'sp_indexnow_last', gmdate( 'c' ) . ' ' . count( $urls ) . ' urls' );
 	wp_send_json( array( 'urls' => count( $urls ), 'indexnow' => is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_response_code( $res ) ) );
 }, 1 );
+
+
+/**
+ * [sp_product tier="standard|elite" months="12" devices="1" name="..."]
+ * Buy box for a product page. Prices come from sp_plans().
+ */
+add_shortcode( 'sp_product', function ( $atts ) {
+	$a     = shortcode_atts( array( 'tier' => 'standard', 'months' => '12', 'devices' => '1', 'name' => '' ), $atts );
+	$plans = sp_plans();
+	$tier  = isset( $plans[ $a['tier'] ] ) ? $plans[ $a['tier'] ] : $plans['standard'];
+	$m     = (int) $a['months'];
+	$dev   = (int) $a['devices'];
+	$row   = null;
+	foreach ( ( $dev > 1 ? $tier['multi'] : $tier['items'] ) as $p ) {
+		if ( (int) $p[1] === $m && ( $dev > 1 ? (int) $p[4] === $dev : true ) ) {
+			$row = $p;
+		}
+	}
+	if ( ! $row ) {
+		return '';
+	}
+	$price = (int) $row[2];
+	$name  = '' !== $a['name'] ? $a['name'] : get_the_title();
+	$len   = 1 === $m ? '1 month' : $m . ' months';
+	$pm    = $m > 1 ? '$' . number_format( $price / $m / $dev, 2 ) . ( $dev > 1 ? ' per device / month' : ' per month' ) : 'No contract';
+	$msg   = sprintf( 'Hi! I would like to order: %s (%s, %s, %d %s, $%d). How do I pay?', $name, $tier['label'], $len, $dev, 1 === $dev ? 'device' : 'devices', $price );
+	$out   = '<div class="sp-product">';
+	$out  .= '<div class="spp-top"><div><div class="spp-tier">' . esc_html( $tier['label'] ) . ' plan · ' . esc_html( $tier['channels'] ) . ' live channels</div>';
+	$out  .= '<div class="spp-price">$' . $price . '<small> USD · ' . esc_html( $len ) . ' · ' . $dev . ' ' . ( 1 === $dev ? 'device' : 'devices' ) . '</small></div>';
+	$out  .= '<div class="spp-pm">' . esc_html( $pm ) . ' · one payment, no auto-renewal</div></div>';
+	$out  .= '<a class="btn btn-wa" href="' . esc_url( sp_wa_url( $msg ) ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Order on WhatsApp</a></div>';
+	$out  .= '<ol class="spp-steps"><li><strong>Order on WhatsApp</strong> and tell us your device.</li><li><strong>Pay with a secure link</strong>: PayPal, card or Apple Pay.</li><li><strong>Get your login within minutes</strong>, with setup help.</li></ol>';
+	$out  .= '<p class="spp-note">Refund within 7 days if the service does not work on your device and we cannot fix it.';
+	if ( $m > 1 || $dev > 1 ) {
+		$one   = $tier['items'][0];
+		$out  .= ' Not sure yet? <a href="' . esc_url( sp_wa_url( sprintf( 'Hi! I would like to start with the %s plan, 1 month ($%d). How do I pay?', $tier['label'], (int) $one[2] ) ) ) . '" rel="nofollow">Start with 1 month for $' . (int) $one[2] . '</a>.';
+	}
+	$out  .= '</p></div>';
+	return $out;
+} );
+
+/** Old Shopify URLs: send anything still missing to the closest section instead of a 404. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', PHP_URL_PATH );
+	$to   = '';
+	if ( 0 === strpos( $path, '/products/' ) ) {
+		$to = '/products/';
+	} elseif ( 0 === strpos( $path, '/collections' ) ) {
+		$to = '/iptv-plans/';
+	} elseif ( 0 === strpos( $path, '/blogs/' ) ) {
+		$to = '/blog/';
+	} elseif ( preg_match( '#^/pages/([a-z0-9-]+)#', $path, $mm ) ) {
+		$to = get_page_by_path( $mm[1] ) ? '/' . $mm[1] . '/' : '/';
+	}
+	if ( $to ) {
+		wp_safe_redirect( home_url( $to ), 301 );
+		exit;
+	}
+}, 2 );
