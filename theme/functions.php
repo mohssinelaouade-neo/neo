@@ -20,7 +20,7 @@ define( 'SP_BLOG_TITLE', 'Guías de IPTV Latino' );
 define( 'SP_BLOG_SUB', 'Instalación, precios y respuestas claras para ver TV latina en USA.' );
 define( 'SP_AREA', array( 'US', 'ES', 'NL' ) );
 define( 'SP_NL_PATH', '/nl/' );
-define( 'SP_SPAIN_PATHS', array( '/iptv-espana/', '/comprar-iptv-espana/', '/mejor-iptv-espana/', '/iptv-futbol-espana/', '/iptv-fire-tv-android/' ) );
+define( 'SP_SPAIN_PATHS', array( '/iptv-espana/', '/comprar-iptv-espana/', '/mejor-iptv-espana/', '/iptv-futbol-espana/', '/iptv-fire-tv-android/', '/smart-iptv-espana/', '/iptv-profesional/', '/iptv-1-mes-espana/' ) );
 function sp_disclaimer() {
 	if ( 'nl' === sp_lang() ) {
 		return 'IPTV Smarters Pro, TiviMate en de andere apps die we noemen zijn spelers van derden. We zijn een onafhankelijke IPTV-aanbieder, zonder band met een app, zender of competitie. Prijzen in Amerikaanse dollars (USD).';
@@ -113,7 +113,7 @@ function sp_icon( $name ) {
 /** WhatsApp link with a prefilled message. */
 function sp_wa_url( $text = '' ) {
 	if ( '' === $text ) {
-		$text = sp_t( 'Hi! I would like an IPTV login. Can I test it first?' );
+		$text = sp_t( 'Hi! I would like to order IPTV. Can you help me choose a plan?' );
 	}
 	return 'https://wa.me/' . SP_WA_NUMBER . '?text=' . rawurlencode( $text );
 }
@@ -162,7 +162,7 @@ function sp_plan_card( $tier_label, $channels, $p ) {
 	$tag     = isset( $p[3] ) ? sp_t( $p[3] ) : '';
 	$devices = isset( $p[4] ) ? (int) $p[4] : 1;
 	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . sp_t( $devices > 1 ? ' per device / month' : ' per month' ) : sp_t( 'No contract' );
-	$msg     = sprintf( sp_t( 'Hi! I would like the %1$s plan, %2$s ($%3$d). Can you send me a login to test first?' ), $tier_label, sp_t( $len ), $price );
+	$msg     = sprintf( sp_t( 'Hi! I would like the %1$s plan, %2$s ($%3$d). How do I pay?' ), $tier_label, sp_t( $len ), $price );
 	$title   = $devices > 1 ? $devices . sp_t( ' devices' ) : sp_t( $len );
 	$sub     = $devices > 1 ? $tier_label . ' · ' . sp_t( '12 months' ) . ' · ' . $channels . ' ' . sp_t( 'channels' ) : $tier_label . ' · ' . $channels . ' ' . sp_t( 'channels' ) . ' · HD & 4K';
 	$feat    = 'Elite' === $tier_label
@@ -230,7 +230,7 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		}
 		$out .= '</div>';
 	}
-	$out .= '<p class="plan-meta">' . esc_html( sp_t( 'Prices in US dollars. One-time payment, no automatic renewal. You get your login first and pay only after it works.' ) ) . '</p>';
+	$out .= '<p class="plan-meta">' . esc_html( sp_t( 'Prices in US dollars. One-time payment, no automatic renewal. Login sent within minutes of payment. Refund within 7 days if we cannot fix it.' ) ) . '</p>';
 	$out .= '</div>';
 	return $out;
 } );
@@ -243,7 +243,7 @@ add_shortcode( 'sp_wa', function ( $atts ) {
 
 /** [sp_cta] closing call to action. */
 add_shortcode( 'sp_cta', function ( $atts ) {
-	$a = shortcode_atts( array( 'title' => sp_t( 'Test it before you pay' ), 'text' => sp_t( 'Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only once it plays on your TV.' ) ), $atts );
+	$a = shortcode_atts( array( 'title' => sp_t( 'Order in minutes' ), 'text' => sp_t( 'Message us on WhatsApp, pay with a secure link and get your login within minutes. We help you set it up. Refund within 7 days if we cannot fix it.' ) ), $atts );
 	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . esc_html( sp_t( 'Chat on WhatsApp' ) ) . '</a> <a class="btn btn-outline" href="' . esc_url( sp_plans_url() ) . '">' . esc_html( sp_t( 'See all plans' ) ) . '</a></div>';
 } );
 
