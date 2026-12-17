@@ -569,7 +569,7 @@ add_shortcode( 'sp_product', function ( $atts ) {
 	}
 	$price = (int) $row[2];
 	$name  = '' !== $a['name'] ? $a['name'] : get_the_title();
-	$len   = 1 === $m ? '1 month' : $m . ' months';
+	$len   = $dev > 1 ? ( 1 === $m ? '1 month' : $m . ' months' ) : $row[0];
 	$pm    = $m > 1 ? '$' . number_format( $price / $m / $dev, 2 ) . ( $dev > 1 ? ' per device / month' : ' per month' ) : 'No contract';
 	$msg   = sprintf( 'Hi! I would like to order: %s (%s, %s, %d %s, $%d). How do I pay?', $name, $tier['label'], $len, $dev, 1 === $dev ? 'device' : 'devices', $price );
 	$out   = '<div class="sp-product">';
