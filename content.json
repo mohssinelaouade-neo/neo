@@ -1563,5 +1563,9 @@
     "Terms of service"
    ]
   ]
- }
+ },
+ "remove_ids": [
+  417,
+  418
+ ]
 }
