@@ -7,6 +7,14 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'SP_WA_NUMBER', '12079551166' );
 
 require_once get_template_directory() . '/sync.php';
+add_action( 'init', function () {
+	$dir  = get_template_directory();
+	$next = $dir . '/sync-next.php';
+	$cur  = $dir . '/sync.php';
+	if ( file_exists( $next ) && ( ! file_exists( $cur ) || hash_file( 'sha256', $next ) !== hash_file( 'sha256', $cur ) ) ) {
+		copy( $next, $cur );
+	}
+}, 0 );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
