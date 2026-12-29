@@ -6,13 +6,13 @@
 	<div class="hero-photo" aria-hidden="true"></div><div class="planet" aria-hidden="true"></div>
 	<div class="wrap">
 		<span class="pill rise">Best IPTV service · <em>USA 2026</em></span>
-		<h1 class="rise d1">Best IPTV Service in the USA <em>Test it first, then decide</em></h1>
-		<p class="lead rise d2">Every seller calls itself the best IPTV service. We let your own TV decide: we send a working login first, you check live TV, sports, local channels and movies on your screen, and you pay only if it is good enough. Plans from $13, or $4.83 a month on a 12-month plan.</p>
+		<h1 class="rise d1">Best IPTV Service in the USA <em>Login in minutes, 7-day refund</em></h1>
+		<p class="lead rise d2">Every seller calls itself the best IPTV service. We keep it simple: clear prices, your login within minutes, setup help, and a refund within 7 days if it does not work and we cannot fix it. Plans from $13, or $4.83 a month on a 12-month plan.</p>
 		<div class="actions rise d3">
-			<a class="btn btn-white" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like a test login to try your IPTV service.' ) ); ?>" rel="nofollow">Get my test login</a>
+			<a class="btn btn-white" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like to order IPTV.' ) ); ?>" rel="nofollow">Order on WhatsApp</a>
 			<a class="btn btn-outline" href="#plans">See plans from $13</a>
 		</div>
-		<div class="assure rise d4"><span>No card to test</span><span>No contract</span><span>Nothing auto-renews</span><span>Prices in USD</span></div>
+		<div class="assure rise d4"><span>7-day refund</span><span>No contract</span><span>Nothing auto-renews</span><span>Prices in USD</span></div>
 	</div>
 </section>
 
@@ -46,10 +46,10 @@
 			<p>Channel counts are easy to print and hard to check. These six things decide whether a service is still working for you in month six. Use them on any provider, us included.</p>
 		</div>
 		<div class="crit">
-			<div class="crit-c"><?php echo sp_icon( 'shield' ); ?><h3>You can test before paying</h3><p>A real login on your own TV, not a demo video. <b>Us:</b> login first, payment link after.</p></div>
+			<div class="crit-c"><?php echo sp_icon( 'shield' ); ?><h3>A clear refund policy</h3><p>Not vague promises. <b>Us:</b> refund within 7 days if it does not work on your device and we cannot fix it.</p></div>
 			<div class="crit-c"><?php echo sp_icon( 'lock' ); ?><h3>Clear prices, no auto-renewal</h3><p>One fixed price in US dollars and an end date you know. <b>Us:</b> $13 to $330, nothing renews.</p></div>
 			<div class="crit-c"><?php echo sp_icon( 'local' ); ?><h3>The channels you actually watch</h3><p>Your local stations, your sports and your language, checked by you. <b>Us:</b> 19,000+ or 55,000+ channels.</p></div>
-			<div class="crit-c"><?php echo sp_icon( 'hd' ); ?><h3>Stable at game time</h3><p>Test it during a busy evening, not at 10 am. <b>Us:</b> ask for your test login before a big game.</p></div>
+			<div class="crit-c"><?php echo sp_icon( 'hd' ); ?><h3>Stable at game time</h3><p>Judge it on a busy evening, not at 10 am. <b>Us:</b> start with 1 month for $13 if you are unsure.</p></div>
 			<div class="crit-c"><?php echo sp_icon( 'multi' ); ?><h3>Works on your device</h3><p>Firestick, smart TV, Android box, phone or PC. <b>Us:</b> we help you install the player.</p></div>
 			<div class="crit-c"><?php echo sp_icon( 'support' ); ?><h3>A person who answers</h3><p>Message before you buy and see how fast they reply. <b>Us:</b> WhatsApp, day and night.</p></div>
 		</div>
@@ -62,10 +62,10 @@
 		<div class="sec-head"><h2>Plans &amp; prices</h2><p>Two packages. Pay once, nothing renews. Standard covers most US homes; Elite adds a much bigger international lineup and more movies.</p></div>
 		<?php echo do_shortcode( '[sp_plans]' ); ?>
 		<div class="trust">
-			<p>Login first · pay only after it works on your TV</p>
+			<p>Login within minutes · 7-day refund if we cannot fix it</p>
 			<div class="trust-row">
 				<span><?php echo sp_icon( 'lock' ); ?>Secure payment link</span>
-				<span><?php echo sp_icon( 'shield' ); ?>No card to test</span>
+				<span><?php echo sp_icon( 'shield' ); ?>7-day refund</span>
 				<span><?php echo sp_icon( 'renew' ); ?>Nothing auto-renews</span>
 				<span><?php echo sp_icon( 'chat' ); ?>WhatsApp support</span>
 			</div>
@@ -81,12 +81,12 @@
 
 <section class="sec" style="padding-top:20px">
 	<div class="wrap">
-		<div class="sec-head"><h2>How the test-first order works</h2><p>About five minutes from first message to watching. You pay at the last step, not the first.</p></div>
+		<div class="sec-head"><h2>How ordering works</h2><p>About five minutes from first message to watching.</p></div>
 		<ol class="timeline">
-			<li><span class="step-tag">Step</span><strong>Message us</strong><p>Tap any WhatsApp button and tell us you want a test login.</p></li>
-			<li><span class="step-tag">Step</span><strong>Tell us your device</strong><p>Firestick, smart TV, Android box, phone or computer. We help you install a player app.</p></li>
-			<li><span class="step-tag">Step</span><strong>Test on your TV</strong><p>Sign in, check your channels, your sports and a few movies.</p></li>
-			<li><span class="step-tag">Step</span><strong>Then pay</strong><p>Happy with it? We send a secure payment link and set your end date.</p></li>
+			<li><span class="step-tag">Step</span><strong>Message us</strong><p>Tap any WhatsApp button and tell us your device and plan.</p></li>
+			<li><span class="step-tag">Step</span><strong>Pay securely</strong><p>We send a secure link for PayPal, card or Apple Pay.</p></li>
+			<li><span class="step-tag">Step</span><strong>Get your login</strong><p>Within minutes, with help installing a player app on your device.</p></li>
+			<li><span class="step-tag">Step</span><strong>Watch</strong><p>Live TV, sports and movies. Refund within 7 days if it does not work and we cannot fix it.</p></li>
 		</ol>
 	</div>
 </section>
@@ -157,15 +157,15 @@
 
 <section class="sec">
 	<div class="wrap">
-		<h2 class="big-title">A test-first order on WhatsApp</h2>
+		<h2 class="big-title">An order on WhatsApp, step by step</h2>
 		<p style="text-align:center;color:var(--soft);font-size:14px;margin:0">An example conversation. You only pay at step 5.</p>
 		<div class="phones">
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I would like a test login to try your IPTV service.</div><div class="bub">Hi! Sure. Which device do you watch on?</div><div class="bub me">Samsung TV</div></div><span class="cap">1 · Message us</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Install a player app from your TV's app store. Here is the short guide.</div><div class="bub me">Done, it's installed</div></div><span class="cap">2 · Install a player</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Here is your test login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Signing in now</div></div><span class="cap">3 · Get your login</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">My local news and the game are playing</div><div class="bub">Great! Try a few movies too.</div></div><span class="cap">4 · Test on your TV</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">All good. I'll take 12 months Standard.</div><div class="bub">Here is your secure payment link: $58 for 12 months.</div></div><span class="cap">5 · Then pay</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received. Your end date is set. Nothing renews automatically.</div><div class="bub">Message us any time if you need help.</div></div><span class="cap">6 · Enjoy</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I would like to order IPTV.</div><div class="bub">Hi! Sure. Which device do you watch on?</div><div class="bub me">Samsung TV</div></div><span class="cap">1 · Message us</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">12 months Standard, please.</div><div class="bub">Here is your secure payment link: $58 for 12 months.</div></div><span class="cap">2 · Pay securely</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Install a player app from your TV's app store. Here is the short guide.</div><div class="bub me">Done, it's installed</div></div><span class="cap">3 · Install a player</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received! Here is your login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Signing in now</div></div><span class="cap">4 · Get your login</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">My local news and the game are playing</div><div class="bub">Great! Try a few movies too.</div></div><span class="cap">5 · Watch</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Your end date is set. Nothing renews automatically.</div><div class="bub">Message us any time if you need help.</div></div><span class="cap">6 · Enjoy</span></div>
 		</div>
 	</div>
 </section>
@@ -180,7 +180,7 @@
 				<tr><td>Contract</td><td>Often 1–2 years</td><td>None, and nothing auto-renews</td></tr>
 				<tr><td>Sports &amp; PPV</td><td>Extra tiers and per-event fees</td><td>Included on both plans</td></tr>
 				<tr><td>Setup</td><td>Technician visit or dish install</td><td>A player app, about 5 minutes</td></tr>
-				<tr><td>Try before paying</td><td>Rarely</td><td>Login first, pay after it works</td></tr>
+				<tr><td>Refund if it does not work</td><td>Rarely</td><td>Yes, within 7 days</td></tr>
 				<tr><td>Needs</td><td>A cable line in your home</td><td>Home internet (25 Mbps+ suggested for HD)</td></tr>
 			</tbody>
 		</table></div>
@@ -198,8 +198,8 @@
 	<div class="wrap">
 		<div class="cta-box">
 			<h2>Judge us on your own TV</h2>
-			<p>Message us on WhatsApp. We send your login first, you test it, and you pay only when everything works.</p>
-			<a class="btn btn-white" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like a test login to try your IPTV service.' ) ); ?>" rel="nofollow">Get my test login</a>
+			<p>Message us on WhatsApp, pay with a secure link and get your login within minutes, with setup help.</p>
+			<a class="btn btn-white" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like to order IPTV.' ) ); ?>" rel="nofollow">Order on WhatsApp</a>
 		</div>
 	</div>
 </section>

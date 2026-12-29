@@ -131,7 +131,7 @@ function sp_plan_card( $tier_label, $channels, $p ) {
 	$tag     = isset( $p[3] ) ? $p[3] : '';
 	$devices = isset( $p[4] ) ? (int) $p[4] : 1;
 	$pm      = $months > 1 ? '$' . number_format( $price / $months / $devices, 2 ) . ( $devices > 1 ? ' per device / month' : ' per month' ) : 'No contract';
-	$msg     = sprintf( 'Hi! I would like the %s plan, %s ($%d). Can you send me a login to test first?', $tier_label, $len, $price );
+	$msg     = sprintf( 'Hi! I would like the %s plan, %s ($%d). How do I pay?', $tier_label, $len, $price );
 	$title   = $devices > 1 ? $devices . ' devices' : $len;
 	$sub     = $devices > 1 ? $tier_label . ' · 12 months · ' . $channels . ' channels' : $tier_label . ' · ' . $channels . ' channels · HD & 4K';
 	$feat    = 'Elite' === $tier_label
@@ -199,7 +199,7 @@ add_shortcode( 'sp_plans', function ( $atts ) {
 		}
 		$out .= '</div>';
 	}
-	$out .= '<p class="plan-meta">Prices in US dollars. One-time payment, no automatic renewal. You get your login first and pay only after it works.</p>';
+	$out .= '<p class="plan-meta">Prices in US dollars. One-time payment, no automatic renewal. Login within minutes; refund within 7 days if it does not work and we cannot fix it.</p>';
 	$out .= '</div>';
 	return $out;
 } );
@@ -212,7 +212,7 @@ add_shortcode( 'sp_wa', function ( $atts ) {
 
 /** [sp_cta] closing call to action. */
 add_shortcode( 'sp_cta', function ( $atts ) {
-	$a = shortcode_atts( array( 'title' => 'Test it on your own TV before you pay', 'text' => 'Message us on WhatsApp. We send your login first, you test it on your own TV, and you pay only when everything works.' ), $atts );
+	$a = shortcode_atts( array( 'title' => 'Order in minutes', 'text' => 'Message us on WhatsApp. Pay with a secure link and get your login within minutes. Refund within 7 days if it does not work and we cannot fix it.' ), $atts );
 	return '<div class="cta-band"><h2>' . esc_html( $a['title'] ) . '</h2><p>' . esc_html( $a['text'] ) . '</p><a class="btn btn-wa" href="' . esc_url( sp_wa_url() ) . '" rel="nofollow">' . sp_icon( 'wa' ) . 'Chat on WhatsApp</a> <a class="btn btn-outline" href="' . esc_url( home_url( '/best-iptv-subscription/' ) ) . '">See plans &amp; prices</a></div>';
 } );
 
