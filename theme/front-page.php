@@ -7,13 +7,13 @@ $u = function ( $id, $w = 700 ) {
 ?>
 <section class="hero">
 	<div class="wrap">
-		<h1 class="rise">IPTV Canada <em>Test your login before you pay</em></h1>
-		<p class="lead rise d1">Live NHL hockey, CFL, NBA and cricket, your Canadian and US channels, Indian and Punjabi channels, and a big movie and series library on your TV, Fire TV Stick or phone. Message us on WhatsApp, get your login first, and pay only when it plays. En français&nbsp;: <a href="<?php echo esc_url( home_url( '/fr/' ) ); ?>">IPTV Québec</a>.</p>
+		<h1 class="rise">IPTV Canada <em>Login within minutes, 7-day refund</em></h1>
+		<p class="lead rise d1">Live NHL hockey, CFL, NBA and cricket, your Canadian and US channels, Indian and Punjabi channels, and a big movie and series library on your TV, Fire TV Stick or phone. Order on WhatsApp, pay with a secure link and get your login within minutes. En français&nbsp;: <a href="<?php echo esc_url( home_url( '/fr/' ) ); ?>">IPTV Québec</a>.</p>
 		<div class="actions rise d2">
-			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( 'Hi! I am in Canada and would like an IPTV login. Can I test it first?' ) ); ?>" rel="nofollow">Get my Canada login</a>
+			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( 'Hi! I am in Canada and would like an IPTV login. How do I order?' ) ); ?>" rel="nofollow">Get my Canada login</a>
 			<a class="btn btn-green" href="#plans">See plans from $13</a>
 		</div>
-		<div class="assure rise d3"><span>Prices in USD</span><span>Login first, pay after</span><span>Nothing auto-renews</span></div>
+		<div class="assure rise d3"><span>Prices in USD</span><span>Login in minutes</span><span>Nothing auto-renews</span></div>
 	</div>
 </section>
 
@@ -76,7 +76,7 @@ $u = function ( $id, $w = 700 ) {
 				<li>NHL, CFL, NBA, MLB, MLS, UFC and cricket</li>
 				<li>Québec channels in French</li>
 				<li>Indian, Punjabi, Pakistani and Tamil channels</li>
-				<li>Missing a channel? Tell us and we check before you pay</li>
+				<li>Missing a channel? Tell us and we check before you order</li>
 			</ul>
 			<a class="btn btn-green" href="<?php echo esc_url( home_url( '/iptv-subscription-canada/' ) ); ?>">IPTV Canada plans</a>
 		</div>
@@ -94,16 +94,16 @@ $u = function ( $id, $w = 700 ) {
 	<div class="wrap start">
 		<div>
 			<span class="kicker">How ordering works</span>
-			<h2>Login first. Payment last.</h2>
-			<p>Most IPTV sellers in Canada take your money first. We do it the other way round. You add the login on your own TV, check hockey, your locals and the guide, and only then pay.</p>
+			<h2>Order in minutes. Watch tonight.</h2>
+			<p>Pay with a secure link (PayPal, card or Apple Pay), get your login within minutes and we help you set it up. If it does not work on your TV and we cannot fix it, you get a refund within 7 days.</p>
 			<div class="photo-tv"><img src="<?php echo esc_url( $u( '1461151304267-38535e780c79', 900 ) ); ?>" alt="Flat screen TV in a living room" loading="lazy" decoding="async" width="900" height="560"></div>
 		</div>
 		<div class="steps-box">
 			<ol>
 				<li><div><strong>Message us</strong><span>Tap a WhatsApp button. We usually reply within 3 to 5 minutes.</span></div></li>
-				<li><div><strong>Get your login</strong><span>Server URL, username and password for your device.</span></div></li>
-				<li><div><strong>Check it on your TV</strong><span>Hockey, your locals, the guide and movies.</span></div></li>
-				<li><div><strong>Then pay</strong><span>A secure payment link. We set your end date.</span></div></li>
+				<li><div><strong>Pay securely</strong><span>PayPal, card or Apple Pay through a secure link.</span></div></li>
+				<li><div><strong>Get your login</strong><span>Server URL, username and password, within minutes.</span></div></li>
+				<li><div><strong>Watch</strong><span>We help you set it up. 7-day refund if we cannot fix a problem.</span></div></li>
 			</ol>
 		</div>
 	</div>
@@ -134,14 +134,14 @@ $u = function ( $id, $w = 700 ) {
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec-head"><span class="kicker">How it works</span><h2>What a test-first order looks like</h2><p>From the first message to watching the game, on WhatsApp. You only pay at step 5.</p></div>
+		<div class="sec-head"><span class="kicker">How it works</span><h2>What an order looks like</h2><p>From the first message to watching the game, on WhatsApp..</p></div>
 		<div class="phones">
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I'm in Toronto. Can I test IPTV first?</div><div class="bub">Hi! Sure. Which device do you use?</div><div class="bub me">Fire TV Stick 4K</div></div><span class="cap">1 · Message us</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Here is your login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Got it</div></div><span class="cap">2 · Get your login</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Open IPTV Smarters Pro → Xtream Codes → type the 3 details.</div><div class="bub me">Channels are loading</div></div><span class="cap">3 · Add it</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">The Leafs game is on and the guide lines up</div></div><span class="cap">4 · Test it</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">All good. I'll take 12 months.</div><div class="bub">Here is your secure payment link: $58 for 12 months.</div></div><span class="cap">5 · Then pay</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received, end date set. Nothing renews automatically.</div><div class="bub">We're here 24/7 if you need anything.</div></div><span class="cap">6 · Enjoy</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I'm in Toronto. How do I order IPTV?</div><div class="bub">Hi! Sure. Which device do you use?</div><div class="bub me">Fire TV Stick 4K</div></div><span class="cap">1 · Message us</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">12 months, please.</div><div class="bub">Here is your secure payment link: $58 for 12 months.</div></div><span class="cap">2 · Pay securely</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received! Here is your login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Got it</div></div><span class="cap">3 · Get your login</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Open IPTV Smarters Pro → Xtream Codes → type the 3 details.</div><div class="bub me">Channels are loading</div></div><span class="cap">4 · Add it</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">The Leafs game is on and the guide lines up</div></div><span class="cap">5 · Watch</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Your end date is set. Nothing renews automatically.</div><div class="bub">We're here 24/7 if you need anything.</div></div><span class="cap">6 · Enjoy</span></div>
 		</div>
 	</div>
 </section>
@@ -168,7 +168,7 @@ $u = function ( $id, $w = 700 ) {
 				<tr><td>Contract</td><td>Often 1 to 2 years</td><td>None, nothing renews</td></tr>
 				<tr><td>Hockey &amp; PPV</td><td>Sports packs cost extra</td><td>Included on both plans</td></tr>
 				<tr><td>Languages</td><td>Extra packs for French or South Asian TV</td><td>English, French, Hindi, Punjabi and more</td></tr>
-				<tr><td>Try before you pay</td><td>No</td><td>Yes, login first</td></tr>
+				<tr><td>Refund if it does not work</td><td>Rarely</td><td>Yes, within 7 days</td></tr>
 			</tbody>
 		</table></div>
 	</div>

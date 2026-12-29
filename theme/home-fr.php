@@ -6,7 +6,7 @@ $u = function ( $id, $w = 700 ) {
 ?>
 <section class="hero">
 	<div class="wrap">
-		<h1 class="rise">IPTV Québec <em>Testez votre accès avant de payer</em></h1>
+		<h1 class="rise">IPTV Québec <em>Accès en quelques minutes</em></h1>
 		<p class="lead rise d1">Le hockey du Canadien, vos chaînes québécoises et canadiennes, les sports et la télé à la carte sur votre télé, votre Fire TV Stick ou votre cellulaire. Écrivez-nous sur WhatsApp, recevez votre accès d’abord, et payez seulement quand tout joue. In English: <a href="<?php echo esc_url( home_url( '/' ) ); ?>">IPTV Canada</a>.</p>
 		<div class="actions rise d2">
 			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( 'Bonjour! Je suis au Québec et je voudrais un accès IPTV. Est-ce que je peux tester d’abord?' ) ); ?>" rel="nofollow">Recevoir mon accès</a>
@@ -58,7 +58,7 @@ $u = function ( $id, $w = 700 ) {
 			<h2>La télé québécoise, sans câble et sans contrat</h2>
 			<p>Un seul accès IPTV Québec vous donne les chaînes québécoises et canadiennes, les sports et la télé à la carte, en français et en anglais. Ça fonctionne avec l’internet que vous payez déjà à Vidéotron, Bell ou un autre fournisseur.</p>
 			<ul class="checks">
-				<li>Chaînes en français : demandez la liste exacte et testez-les avant de payer</li>
+				<li>Chaînes en français : demandez-nous la liste exacte avant de commander</li>
 				<li>Hockey, LCF, soccer, UFC et boxe</li>
 				<li>Films et séries sur demande</li>
 				<li>Une chaîne manque? Dites-le-nous, on vérifie avant que vous payiez</li>
@@ -79,16 +79,16 @@ $u = function ( $id, $w = 700 ) {
 	<div class="wrap start">
 		<div>
 			<span class="kicker">Comment commander</span>
-			<h2>L’accès d’abord. Le paiement ensuite.</h2>
-			<p>La plupart des vendeurs IPTV au Québec demandent de payer d’abord. Nous, c’est l’inverse : vous ajoutez l’accès sur votre télé, vous vérifiez le hockey, vos chaînes et le guide, puis vous payez.</p>
+			<h2>Commandez en quelques minutes.</h2>
+			<p>Vous payez par lien sécurisé (PayPal, carte ou Apple Pay), recevez votre accès en quelques minutes et on vous aide à l’installer. Si ça ne marche pas et qu’on ne peut pas régler le problème, vous êtes remboursé sous 7 jours.</p>
 			<div class="photo-tv"><img src="<?php echo esc_url( $u( '1461151304267-38535e780c79', 900 ) ); ?>" alt="Télé à écran plat dans un salon" loading="lazy" decoding="async" width="900" height="560"></div>
 		</div>
 		<div class="steps-box">
 			<ol>
 				<li><div><strong>Écrivez-nous</strong><span>Sur WhatsApp. On répond habituellement en 3 à 5 minutes.</span></div></li>
 				<li><div><strong>Recevez votre accès</strong><span>Adresse du serveur, nom d’utilisateur et mot de passe.</span></div></li>
-				<li><div><strong>Testez sur votre télé</strong><span>Hockey, chaînes québécoises, guide et films.</span></div></li>
-				<li><div><strong>Puis payez</strong><span>Un lien de paiement sécurisé. On fixe votre date de fin.</span></div></li>
+				<li><div><strong>Regardez</strong><span>Hockey, chaînes québécoises, guide et films. Remboursement sous 7 jours si on ne peut pas régler un problème.</span></div></li>
+				
 			</ol>
 		</div>
 	</div>
@@ -123,7 +123,7 @@ $u = function ( $id, $w = 700 ) {
 				<tr><td>Coût par mois</td><td>Une grosse facture, plus la location du terminal</td><td>Dès 4,83 $ US par mois avec le forfait 12 mois</td></tr>
 				<tr><td>Contrat</td><td>Souvent 1 ou 2 ans</td><td>Aucun, rien ne se renouvelle</td></tr>
 				<tr><td>Sports et PPV</td><td>Forfaits sports en extra</td><td>Inclus dans les deux forfaits</td></tr>
-				<tr><td>Essayer avant de payer</td><td>Non</td><td>Oui, l’accès d’abord</td></tr>
+				<tr><td>Remboursement si ça ne marche pas</td><td>Rarement</td><td>Oui, sous 7 jours</td></tr>
 			</tbody>
 		</table></div>
 	</div>
