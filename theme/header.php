@@ -18,7 +18,14 @@
 		<nav class="nav" id="site-nav" aria-label="Main">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'sp_menu_fallback', 'depth' => 1 ) ); ?>
 		</nav>
+<<<<<<< Updated upstream
 		<a class="btn btn-green btn-sm header-cta" href="<?php echo esc_url( sp_wa_url() ); ?>" rel="nofollow">Order now</a>
+=======
+		<div class="header-actions">
+			<a class="text-link" href="<?php echo esc_url( home_url( '/best-iptv-subscription/' ) ); ?>">Plans from $13</a>
+			<a class="btn btn-outline btn-sm" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like to order IPTV.' ) ); ?>" rel="nofollow">Order Now</a>
+		</div>
+>>>>>>> Stashed changes
 		<button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
 	</div>
 </header>

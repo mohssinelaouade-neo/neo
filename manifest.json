@@ -1,5 +1,5 @@
 {
- "version": 202612291500,
+ "version": 202612291530,
  "content": "content.json",
  "files": {
   "brands.php": "686f560f12740599b3488423a19c1840b902dc990db9756dcfe882d44de6086c",
@@ -7,17 +7,17 @@
   "style.css": "73638a1d0694d216fb141afa3a97bf59b43541135d8ee992e51b531a44406f43",
   "og-image.png": "06a6f343cde280d5a48b32c0dae334d666eb9b445c834b92ca6ea0fe51b5de5b",
   "sync-next.php": "12aa641120a3c50d41d318826165c259cd8c29ebb2781a8d8c792ca84b13e56d",
-  "front-page.php": "3adf9a9896648b38b232fda2a888a04e2318a3dd3a4497828c0ed6d69039dd4e",
+  "front-page.php": "4e7d86ace79efb9f9712d08d99fc22ebfaf1edcb0e1d7ce9d95f557ccc0294bb",
   "single.php": "10c7eae56eb74b91984500edacd2f04f8d2f43b897d0c782155f888fccc528e1",
   "footer.php": "8429b6dbfbf9df2bdbe020964a77195811570515eccef7963237337d5fac6ab8",
   "404.php": "efe07bae1a2c83b523153572ae1323007c0d80ad74b158214caf7e4146e3ffe0",
   "logo.png": "15f779dc24ef76b3ab108e862f88d2265ddfae37c12b21ecb62366f97cc9d123",
   "sync.php": "37051076b8fdbddc7fef0a5edcb1e657b58d2aac1ade5b3c5ff2f53fef5d1585",
-  "page.php": "6e44c3d233fdf286b5d06534e720ba1c4a36230af600f0bf0968067f42e94b24",
+  "page.php": "88643a543bb88d7746a5a4e6536ce18ebbe5d1962128ebcf47c88a1243addfb4",
   "apple-touch-icon.png": "78f055c3418f61307d0adb736d36799aa3c5f0c6b39e4d5b6e4dc49fe7797841",
-  "functions.php": "08a07969f4e83d12074d2b8c8ba3cbdd22b81d3f6b8170f78e610902282adf50",
+  "functions.php": "17aec546edd36fc5c51547b8decfba33ba3d7f6499a694368cbff4cf31afe8eb",
   "favicon-32.png": "9e641aadca8f1c44c84bb391d105ab2f69ac46966e0a079149b8e7428d301abc",
   "favicon-512.png": "15f779dc24ef76b3ab108e862f88d2265ddfae37c12b21ecb62366f97cc9d123",
-  "header.php": "b35853289ba7b8d0daa9a7ad16cd8157f0536279bdf55575cc2a7dc21ef9b41a"
+  "header.php": "f4d0052e697c37cadb596c35e557834f18495fb59d1bedb65d7237c6c84094c5"
  }
 }
