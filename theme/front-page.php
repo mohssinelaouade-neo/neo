@@ -7,13 +7,13 @@ $u = function ( $id, $w = 700 ) {
 ?>
 <section class="hero">
 	<div class="wrap">
-		<h1 class="rise">IPTV Latino en USA <em>Pruébalo antes de pagar</em></h1>
-		<p class="lead rise d1">Canales latinos en vivo, fútbol, Liga MX, boxeo, novelas y noticias en español, junto con tus canales de USA, en tu TV, Fire TV Stick o celular. Escríbenos por WhatsApp, recibe tu acceso primero y paga solo cuando ya lo estés viendo.</p>
+		<h1 class="rise">IPTV Latino en USA <em>Acceso en minutos, reembolso en 7 días</em></h1>
+		<p class="lead rise d1">Canales latinos en vivo, fútbol, Liga MX, boxeo, novelas y noticias en español, junto con tus canales de USA, en tu TV, Fire TV Stick o celular. Escríbenos por WhatsApp, paga con un enlace seguro y recibe tu acceso en minutos.</p>
 		<div class="actions rise d2">
-			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( '¡Hola! Quiero IPTV Latino en USA. ¿Me mandan un acceso para probar primero?' ) ); ?>" rel="nofollow">Quiero mi acceso</a>
+			<a class="btn btn-green" href="<?php echo esc_url( sp_wa_url( '¡Hola! Quiero IPTV Latino en USA. ¿Cómo pido?' ) ); ?>" rel="nofollow">Quiero mi acceso</a>
 			<a class="btn btn-green" href="#planes">Planes desde $13</a>
 		</div>
-		<div class="assure rise d3"><span>Precios en dólares</span><span>Primero el acceso, luego pagas</span><span>Sin renovación automática</span></div>
+		<div class="assure rise d3"><span>Precios en dólares</span><span>Acceso en minutos</span><span>Sin renovación automática</span></div>
 	</div>
 </section>
 
@@ -92,16 +92,16 @@ $u = function ( $id, $w = 700 ) {
 	<div class="wrap start">
 		<div>
 			<span class="kicker">Cómo pedir</span>
-			<h2>Primero el acceso. Luego pagas.</h2>
-			<p>Muchos vendedores de listas IPTV de pago cobran primero. Nosotros al revés: pones el acceso en tu TV, revisas tus canales, el partido y la guía, y solo entonces pagas.</p>
+			<h2>Pide en minutos. Míralo hoy.</h2>
+			<p>Pagas con un enlace seguro (PayPal, tarjeta o Apple Pay), recibes tu acceso en minutos y te ayudamos a configurarlo. Si no funciona en tu TV y no lo podemos arreglar, te devolvemos el dinero en 7 días.</p>
 			<div class="photo-tv"><img src="<?php echo esc_url( $u( '1692803629992-90acbafd964d', 900 ) ); ?>" alt="Televisión sobre un mueble de madera" loading="lazy" decoding="async" width="900" height="560"></div>
 		</div>
 		<div class="steps-box">
 			<ol>
 				<li><div><strong>Escríbenos</strong><span>Por WhatsApp. Normalmente respondemos en 3 a 5 minutos.</span></div></li>
-				<li><div><strong>Recibe tu acceso</strong><span>Servidor, usuario y contraseña para tu equipo.</span></div></li>
-				<li><div><strong>Pruébalo en tu TV</strong><span>Tus canales latinos, el fútbol y la guía.</span></div></li>
-				<li><div><strong>Luego pagas</strong><span>Te mandamos un enlace de pago seguro.</span></div></li>
+				<li><div><strong>Paga seguro</strong><span>PayPal, tarjeta o Apple Pay con un enlace seguro.</span></div></li>
+				<li><div><strong>Recibe tu acceso</strong><span>Servidor, usuario y contraseña, en minutos.</span></div></li>
+				<li><div><strong>Mira tus canales</strong><span>Te ayudamos a configurarlo. Reembolso en 7 días si no se arregla.</span></div></li>
 			</ol>
 		</div>
 	</div>
@@ -147,7 +147,7 @@ $u = function ( $id, $w = 700 ) {
 				<tr><td>Costo al mes</td><td>Factura alta, más el paquete latino aparte</td><td>Desde $4.83 al mes con el plan de 12 meses</td></tr>
 				<tr><td>Contrato</td><td>Muchas veces de 1 o 2 años</td><td>Ninguno, nada se renueva solo</td></tr>
 				<tr><td>Deportes y PPV</td><td>Paquetes de deportes con costo extra</td><td>Incluidos en los dos planes</td></tr>
-				<tr><td>Probar antes de pagar</td><td>No</td><td>Sí, primero tu acceso</td></tr>
+				<tr><td>Reembolso si no funciona</td><td>Rara vez</td><td>Sí, en 7 días</td></tr>
 			</tbody>
 		</table></div>
 	</div>
