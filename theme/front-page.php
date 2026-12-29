@@ -5,13 +5,13 @@
 	<div class="hero-photo" aria-hidden="true"></div><div class="planet" aria-hidden="true"></div>
 	<div class="wrap">
 		<span class="pill rise">Welcome to <em>Smarters Pro</em> · USA &amp; Canada</span>
-		<h1 class="rise d1">IPTV Smarters Pro Service <em>Test it before you pay</em></h1>
-		<p class="lead rise d2">Live sports, PPV fight nights, your local channels and a huge movie and series library on the TV, Firestick or phone you already own. We send your login first. You pay only when it plays.</p>
+		<h1 class="rise d1">IPTV Smarters Pro Service <em>Login within minutes, 7-day refund</em></h1>
+		<p class="lead rise d2">Live sports, PPV fight nights, your local channels and a huge movie and series library on the TV, Firestick or phone you already own. Pay with a secure link and get your login within minutes.</p>
 		<div class="actions rise d3">
-			<a class="btn btn-white" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like a test login for IPTV.' ) ); ?>" rel="nofollow">Get my test login</a>
+			<a class="btn btn-white" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like to order IPTV.' ) ); ?>" rel="nofollow">Order on WhatsApp</a>
 			<a class="btn btn-outline" href="#plans">See plans from $13</a>
 		</div>
-		<div class="assure rise d4"><span>No card to test</span><span>No contract</span><span>Nothing auto-renews</span></div>
+		<div class="assure rise d4"><span>7-day refund</span><span>No contract</span><span>Nothing auto-renews</span></div>
 		<div class="marks rise d4" aria-label="What is included">
 			<span class="mark m1">live&nbsp;sports</span>
 			<span class="mark m2">PPV</span>
@@ -57,7 +57,7 @@
 			<div class="benefit"><?php echo sp_icon( 'tools' ); ?><h3>Setup Help</h3></div>
 			<div class="benefit"><?php echo sp_icon( 'hd' ); ?><h3>HD &amp; 4K Quality</h3></div>
 			<div class="benefit"><?php echo sp_icon( 'multi' ); ?><h3>Multi-Device</h3></div>
-			<div class="benefit"><?php echo sp_icon( 'shield' ); ?><h3>Login First</h3></div>
+			<div class="benefit"><?php echo sp_icon( 'shield' ); ?><h3>Login in Minutes</h3></div>
 			<div class="benefit"><?php echo sp_icon( 'support' ); ?><h3>24/7 Support</h3></div>
 		</div>
 	</div>
@@ -65,12 +65,12 @@
 
 <section class="sec" style="padding-top:20px">
 	<div class="wrap">
-		<div class="sec-head"><h2>How It Works</h2><p>About five minutes, start to finish. Most sellers take your money first. We do it the other way round.</p></div>
+		<div class="sec-head"><h2>How It Works</h2><p>About five minutes, start to finish.</p></div>
 		<ol class="timeline">
 			<li><span class="step-tag">Step</span><strong>Message us</strong><p>Tap a WhatsApp button. We usually reply within 3 to 5 minutes, day or night.</p></li>
-			<li><span class="step-tag">Step</span><strong>Tell us your device</strong><p>Firestick, smart TV, phone or computer. We help you install the app.</p></li>
-			<li><span class="step-tag">Step</span><strong>Get your login</strong><p>Sign in and check your channels play on your own screen.</p></li>
-			<li><span class="step-tag">Step</span><strong>Then pay</strong><p>We send a secure payment link and set your end date. Enjoy unlimited live TV, movies and series.</p></li>
+			<li><span class="step-tag">Step</span><strong>Pay securely</strong><p>We send a secure link for PayPal, card or Apple Pay.</p></li>
+			<li><span class="step-tag">Step</span><strong>Get your login</strong><p>Within minutes, with help installing IPTV Smarters Pro on your device.</p></li>
+			<li><span class="step-tag">Step</span><strong>Watch</strong><p>Live TV, movies and series. Refund within 7 days if it does not work and we cannot fix it.</p></li>
 		</ol>
 	</div>
 </section>
@@ -113,10 +113,10 @@
 		<div class="sec-head"><h2>Flexible Plans</h2><p>IPTV Smarters Pro plans. Pay once, nothing renews. The longer the plan, the less you pay per month. Standard suits most US and Canadian homes; Elite adds a much bigger international lineup.</p></div>
 		<?php echo do_shortcode( '[sp_plans]' ); ?>
 		<div class="trust">
-			<p>Compatible with all your devices · pay only after it works</p>
+			<p>Compatible with all your devices · 7-day refund if we cannot fix it</p>
 			<div class="trust-row">
 				<span><?php echo sp_icon( 'lock' ); ?>Secure payment link</span>
-				<span><?php echo sp_icon( 'shield' ); ?>No card to test</span>
+				<span><?php echo sp_icon( 'shield' ); ?>7-day refund</span>
 				<span><?php echo sp_icon( 'renew' ); ?>Nothing auto-renews</span>
 				<span><?php echo sp_icon( 'chat' ); ?>WhatsApp support</span>
 			</div>
@@ -218,15 +218,15 @@
 
 <section class="sec">
 	<div class="wrap">
-		<h2 class="big-title">How a test-first order looks</h2>
+		<h2 class="big-title">How an order looks, step by step</h2>
 		<p style="text-align:center;color:var(--soft);font-size:14px;margin:0">From first message to watching, on WhatsApp. You only pay at step 5.</p>
 		<div class="phones">
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I would like a test login for IPTV.</div><div class="bub">Hi! Sure, happy to help. Which device do you watch on?</div><div class="bub me">Firestick</div></div><span class="cap">1 · Message us</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Open Downloader on your Firestick and install IPTV Smarters Pro. Here is the short guide.</div><div class="bub me">Done, it's installed</div></div><span class="cap">2 · Install the app</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Here is your test login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Logging in now</div></div><span class="cap">3 · Get your login</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">Channels and the game are playing</div><div class="bub">Great! Check your locals and movies too.</div></div><span class="cap">4 · Test on your TV</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Everything works. I'll take 12 months.</div><div class="bub">Perfect, here is your secure payment link: $58 for 12 months.</div></div><span class="cap">5 · Then pay</span></div>
-			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received. Your end date is set. Nothing renews automatically.</div><div class="bub">We're here 24/7 if you need anything.</div></div><span class="cap">6 · Enjoy</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">Hi! I would like to order IPTV.</div><div class="bub">Hi! Sure, happy to help. Which device do you watch on?</div><div class="bub me">Firestick</div></div><span class="cap">1 · Message us</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me">12 months, please.</div><div class="bub">Perfect, here is your secure payment link: $58 for 12 months.</div></div><span class="cap">2 · Pay securely</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Open Downloader on your Firestick and install IPTV Smarters Pro. Here is the short guide.</div><div class="bub me">Done, it's installed</div></div><span class="cap">3 · Install the app</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Payment received! Here is your login:<code>Server: http://•••••••<br>User: •••••••<br>Pass: •••••••</code></div><div class="bub me">Logging in now</div></div><span class="cap">4 · Get your login</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub me screen"><div class="tvshot"></div></div><div class="bub me">Channels and the game are playing</div><div class="bub">Great! Check your locals and movies too.</div></div><span class="cap">5 · Watch</span></div>
+			<div class="phone"><div class="top"><i></i>Support · online</div><div class="chat"><div class="bub">Your end date is set. Nothing renews automatically.</div><div class="bub">We're here 24/7 if you need anything.</div></div><span class="cap">6 · Enjoy</span></div>
 		</div>
 	</div>
 </section>
@@ -241,7 +241,7 @@
 				<tr><td>Contract</td><td>Often 1–2 years</td><td>None, and nothing auto-renews</td></tr>
 				<tr><td>Sports &amp; PPV</td><td>Extra tiers and per-event fees</td><td>Included on both plans</td></tr>
 				<tr><td>Setup</td><td>Technician visit or dish install</td><td>An app, about 5 minutes</td></tr>
-				<tr><td>Try before paying</td><td>Rarely</td><td>Login first, pay after it works</td></tr>
+				<tr><td>Refund if it does not work</td><td>Rarely</td><td>Yes, within 7 days</td></tr>
 				<tr><td>International channels</td><td>Paid add-on packs</td><td>Included, from dozens of countries</td></tr>
 			</tbody>
 		</table></div>
@@ -258,9 +258,9 @@
 <section class="sec" style="padding-top:0">
 	<div class="wrap">
 		<div class="cta-box">
-			<h2>Test it on your own TV before you pay</h2>
-			<p>Message us on WhatsApp. We reply within 3 to 5 minutes, send your login first, and you pay only when everything works.</p>
-			<a class="btn btn-outline" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like a test login for IPTV.' ) ); ?>" rel="nofollow">Get my test login</a>
+			<h2>Order in minutes</h2>
+			<p>Message us on WhatsApp. We reply within 3 to 5 minutes; pay with a secure link and get your login within minutes.</p>
+			<a class="btn btn-outline" href="<?php echo esc_url( sp_wa_url( 'Hi! I would like to order IPTV.' ) ); ?>" rel="nofollow">Order on WhatsApp</a>
 		</div>
 	</div>
 </section>
